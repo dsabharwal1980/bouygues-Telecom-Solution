@@ -21,12 +21,12 @@ Expected: "Groupe Horizon – … 2027" created (Qualification, close date 2027-
 ### Scene B – Intelligence: profiles reasoned from the customer's own words (on the new opportunity)
 > Recommend the profiles for this opportunity and explain why.
 
-Expected: a table with the reason for each profile – Directeur 100 (travel outside Europe → Monde), Commercial 1,000 (heavy data, roaming in Europe), Technicien 300, Bureau 200, Site Pro × 3 – the list price, the discount the €50k budget implies, and the points to clarify.
+Expected: a table with the reason for each profile – Directeur 100 (travel outside Europe → Monde), Commercial 1,000 (heavy data, roaming in Europe), Technicien 300, Bureau 200, Site Pro × 3 – the list price, how far below list price the €50k budget is (the price adjustment it implies), and the points to clarify.
 
 Variant (shows the reasoning on a raw customer email – paste it as is):
 > Here is the customer's email, recommend the profiles: "Hello, we are 120 field engineers, 40 sales people who travel across Europe and sometimes to the Middle East, a board of 6 and 25 office staff, with offices in Lille, Nantes and Toulouse. Some engineers share video from the sites. Our budget is about 7k per month."
 
-Expected: Directeur 6, Commercial 55 (40 sales + 15 heavy data users), Technicien 105, Bureau 25, Site Pro × 3, list price about €6,160/month, no discount needed, and a question: how many travel outside Europe (they need Directeur).
+Expected: Directeur 6, Commercial 55 (40 sales + 15 heavy data users), Technicien 105, Bureau 25, Site Pro × 3, list price about €6,160/month, no price adjustment needed, and a question: how many travel outside Europe (they need Directeur).
 
 ### Scene C – Build the enterprise quote
 > Yes, build the quote with these profiles: Directeur 100 lines, Commercial 1000 lines, Technicien 300 lines, Bureau 200 lines, and Profil Site Pro on Paris La Défense, Lyon and Marseille.
@@ -45,7 +45,7 @@ Expected: "No issue: the quote follows the Bouygues rules" (or the issues it fix
 
 Expected: "Profile price adjustment of 12 % applied to the Technicien monthly plan price (Technicien lines only)", new price and margin per profile (Site Pro in sites), and "approval required because the Technicien price adjustment of 12 % is above the 7 % seller authority".
 
-> Submit it for deal desk approval: the customer expects about 8% extra discount on field technicians to match the incumbent.
+> Submit it for deal desk approval: the customer expects about 8% lower prices on field technicians to match the incumbent.
 
 ---
 
