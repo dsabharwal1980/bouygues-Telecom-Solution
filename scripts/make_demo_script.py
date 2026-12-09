@@ -100,7 +100,7 @@ d.add_page_break()
 d.add_heading('Act 0 – Design time: catalog, rules and templates (8 min)', 1)
 p('Talk track: "Everything the agents do is driven by the Bouygues catalog and its rules – one data model for sellers, customers and agents."', italic=True, color=MUTED)
 steps([
- ['1', 'Admin · Product Designer / Vlocity Product Console', 'Open the catalogs: Enterprise Catalog with the mobile sub-catalogs Plans, Plan with Device, Handsets and Add On; and the Fixe catalog with Internet Pro, Voix Pro and Réseau Pro.', 'Mobile plans, plan + smartphone bundles, options and fixed offers.'],
+ ['1', 'Admin · Product Designer / Vlocity Product Console', 'Open the catalogs: Mobile Offers (Plans, Plan with Device, Handsets) and Add On for the mobile options; Enterprise Catalog → Fixe (Internet Pro, Voix Pro, Réseau Pro) for the fixed offers.', 'Mobile plans, plan + smartphone bundles, options and fixed offers.'],
  ['2', 'Same', 'Open the bundle "Forfait Pro 5G 100 Go + Smartphone".', 'Structure: plan, SIM, services, options, smartphone choice. Attributes: calls, data, commitment; device make, model, colour, storage.'],
  ['3', 'Same · Pricing', 'Open the B2B Pricelist entries for the bundle.', 'List prices and volume tiers (the price per line drops with the number of lines). Contract prices per profile sit on top.'],
  ['4', 'Same · Relationships', 'Open the fixed offers (Internet sur Fibre Garantie, VPN MPLS, BSIP) → Relationships.', 'Rule: each fixed offer relies on the Accès of the same site. The agent links them automatically; the rules check verifies it.'],

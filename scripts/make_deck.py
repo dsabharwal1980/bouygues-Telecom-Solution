@@ -114,7 +114,7 @@ def uc(num, title, sub, items, shots, caps):
     return sl
 
 uc('1', 'Design time: product model and profile templates', 'Vlocity Product Console · Product Designer · Pricing Designer · ESM templates',
-   [('h', 'What we show'), 'Catalogs: Enterprise Catalog (Plans, Plan with Device, Handsets, Add On) for mobile and Fixe (Internet Pro, Voix Pro, Réseau Pro) for fixed offers',
+   [('h', 'What we show'), 'Catalogs: Mobile Offers (Plans, Plan with Device, Handsets) and Add On for mobile; Enterprise Catalog → Fixe (Internet Pro, Voix Pro, Réseau Pro) for fixed offers',
     'Bundle structure, e.g. Forfait Pro 5G 100 Go + Smartphone: plan, SIM, services, options, smartphone choice',
     'Attributes: calls, data, SMS/MMS, commitment; device make, model, colour, storage', 'B2B price list (207 entries) – contract prices per profile on top',
     'Profiles as ESM templates: 5 quote templates (source = Template Quote) and 4 order templates (source = Template Order), categories "Mobile / Fixe Grands Comptes", tags by role, offer type and segment',
