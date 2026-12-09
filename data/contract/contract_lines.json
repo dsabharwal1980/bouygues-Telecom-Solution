@@ -1,0 +1,367 @@
+[
+ {
+  "Id": "a1MWs00000NhNgrMAF",
+  "Name": "Technicien – Forfait Pro 5G 50 Go + Smartphone",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000105"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Technicien"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_MOB_BNDL_50GO"
+  },
+  "vlocity_cmt__Quantity__c": 300,
+  "vlocity_cmt__RecurringCharge__c": 21.12,
+  "vlocity_cmt__RecurringManualDiscount__c": 12,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2028-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxZMAV",
+  "Name": "Directeur – Forfait Pro 5G Monde Idéal + Smartphone",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Directeur"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_MOB_BNDL_MONDE"
+  },
+  "vlocity_cmt__Quantity__c": 100,
+  "vlocity_cmt__RecurringCharge__c": 66.45,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": {
+   "Name": "Groupe Horizon – Profil Directeur (commande)"
+  }
+ },
+ {
+  "Id": "a1MWs00000NhTxaMAF",
+  "Name": "Commercial – Forfait Pro 5G 100 Go + Smartphone",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Commercial"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_MOB_BNDL_100GO"
+  },
+  "vlocity_cmt__Quantity__c": 1000,
+  "vlocity_cmt__RecurringCharge__c": 29.6,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2028-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": {
+   "Name": "Groupe Horizon – Profil Commercial (commande)"
+  }
+ },
+ {
+  "Id": "a1MWs00000NhTxbMAF",
+  "Name": "Technicien – Forfait Pro 5G 50 Go + Smartphone",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Technicien"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_MOB_BNDL_50GO"
+  },
+  "vlocity_cmt__Quantity__c": 320,
+  "vlocity_cmt__RecurringCharge__c": 21.12,
+  "vlocity_cmt__RecurringManualDiscount__c": 12,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2028-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": {
+   "Name": "Groupe Horizon – Profil Technicien (commande)"
+  }
+ },
+ {
+  "Id": "a1MWs00000NhTxcMAF",
+  "Name": "Bureau – Forfait Pro 5G 5 Go",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Bureau"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_MOB_PLAN_5GO"
+  },
+  "vlocity_cmt__Quantity__c": 200,
+  "vlocity_cmt__RecurringCharge__c": 9.6,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2027-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": {
+   "Name": "Groupe Horizon – Profil Bureau (commande)"
+  }
+ },
+ {
+  "Id": "a1MWs00000NhTxdMAF",
+  "Name": "Site Pro – Accès",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_ACCESS"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxeMAF",
+  "Name": "Site Pro – Internet sur Fibre Garantie",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_INT_FTTE"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 59.99,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxfMAF",
+  "Name": "Site Pro – VPN MPLS sur Fibre",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_VPN_MPLS"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxgMAF",
+  "Name": "Site Pro – BSIP sur Fibre",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_BSIP_FIBRE"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 9.9,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxhMAF",
+  "Name": "Site Pro – Accès",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_ACCESS"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxiMAF",
+  "Name": "Site Pro – Internet sur Fibre Garantie",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_INT_FTTE"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 59.99,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxjMAF",
+  "Name": "Site Pro – VPN MPLS sur Fibre",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_VPN_MPLS"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxkMAF",
+  "Name": "Site Pro – BSIP sur Fibre",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_BSIP_FIBRE"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 9.9,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxlMAF",
+  "Name": "Site Pro – Accès",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_ACCESS"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxmMAF",
+  "Name": "Site Pro – Internet sur Fibre Garantie",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_INT_FTTE"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 59.99,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxnMAF",
+  "Name": "Site Pro – VPN MPLS sur Fibre",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_VPN_MPLS"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ },
+ {
+  "Id": "a1MWs00000NhTxoMAF",
+  "Name": "Site Pro – BSIP sur Fibre",
+  "vlocity_cmt__ContractId__r": {
+   "ContractNumber": "00000106"
+  },
+  "vlocity_cmt__ContractGroupId__r": {
+   "Name": "Site Pro"
+  },
+  "vlocity_cmt__Product2Id__r": {
+   "ProductCode": "BYTP_FIX_BSIP_FIBRE"
+  },
+  "vlocity_cmt__Quantity__c": 1,
+  "vlocity_cmt__RecurringCharge__c": 9.9,
+  "vlocity_cmt__RecurringManualDiscount__c": 0,
+  "vlocity_cmt__LineStatus__c": "Active",
+  "vlocity_cmt__EffectiveStartDate__c": "2026-12-05T08:00:00.000+0000",
+  "vlocity_cmt__EffectiveEndDate__c": "2029-12-04T08:00:00.000+0000",
+  "vlocity_cmt__OriginalLineItemId__c": null,
+  "BYTP_Order_Template__r": null
+ }
+]

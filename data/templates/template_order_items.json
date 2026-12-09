@@ -1,0 +1,898 @@
+[
+ {
+  "Id": "802Ws00000VIrgjIAD",
+  "OrderId": "801Ws00006Ciw6MIAR",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G 5 Go",
+   "ProductCode": "BYTP_MOB_PLAN_5GO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001",
+  "vlocity_cmt__ParentItemId__c": null,
+  "vlocity_cmt__RecurringCharge__c": 12,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"BYTP_ATTR_PRIORITY_ACCESS\":true,\"VPL_ATTR_MMS\":\"Illimités France & Europe\",\"VPL_ATTR_VOICE\":\"Illimités France & Europe\",\"BYTP_ATTR_NETWORK\":\"4G\",\"BYTP_ATTR_INTL_VOICE\":\"Aucun\",\"BYTP_ATTR_ROAMING_ZONE\":\"Europe\",\"BYTP_ATTR_ROAMING_DATA\":\"5 Go France & Europe (enveloppe partagée)\",\"VEPC_ATTR_CONTRACT_TERM\":\"1 Year\",\"VPL_ATTR_SMS\":\"Illimités France & Europe\",\"VPL_ATTR_DATA\":\"5 Go\",\"BYTP_ATTR_ANTI_OVERAGE\":false}"
+ },
+ {
+  "Id": "802Ws00000VIrgkIAD",
+  "OrderId": "801Ws00006Ciw6MIAR",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "SIM Card",
+   "ProductCode": "VPL_OFFERING_SIM_CARD"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001",
+  "vlocity_cmt__ParentItemId__c": "7fb0eaf9-9028-2d99-2cb1-6b0aa7c2cb03",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_ICCID\":null,\"VPL_ATTR_IMSI\":\"20\",\"VPL_ATTR_SIM_TYPE\":\"NanoSim\"}"
+ },
+ {
+  "Id": "802Ws00000VIrglIAD",
+  "OrderId": "801Ws00006Ciw6MIAR",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Mobile Services",
+   "ProductCode": "VPL_OFFERING_MOBILE_SERVICES"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0002",
+  "vlocity_cmt__ParentItemId__c": "7fb0eaf9-9028-2d99-2cb1-6b0aa7c2cb03",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_CALLER_ID\":false,\"VPL_ATTR_VOICE_MAIL\":false,\"VPL_ATTR_CALL_WAITING\":false,\"VPL_ATTR_ADULT_FILTER\":false}"
+ },
+ {
+  "Id": "802Ws00000VIrgmIAD",
+  "OrderId": "801Ws00006Ciw6MIAR",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Phone Number",
+   "ProductCode": "VPL_OFFERING_PHONE_NUMBER"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0003",
+  "vlocity_cmt__ParentItemId__c": "7fb0eaf9-9028-2d99-2cb1-6b0aa7c2cb03",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_PHONE_NUMBER\":null,\"VPL_ATTR_VANITY_CATEGORY\":\"Standard\"}"
+ },
+ {
+  "Id": "802Ws00000VIrgnIAD",
+  "OrderId": "801Ws00006Ciw6MIAR",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Roaming",
+   "ProductCode": "VPL_OFFERING_ROAMING"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0004",
+  "vlocity_cmt__ParentItemId__c": "7fb0eaf9-9028-2d99-2cb1-6b0aa7c2cb03",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_TARIFF\":50}"
+ },
+ {
+  "Id": "802Ws00000VIpjmIAD",
+  "OrderId": "801Ws00006Cj8YyIAJ",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G 50 Go + Smartphone",
+   "ProductCode": "BYTP_MOB_BNDL_50GO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001",
+  "vlocity_cmt__ParentItemId__c": null,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{}"
+ },
+ {
+  "Id": "802Ws00000VIpjnIAD",
+  "OrderId": "801Ws00006Cj8YyIAJ",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G 50 Go",
+   "ProductCode": "BYTP_MOB_PLAN_50GO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001",
+  "vlocity_cmt__ParentItemId__c": "01210348-b8aa-fb3b-e8ed-bf49b65f960c",
+  "vlocity_cmt__RecurringCharge__c": 30,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"BYTP_ATTR_PRIORITY_ACCESS\":true,\"VPL_ATTR_MMS\":\"Illimités France & Europe\",\"VPL_ATTR_VOICE\":\"Illimités France & Europe\",\"BYTP_ATTR_NETWORK\":\"4G\",\"BYTP_ATTR_INTL_VOICE\":\"Aucun\",\"BYTP_ATTR_ROAMING_ZONE\":\"Europe\",\"BYTP_ATTR_ROAMING_DATA\":\"50 Go France & Europe (enveloppe partagée)\",\"VEPC_ATTR_CONTRACT_TERM\":\"2 Years\",\"VPL_ATTR_SMS\":\"Illimités France & Europe\",\"VPL_ATTR_DATA\":\"50 Go\",\"BYTP_ATTR_ANTI_OVERAGE\":false}"
+ },
+ {
+  "Id": "802Ws00000VIpjoIAD",
+  "OrderId": "801Ws00006Cj8YyIAJ",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "SIM Card",
+   "ProductCode": "VPL_OFFERING_SIM_CARD"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0001",
+  "vlocity_cmt__ParentItemId__c": "05a5cfce-0430-fbca-5094-aaf55ed72a23",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_ICCID\":null,\"VPL_ATTR_IMSI\":\"20\",\"VPL_ATTR_SIM_TYPE\":\"NanoSim\"}"
+ },
+ {
+  "Id": "802Ws00000VIpjpIAD",
+  "OrderId": "801Ws00006Cj8YyIAJ",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Mobile Services",
+   "ProductCode": "VPL_OFFERING_MOBILE_SERVICES"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0002",
+  "vlocity_cmt__ParentItemId__c": "05a5cfce-0430-fbca-5094-aaf55ed72a23",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_CALLER_ID\":false,\"VPL_ATTR_VOICE_MAIL\":false,\"VPL_ATTR_CALL_WAITING\":false,\"VPL_ATTR_ADULT_FILTER\":false}"
+ },
+ {
+  "Id": "802Ws00000VIpjqIAD",
+  "OrderId": "801Ws00006Cj8YyIAJ",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Phone Number",
+   "ProductCode": "VPL_OFFERING_PHONE_NUMBER"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0003",
+  "vlocity_cmt__ParentItemId__c": "05a5cfce-0430-fbca-5094-aaf55ed72a23",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_PHONE_NUMBER\":null,\"VPL_ATTR_VANITY_CATEGORY\":\"Standard\"}"
+ },
+ {
+  "Id": "802Ws00000VIpjrIAD",
+  "OrderId": "801Ws00006Cj8YyIAJ",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Roaming",
+   "ProductCode": "VPL_OFFERING_ROAMING"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0004",
+  "vlocity_cmt__ParentItemId__c": "05a5cfce-0430-fbca-5094-aaf55ed72a23",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_TARIFF\":50}"
+ },
+ {
+  "Id": "802Ws00000VIpjsIAD",
+  "OrderId": "801Ws00006Cj8YyIAJ",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Google Pixel 10a",
+   "ProductCode": "BYTP_HS_PIXEL10A"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0002",
+  "vlocity_cmt__ParentItemId__c": "01210348-b8aa-fb3b-e8ed-bf49b65f960c",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_HANDSET_STORAGE_CAPACITY\":\"128\",\"VPL_PICKLIST_HANDSET_COLOR\":\"Black\",\"VPL_ATTR_HANDSET_MAKE\":\"Google\",\"VPL_ATTR_HANDSET_MODEL\":\"Pixel 10a\",\"BYTP_ATTR_WARRANTY\":\"Garantie 5 ans – remplacement 24h\"}"
+ },
+ {
+  "Id": "802Ws00000VIrdVIAT",
+  "OrderId": "801Ws00006CjGmcIAF",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G 100 Go + Smartphone",
+   "ProductCode": "BYTP_MOB_BNDL_100GO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001",
+  "vlocity_cmt__ParentItemId__c": null,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{}"
+ },
+ {
+  "Id": "802Ws00000VIrdWIAT",
+  "OrderId": "801Ws00006CjGmcIAF",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G 100 Go",
+   "ProductCode": "BYTP_MOB_PLAN_100GO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001",
+  "vlocity_cmt__ParentItemId__c": "9c7d6d24-24fe-dcb4-84ac-937f1ac6eca2",
+  "vlocity_cmt__RecurringCharge__c": 37,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"BYTP_ATTR_PRIORITY_ACCESS\":true,\"VPL_ATTR_MMS\":\"Illimités France & Europe\",\"VPL_ATTR_VOICE\":\"Illimités France & Europe\",\"BYTP_ATTR_NETWORK\":\"5G\",\"BYTP_ATTR_INTL_VOICE\":\"Aucun\",\"BYTP_ATTR_ROAMING_ZONE\":\"Europe\",\"BYTP_ATTR_ROAMING_DATA\":\"100 Go France & Europe (enveloppe partagée)\",\"VEPC_ATTR_CONTRACT_TERM\":\"2 Years\",\"VPL_ATTR_SMS\":\"Illimités France & Europe\",\"VPL_ATTR_DATA\":\"100 Go\",\"BYTP_ATTR_ANTI_OVERAGE\":false}"
+ },
+ {
+  "Id": "802Ws00000VIrdXIAT",
+  "OrderId": "801Ws00006CjGmcIAF",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "SIM Card",
+   "ProductCode": "VPL_OFFERING_SIM_CARD"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0001",
+  "vlocity_cmt__ParentItemId__c": "570fea9f-2b47-82f8-817f-ef66e881c60d",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_ICCID\":null,\"VPL_ATTR_IMSI\":\"20\",\"VPL_ATTR_SIM_TYPE\":\"NanoSim\"}"
+ },
+ {
+  "Id": "802Ws00000VIrdYIAT",
+  "OrderId": "801Ws00006CjGmcIAF",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Mobile Services",
+   "ProductCode": "VPL_OFFERING_MOBILE_SERVICES"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0002",
+  "vlocity_cmt__ParentItemId__c": "570fea9f-2b47-82f8-817f-ef66e881c60d",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_CALLER_ID\":false,\"VPL_ATTR_VOICE_MAIL\":false,\"VPL_ATTR_CALL_WAITING\":false,\"VPL_ATTR_ADULT_FILTER\":false}"
+ },
+ {
+  "Id": "802Ws00000VIrdZIAT",
+  "OrderId": "801Ws00006CjGmcIAF",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Phone Number",
+   "ProductCode": "VPL_OFFERING_PHONE_NUMBER"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0003",
+  "vlocity_cmt__ParentItemId__c": "570fea9f-2b47-82f8-817f-ef66e881c60d",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_PHONE_NUMBER\":null,\"VPL_ATTR_VANITY_CATEGORY\":\"Standard\"}"
+ },
+ {
+  "Id": "802Ws00000VIrdaIAD",
+  "OrderId": "801Ws00006CjGmcIAF",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Roaming",
+   "ProductCode": "VPL_OFFERING_ROAMING"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0004",
+  "vlocity_cmt__ParentItemId__c": "570fea9f-2b47-82f8-817f-ef66e881c60d",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_TARIFF\":50}"
+ },
+ {
+  "Id": "802Ws00000VIrdbIAD",
+  "OrderId": "801Ws00006CjGmcIAF",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Samsung Galaxy S26 Entreprise Edition",
+   "ProductCode": "BYTP_HS_GS26EE"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0002",
+  "vlocity_cmt__ParentItemId__c": "9c7d6d24-24fe-dcb4-84ac-937f1ac6eca2",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_HANDSET_STORAGE_CAPACITY\":\"128\",\"VPL_PICKLIST_HANDSET_COLOR\":\"Black\",\"VPL_ATTR_HANDSET_MAKE\":\"Samsung\",\"VPL_ATTR_HANDSET_MODEL\":\"Galaxy S26 Entreprise Edition\",\"BYTP_ATTR_WARRANTY\":\"Garantie 5 ans – remplacement 24h\"}"
+ },
+ {
+  "Id": "802Ws00000VIrYfIAL",
+  "OrderId": "801Ws00006CjHFeIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G Monde Idéal + Smartphone",
+   "ProductCode": "BYTP_MOB_BNDL_MONDE"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001",
+  "vlocity_cmt__ParentItemId__c": null,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{}"
+ },
+ {
+  "Id": "802Ws00000VIrYgIAL",
+  "OrderId": "801Ws00006CjHFeIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G Monde Idéal",
+   "ProductCode": "BYTP_MOB_PLAN_MONDE"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001",
+  "vlocity_cmt__ParentItemId__c": "dcd7288a-59a6-9a5a-a47b-49e5f399391b",
+  "vlocity_cmt__RecurringCharge__c": 77,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"BYTP_ATTR_PRIORITY_ACCESS\":true,\"VPL_ATTR_MMS\":\"Illimités France & Europe\",\"VPL_ATTR_VOICE\":\"Illimités France & Europe\",\"BYTP_ATTR_NETWORK\":\"5G\",\"BYTP_ATTR_INTL_VOICE\":\"5 h d'appels + SMS/MMS illimités vers 136 destinations\",\"BYTP_ATTR_ROAMING_ZONE\":\"Monde (180 destinations)\",\"BYTP_ATTR_ROAMING_DATA\":\"50 Go dans 180 destinations\",\"VEPC_ATTR_CONTRACT_TERM\":\"3 Years\",\"VPL_ATTR_SMS\":\"Illimités France & Europe\",\"VPL_ATTR_DATA\":\"Illimité\",\"BYTP_ATTR_ANTI_OVERAGE\":true}"
+ },
+ {
+  "Id": "802Ws00000VIrYhIAL",
+  "OrderId": "801Ws00006CjHFeIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "SIM Card",
+   "ProductCode": "VPL_OFFERING_SIM_CARD"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0001",
+  "vlocity_cmt__ParentItemId__c": "d0dd958b-fcfc-2b4d-2e50-9b0274078994",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_ICCID\":null,\"VPL_ATTR_IMSI\":\"20\",\"VPL_ATTR_SIM_TYPE\":\"NanoSim\"}"
+ },
+ {
+  "Id": "802Ws00000VIrYiIAL",
+  "OrderId": "801Ws00006CjHFeIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Mobile Services",
+   "ProductCode": "VPL_OFFERING_MOBILE_SERVICES"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0002",
+  "vlocity_cmt__ParentItemId__c": "d0dd958b-fcfc-2b4d-2e50-9b0274078994",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_CALLER_ID\":false,\"VPL_ATTR_VOICE_MAIL\":false,\"VPL_ATTR_CALL_WAITING\":false,\"VPL_ATTR_ADULT_FILTER\":false}"
+ },
+ {
+  "Id": "802Ws00000VIrYjIAL",
+  "OrderId": "801Ws00006CjHFeIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Phone Number",
+   "ProductCode": "VPL_OFFERING_PHONE_NUMBER"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0003",
+  "vlocity_cmt__ParentItemId__c": "d0dd958b-fcfc-2b4d-2e50-9b0274078994",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_PHONE_NUMBER\":null,\"VPL_ATTR_VANITY_CATEGORY\":\"Standard\"}"
+ },
+ {
+  "Id": "802Ws00000VIrYkIAL",
+  "OrderId": "801Ws00006CjHFeIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Roaming",
+   "ProductCode": "VPL_OFFERING_ROAMING"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0004",
+  "vlocity_cmt__ParentItemId__c": "d0dd958b-fcfc-2b4d-2e50-9b0274078994",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_TARIFF\":50}"
+ },
+ {
+  "Id": "802Ws00000VIrYlIAL",
+  "OrderId": "801Ws00006CjHFeIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "International Callls",
+   "ProductCode": "VPL_OFFERING_INTERNATIONAL_CALLLS"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0005",
+  "vlocity_cmt__ParentItemId__c": "d0dd958b-fcfc-2b4d-2e50-9b0274078994",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_TARIFF\":75}"
+ },
+ {
+  "Id": "802Ws00000VIrYmIAL",
+  "OrderId": "801Ws00006CjHFeIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Option Anti-Spam",
+   "ProductCode": "BYTP_OPT_ANTISPAM"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0006",
+  "vlocity_cmt__ParentItemId__c": "d0dd958b-fcfc-2b4d-2e50-9b0274078994",
+  "vlocity_cmt__RecurringCharge__c": 1,
+  "vlocity_cmt__AttributeSelectedValues__c": null
+ },
+ {
+  "Id": "802Ws00000VIrYnIAL",
+  "OrderId": "801Ws00006CjHFeIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Apple iPhone 17 Pro",
+   "ProductCode": "BYTP_HS_IPHONE17PRO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0002",
+  "vlocity_cmt__ParentItemId__c": "dcd7288a-59a6-9a5a-a47b-49e5f399391b",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_HANDSET_STORAGE_CAPACITY\":\"256\",\"VPL_PICKLIST_HANDSET_COLOR\":\"Silver\",\"VPL_ATTR_HANDSET_MAKE\":\"Apple\",\"VPL_ATTR_HANDSET_MODEL\":\"iPhone 17 Pro\",\"BYTP_ATTR_WARRANTY\":\"Garantie 5 ans – remplacement 24h\"}"
+ },
+ {
+  "Id": "802Ws00000VMtaHIAT",
+  "OrderId": "801Ws00006CvJdTIAV",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G 5 Go",
+   "ProductCode": "BYTP_MOB_PLAN_5GO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001",
+  "vlocity_cmt__ParentItemId__c": null,
+  "vlocity_cmt__RecurringCharge__c": 12,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"BYTP_ATTR_PRIORITY_ACCESS\":true,\"VPL_ATTR_MMS\":\"Illimités France & Europe\",\"VPL_ATTR_VOICE\":\"Illimités France & Europe\",\"BYTP_ATTR_NETWORK\":\"4G\",\"BYTP_ATTR_INTL_VOICE\":\"Aucun\",\"BYTP_ATTR_ROAMING_ZONE\":\"Europe\",\"BYTP_ATTR_ROAMING_DATA\":\"5 Go France & Europe (enveloppe partagée)\",\"VEPC_ATTR_CONTRACT_TERM\":\"1 Year\",\"VPL_ATTR_SMS\":\"Illimités France & Europe\",\"VPL_ATTR_DATA\":\"5 Go\",\"BYTP_ATTR_ANTI_OVERAGE\":false}"
+ },
+ {
+  "Id": "802Ws00000VMtaIIAT",
+  "OrderId": "801Ws00006CvJdTIAV",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "SIM Card",
+   "ProductCode": "VPL_OFFERING_SIM_CARD"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001",
+  "vlocity_cmt__ParentItemId__c": "2587df6d-a9fe-1bce-2549-c33f29182c9e",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_ICCID\":null,\"VPL_ATTR_IMSI\":\"20\",\"VPL_ATTR_SIM_TYPE\":\"NanoSim\"}"
+ },
+ {
+  "Id": "802Ws00000VMtaJIAT",
+  "OrderId": "801Ws00006CvJdTIAV",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Mobile Services",
+   "ProductCode": "VPL_OFFERING_MOBILE_SERVICES"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0002",
+  "vlocity_cmt__ParentItemId__c": "2587df6d-a9fe-1bce-2549-c33f29182c9e",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_CALLER_ID\":false,\"VPL_ATTR_VOICE_MAIL\":false,\"VPL_ATTR_CALL_WAITING\":false,\"VPL_ATTR_ADULT_FILTER\":false}"
+ },
+ {
+  "Id": "802Ws00000VMtaKIAT",
+  "OrderId": "801Ws00006CvJdTIAV",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Phone Number",
+   "ProductCode": "VPL_OFFERING_PHONE_NUMBER"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0003",
+  "vlocity_cmt__ParentItemId__c": "2587df6d-a9fe-1bce-2549-c33f29182c9e",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_PHONE_NUMBER\":null,\"VPL_ATTR_VANITY_CATEGORY\":\"Standard\"}"
+ },
+ {
+  "Id": "802Ws00000VMtaLIAT",
+  "OrderId": "801Ws00006CvJdTIAV",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Roaming",
+   "ProductCode": "VPL_OFFERING_ROAMING"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0004",
+  "vlocity_cmt__ParentItemId__c": "2587df6d-a9fe-1bce-2549-c33f29182c9e",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_TARIFF\":50}"
+ },
+ {
+  "Id": "802Ws00000VMs6OIAT",
+  "OrderId": "801Ws00006CvQDXIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G 100 Go + Smartphone",
+   "ProductCode": "BYTP_MOB_BNDL_100GO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001",
+  "vlocity_cmt__ParentItemId__c": null,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{}"
+ },
+ {
+  "Id": "802Ws00000VMs6PIAT",
+  "OrderId": "801Ws00006CvQDXIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G 100 Go",
+   "ProductCode": "BYTP_MOB_PLAN_100GO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001",
+  "vlocity_cmt__ParentItemId__c": "375336e2-c14b-f73a-ecb8-b46129a166a2",
+  "vlocity_cmt__RecurringCharge__c": 37,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"BYTP_ATTR_PRIORITY_ACCESS\":true,\"VPL_ATTR_MMS\":\"Illimités France & Europe\",\"VPL_ATTR_VOICE\":\"Illimités France & Europe\",\"BYTP_ATTR_NETWORK\":\"5G\",\"BYTP_ATTR_INTL_VOICE\":\"Aucun\",\"BYTP_ATTR_ROAMING_ZONE\":\"Europe\",\"BYTP_ATTR_ROAMING_DATA\":\"100 Go France & Europe (enveloppe partagée)\",\"VEPC_ATTR_CONTRACT_TERM\":\"2 Years\",\"VPL_ATTR_SMS\":\"Illimités France & Europe\",\"VPL_ATTR_DATA\":\"100 Go\",\"BYTP_ATTR_ANTI_OVERAGE\":false}"
+ },
+ {
+  "Id": "802Ws00000VMs6QIAT",
+  "OrderId": "801Ws00006CvQDXIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "SIM Card",
+   "ProductCode": "VPL_OFFERING_SIM_CARD"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0001",
+  "vlocity_cmt__ParentItemId__c": "d65ef030-c663-d393-9994-c39d1117ba51",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_ICCID\":null,\"VPL_ATTR_IMSI\":\"20\",\"VPL_ATTR_SIM_TYPE\":\"NanoSim\"}"
+ },
+ {
+  "Id": "802Ws00000VMs6RIAT",
+  "OrderId": "801Ws00006CvQDXIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Mobile Services",
+   "ProductCode": "VPL_OFFERING_MOBILE_SERVICES"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0002",
+  "vlocity_cmt__ParentItemId__c": "d65ef030-c663-d393-9994-c39d1117ba51",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_CALLER_ID\":false,\"VPL_ATTR_VOICE_MAIL\":false,\"VPL_ATTR_CALL_WAITING\":false,\"VPL_ATTR_ADULT_FILTER\":false}"
+ },
+ {
+  "Id": "802Ws00000VMs6SIAT",
+  "OrderId": "801Ws00006CvQDXIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Phone Number",
+   "ProductCode": "VPL_OFFERING_PHONE_NUMBER"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0003",
+  "vlocity_cmt__ParentItemId__c": "d65ef030-c663-d393-9994-c39d1117ba51",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_PHONE_NUMBER\":null,\"VPL_ATTR_VANITY_CATEGORY\":\"Standard\"}"
+ },
+ {
+  "Id": "802Ws00000VMs6TIAT",
+  "OrderId": "801Ws00006CvQDXIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Roaming",
+   "ProductCode": "VPL_OFFERING_ROAMING"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0004",
+  "vlocity_cmt__ParentItemId__c": "d65ef030-c663-d393-9994-c39d1117ba51",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_TARIFF\":50}"
+ },
+ {
+  "Id": "802Ws00000VMs6UIAT",
+  "OrderId": "801Ws00006CvQDXIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Samsung Galaxy S26 Entreprise Edition",
+   "ProductCode": "BYTP_HS_GS26EE"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0002",
+  "vlocity_cmt__ParentItemId__c": "375336e2-c14b-f73a-ecb8-b46129a166a2",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_HANDSET_STORAGE_CAPACITY\":\"128\",\"VPL_PICKLIST_HANDSET_COLOR\":\"Black\",\"VPL_ATTR_HANDSET_MAKE\":\"Samsung\",\"VPL_ATTR_HANDSET_MODEL\":\"Galaxy S26 Entreprise Edition\",\"BYTP_ATTR_WARRANTY\":\"Garantie 5 ans – remplacement 24h\"}"
+ },
+ {
+  "Id": "802Ws00000VMtX3IAL",
+  "OrderId": "801Ws00006CvVOUIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G 50 Go + Smartphone",
+   "ProductCode": "BYTP_MOB_BNDL_50GO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001",
+  "vlocity_cmt__ParentItemId__c": null,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{}"
+ },
+ {
+  "Id": "802Ws00000VMtX4IAL",
+  "OrderId": "801Ws00006CvVOUIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G 50 Go",
+   "ProductCode": "BYTP_MOB_PLAN_50GO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001",
+  "vlocity_cmt__ParentItemId__c": "7bd60493-e64c-a483-fad1-58cd26e98837",
+  "vlocity_cmt__RecurringCharge__c": 30,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"BYTP_ATTR_PRIORITY_ACCESS\":true,\"VPL_ATTR_MMS\":\"Illimités France & Europe\",\"VPL_ATTR_VOICE\":\"Illimités France & Europe\",\"BYTP_ATTR_NETWORK\":\"4G\",\"BYTP_ATTR_INTL_VOICE\":\"Aucun\",\"BYTP_ATTR_ROAMING_ZONE\":\"Europe\",\"BYTP_ATTR_ROAMING_DATA\":\"50 Go France & Europe (enveloppe partagée)\",\"VEPC_ATTR_CONTRACT_TERM\":\"2 Years\",\"VPL_ATTR_SMS\":\"Illimités France & Europe\",\"VPL_ATTR_DATA\":\"50 Go\",\"BYTP_ATTR_ANTI_OVERAGE\":false}"
+ },
+ {
+  "Id": "802Ws00000VMtX5IAL",
+  "OrderId": "801Ws00006CvVOUIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "SIM Card",
+   "ProductCode": "VPL_OFFERING_SIM_CARD"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0001",
+  "vlocity_cmt__ParentItemId__c": "be84136d-97a3-6445-ad2e-8b49870bfaad",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_ICCID\":null,\"VPL_ATTR_IMSI\":\"20\",\"VPL_ATTR_SIM_TYPE\":\"NanoSim\"}"
+ },
+ {
+  "Id": "802Ws00000VMtX6IAL",
+  "OrderId": "801Ws00006CvVOUIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Mobile Services",
+   "ProductCode": "VPL_OFFERING_MOBILE_SERVICES"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0002",
+  "vlocity_cmt__ParentItemId__c": "be84136d-97a3-6445-ad2e-8b49870bfaad",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_CALLER_ID\":false,\"VPL_ATTR_VOICE_MAIL\":false,\"VPL_ATTR_CALL_WAITING\":false,\"VPL_ATTR_ADULT_FILTER\":false}"
+ },
+ {
+  "Id": "802Ws00000VMtX7IAL",
+  "OrderId": "801Ws00006CvVOUIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Phone Number",
+   "ProductCode": "VPL_OFFERING_PHONE_NUMBER"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0003",
+  "vlocity_cmt__ParentItemId__c": "be84136d-97a3-6445-ad2e-8b49870bfaad",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_PHONE_NUMBER\":null,\"VPL_ATTR_VANITY_CATEGORY\":\"Standard\"}"
+ },
+ {
+  "Id": "802Ws00000VMtX8IAL",
+  "OrderId": "801Ws00006CvVOUIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Roaming",
+   "ProductCode": "VPL_OFFERING_ROAMING"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0004",
+  "vlocity_cmt__ParentItemId__c": "be84136d-97a3-6445-ad2e-8b49870bfaad",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_TARIFF\":50}"
+ },
+ {
+  "Id": "802Ws00000VMtX9IAL",
+  "OrderId": "801Ws00006CvVOUIA3",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Google Pixel 10a",
+   "ProductCode": "BYTP_HS_PIXEL10A"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0002",
+  "vlocity_cmt__ParentItemId__c": "7bd60493-e64c-a483-fad1-58cd26e98837",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_HANDSET_STORAGE_CAPACITY\":\"128\",\"VPL_PICKLIST_HANDSET_COLOR\":\"Black\",\"VPL_ATTR_HANDSET_MAKE\":\"Google\",\"VPL_ATTR_HANDSET_MODEL\":\"Pixel 10a\",\"BYTP_ATTR_WARRANTY\":\"Garantie 5 ans – remplacement 24h\"}"
+ },
+ {
+  "Id": "802Ws00000VMsRKIA1",
+  "OrderId": "801Ws00006CvWQzIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G Monde Idéal + Smartphone",
+   "ProductCode": "BYTP_MOB_BNDL_MONDE"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001",
+  "vlocity_cmt__ParentItemId__c": null,
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{}"
+ },
+ {
+  "Id": "802Ws00000VMsRLIA1",
+  "OrderId": "801Ws00006CvWQzIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Forfait Pro 5G Monde Idéal",
+   "ProductCode": "BYTP_MOB_PLAN_MONDE"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001",
+  "vlocity_cmt__ParentItemId__c": "0e02abe7-324e-9eae-27f7-f222ed00c4be",
+  "vlocity_cmt__RecurringCharge__c": 77,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"BYTP_ATTR_PRIORITY_ACCESS\":true,\"VPL_ATTR_MMS\":\"Illimités France & Europe\",\"VPL_ATTR_VOICE\":\"Illimités France & Europe\",\"BYTP_ATTR_NETWORK\":\"5G\",\"BYTP_ATTR_INTL_VOICE\":\"5 h d'appels + SMS/MMS illimités vers 136 destinations\",\"BYTP_ATTR_ROAMING_ZONE\":\"Monde (180 destinations)\",\"BYTP_ATTR_ROAMING_DATA\":\"50 Go dans 180 destinations\",\"VEPC_ATTR_CONTRACT_TERM\":\"3 Years\",\"VPL_ATTR_SMS\":\"Illimités France & Europe\",\"VPL_ATTR_DATA\":\"Illimité\",\"BYTP_ATTR_ANTI_OVERAGE\":true}"
+ },
+ {
+  "Id": "802Ws00000VMsRMIA1",
+  "OrderId": "801Ws00006CvWQzIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "SIM Card",
+   "ProductCode": "VPL_OFFERING_SIM_CARD"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0001",
+  "vlocity_cmt__ParentItemId__c": "85d1a2ba-560c-1b22-f007-33086cc6ee20",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_ICCID\":null,\"VPL_ATTR_IMSI\":\"20\",\"VPL_ATTR_SIM_TYPE\":\"NanoSim\"}"
+ },
+ {
+  "Id": "802Ws00000VMsRNIA1",
+  "OrderId": "801Ws00006CvWQzIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Mobile Services",
+   "ProductCode": "VPL_OFFERING_MOBILE_SERVICES"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0002",
+  "vlocity_cmt__ParentItemId__c": "85d1a2ba-560c-1b22-f007-33086cc6ee20",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_CALLER_ID\":false,\"VPL_ATTR_VOICE_MAIL\":false,\"VPL_ATTR_CALL_WAITING\":false,\"VPL_ATTR_ADULT_FILTER\":false}"
+ },
+ {
+  "Id": "802Ws00000VMsROIA1",
+  "OrderId": "801Ws00006CvWQzIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Phone Number",
+   "ProductCode": "VPL_OFFERING_PHONE_NUMBER"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0003",
+  "vlocity_cmt__ParentItemId__c": "85d1a2ba-560c-1b22-f007-33086cc6ee20",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_PHONE_NUMBER\":null,\"VPL_ATTR_VANITY_CATEGORY\":\"Standard\"}"
+ },
+ {
+  "Id": "802Ws00000VMsRPIA1",
+  "OrderId": "801Ws00006CvWQzIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Roaming",
+   "ProductCode": "VPL_OFFERING_ROAMING"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0004",
+  "vlocity_cmt__ParentItemId__c": "85d1a2ba-560c-1b22-f007-33086cc6ee20",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_TARIFF\":50}"
+ },
+ {
+  "Id": "802Ws00000VMsRQIA1",
+  "OrderId": "801Ws00006CvWQzIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "International Callls",
+   "ProductCode": "VPL_OFFERING_INTERNATIONAL_CALLLS"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0005",
+  "vlocity_cmt__ParentItemId__c": "85d1a2ba-560c-1b22-f007-33086cc6ee20",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_TARIFF\":75}"
+ },
+ {
+  "Id": "802Ws00000VMsRRIA1",
+  "OrderId": "801Ws00006CvWQzIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Option Anti-Spam",
+   "ProductCode": "BYTP_OPT_ANTISPAM"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0001.0006",
+  "vlocity_cmt__ParentItemId__c": "85d1a2ba-560c-1b22-f007-33086cc6ee20",
+  "vlocity_cmt__RecurringCharge__c": 1,
+  "vlocity_cmt__AttributeSelectedValues__c": null
+ },
+ {
+  "Id": "802Ws00000VMsRSIA1",
+  "OrderId": "801Ws00006CvWQzIAN",
+  "Order": {
+   "Name": null
+  },
+  "Product2": {
+   "Name": "Apple iPhone 17 Pro",
+   "ProductCode": "BYTP_HS_IPHONE17PRO"
+  },
+  "Quantity": 1,
+  "vlocity_cmt__LineNumber__c": "0001.0002",
+  "vlocity_cmt__ParentItemId__c": "0e02abe7-324e-9eae-27f7-f222ed00c4be",
+  "vlocity_cmt__RecurringCharge__c": 0,
+  "vlocity_cmt__AttributeSelectedValues__c": "{\"VPL_ATTR_HANDSET_STORAGE_CAPACITY\":\"256\",\"VPL_PICKLIST_HANDSET_COLOR\":\"Silver\",\"VPL_ATTR_HANDSET_MAKE\":\"Apple\",\"VPL_ATTR_HANDSET_MODEL\":\"iPhone 17 Pro\",\"BYTP_ATTR_WARRANTY\":\"Garantie 5 ans – remplacement 24h\"}"
+ }
+]

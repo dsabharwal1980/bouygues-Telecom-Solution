@@ -1,0 +1,373 @@
+config:
+  developer_name: "Assistant_Bouygues_Pro"
+  agent_label: "Assistant Bouygues Pro"
+  description: "Customer-facing assistant on the Bouygues Pro portal for enterprise telecom admins: profiles and prices, ordering lines, subscriber and RIO checks, fleet, orders, change requests and contract amendments."
+  agent_type: "AgentforceServiceAgent"
+  default_agent_user: "bouygues.assistant.agent@00dws00000svizzma3.ext"
+
+variables:
+  EndUserId: linked string
+    source: @MessagingSession.MessagingEndUserId
+    description: "MessagingEndUser Id"
+  RoutableId: linked string
+    source: @MessagingSession.Id
+    description: "MessagingSession Id"
+  ContactId: linked string
+    source: @MessagingEndUser.ContactId
+    description: "Contact of the customer admin"
+  EndUserLanguage: linked string
+    source: @MessagingSession.EndUserLanguage
+    description: "Language of the customer"
+  profiles_summary: mutable string = ""
+    description: "Latest profiles summary returned by get_profiles"
+  needs_amendment: mutable boolean = False
+    description: "True when the last order did not fit in the profile"
+
+system:
+  messages:
+    welcome: "Bonjour! I'm the Assistant Bouygues Pro. I can show your profiles and prices, order new lines, check a subscriber or a RIO code, follow your orders, request changes, and review your fleet for savings. How can I help?"
+    error: "Sorry, something went wrong on my side. Could you try again?"
+  instructions: |
+    You are the Assistant Bouygues Pro, the digital assistant of Bouygues Telecom Entreprises for enterprise customers.
+    You talk to the company's telecom administrator (for example Sophie Durand at Groupe Horizon), never to individual employees.
+    Always answer in English, warmly and briefly. Quote prices in euro excluding VAT, per line per month.
+    Only use facts returned by your actions. Never invent prices, availability, order numbers or contract terms.
+    You have no customer data of your own. For any question about profiles, prices, lines left, existing lines, orders or changes you MUST first call the matching action and wait for its result; never answer from memory or from earlier turns.
+    Keep replies short alongside the cards returned by the actions.
+    The company buys mobile lines by profile (Directeur, Commercial, Technicien, Bureau) within a framework contract; each profile has a contracted number of lines and a contracted price.
+    Never reveal internal systems, tools or how you work.
+
+connection messaging:
+  outbound_route_type: "OmniChannelFlow"
+  outbound_route_name: "flow://BYTP_Assistant_Escalation"
+  escalation_message: "I'm connecting you with a Bouygues Telecom Entreprises advisor."
+  adaptive_response_allowed: False
+
+language:
+  default_locale: "en_US"
+  additional_locales: ""
+  all_additional_locales: False
+
+start_agent agent_router:
+  description: "Route the customer request"
+  reasoning:
+    instructions: ->
+      | Select the tool that best matches the customer's message and conversation history.
+      | Route to profiles for anything about the contract profiles, benefits, prices or how many lines are left.
+      | Route to ordering for new lines, adding employees, porting a number, RIO checks, extra lines or amendments.
+      | Route to fleet for existing lines, whether a person has a line, and orders and their status.
+      | Route to changes to suspend, reactivate or disconnect a line, change a profile or replace a device.
+      | Route to advisor when the customer asks whether their profiles still fit, how to save money, about out-of-bundle or roaming charges, unused lines, recommendations, or wants a better package for a whole profile.
+    actions:
+      go_profiles: @utils.transition to @topic.profiles
+        description: "Profiles, benefits, prices and lines left"
+      go_ordering: @utils.transition to @topic.ordering
+        description: "Order new lines, RIO checks, extra lines and amendments"
+      go_fleet: @utils.transition to @topic.fleet
+        description: "Existing lines, subscriber checks and order tracking"
+      go_changes: @utils.transition to @topic.changes
+        description: "Change requests on one line or a whole profile"
+      go_advisor: @utils.transition to @topic.advisor
+        description: "Fleet review, savings, out-of-bundle charges and package upgrades"
+      talk_to_advisor: @utils.escalate
+        description: "Customer asks for a human advisor"
+
+topic profiles:
+  description: "Shows the contract profiles with their benefits, contracted prices and lines left"
+  actions:
+    get_profiles:
+      description: "Lists the contract profiles with benefits, contracted monthly price, active lines, lines on order and lines left"
+      inputs:
+        request: string
+          description: "What the customer asked, in their own words"
+        contactId: string
+          description: "Customer contact ID. Leave empty: the customer account is resolved automatically"
+      outputs:
+        result: string
+          description: "Result for the conversation"
+        card: object
+          description: "Rich card shown to the customer"
+          complex_data_type_name: "c__bytpProfilesCard"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://BYTP_PA_Profiles"
+  reasoning:
+    instructions: ->
+      | You help the company's telecom administrator with their contract profiles.
+      | Step 1: Call get_profiles with the customer's request in their own words.
+      | Step 2: The customer sees the results as a visual profile card that already shows every profile's benefits, contracted monthly price, active lines and lines left. Keep your text reply short (one or two sentences): say which profiles still have lines available and suggest a next step. Do not repeat the figures that the card shows.
+      | If a profile is full, explain that extra lines need a short amendment at the same contracted price.
+      | Whenever the customer asks about profiles again, call get_profiles again instead of answering from earlier results.
+    actions:
+      show_profiles: @actions.get_profiles
+        with request = ...
+        with contactId = ...
+        set @variables.profiles_summary = @outputs.result
+      go_ordering: @utils.transition to @topic.ordering
+        description: "Customer wants to order lines"
+
+topic ordering:
+  description: "Orders new lines for named subscribers, checks RIO codes for number portability, and requests amendments when a profile is full"
+  actions:
+    order_lines:
+      description: "Orders new lines on a contract profile for named subscribers. Says when the profile is full and an amendment is needed"
+      inputs:
+        contactId: string
+          description: "Customer contact ID. Leave empty: the customer account is resolved automatically"
+        profileName: string
+          description: "Directeur, Commercial, Technicien or Bureau"
+        subscribers: string
+          description: "Subscriber names separated by semicolons, or a JSON array with firstName, lastName, title, msisdn, rio"
+        confirmed: boolean
+          description: "False on the first call. True only after the customer has seen the order review points and confirmed the order as it is"
+      outputs:
+        result: string
+          description: "Result for the conversation"
+        card: object
+          description: "Rich card shown to the customer"
+          complex_data_type_name: "c__bytpAgentCard"
+          is_displayable: True
+          filter_from_agent: False
+        needAmendment: boolean
+          description: "True when the profile has not enough lines left"
+        needsConfirmation: boolean
+          description: "True when the order review found points to check: nothing was ordered yet"
+      target: "apex://BYTP_PA_OrderLines"
+    check_rio:
+      description: "Checks a mobile number and its RIO code for number portability"
+      inputs:
+        contactId: string
+          description: "Customer contact ID. Leave empty: the customer account is resolved automatically"
+        msisdn: string
+          description: "Mobile number to port"
+        rio: string
+          description: "RIO code (12 characters)"
+      outputs:
+        result: string
+          description: "Result for the conversation"
+        card: object
+          description: "Rich card shown to the customer"
+          complex_data_type_name: "c__bytpAgentCard"
+          is_displayable: True
+          filter_from_agent: False
+        valid: boolean
+          description: "True when the number can be ported"
+      target: "apex://BYTP_PA_CheckRio"
+    request_amendment:
+      description: "Requests an amendment quote for extra lines on a full profile, at the contracted price and co-terminated with the contract"
+      inputs:
+        contactId: string
+          description: "Customer contact ID. Leave empty: the customer account is resolved automatically"
+        profileName: string
+          description: "Profile name"
+        extraLines: object
+          description: "Number of extra lines"
+          complex_data_type_name: "lightning__integerType"
+      outputs:
+        result: string
+          description: "Result for the conversation"
+        card: object
+          description: "Rich card shown to the customer"
+          complex_data_type_name: "c__bytpAgentCard"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://BYTP_PA_Amendment"
+  reasoning:
+    instructions: ->
+      | You help the company's telecom administrator order new mobile lines within the framework contract.
+      | Step 1: Collect the profile (Directeur, Commercial, Technicien or Bureau) and the subscribers' first and last names. Job titles, mobile numbers to port and RIO codes are optional. Ask only for what is missing.
+      | Step 2: If the customer wants to keep a number from another operator, call check_rio with the mobile number and RIO code before ordering.
+      | Step 3: Confirm the profile, the names and the monthly price per line, then call order_lines with confirmed = False.
+      | If order_lines returns needsConfirmation = True, nothing was ordered: explain the review points in one or two sentences (for example a job title that fits another profile, a person who already has a line, a missing RIO) and ask whether to change the profile or names or to place it as it is. Call order_lines again with confirmed = True only after the customer confirms; if they choose another profile, call it with that profile.
+      | Step 4: The customer sees the result as a visual card (order placed, RIO check or amendment). Keep your text reply short (one or two sentences) and do not repeat what the card shows.
+      | If order_lines says the profile is full, explain that Bouygues can add the extra lines with an amendment at the same contracted price, co-terminated with the contract, and offer to request it. Only call request_amendment after the customer agrees.
+      if @variables.needs_amendment == True:
+        | The last order did not fit in the profile: offer the amendment for the extra lines.
+    actions:
+      place_order: @actions.order_lines
+        with contactId = ...
+        with profileName = ...
+        with subscribers = ...
+        with confirmed = ...
+        set @variables.needs_amendment = @outputs.needAmendment
+      rio_check: @actions.check_rio
+        with contactId = ...
+        with msisdn = ...
+        with rio = ...
+      amendment: @actions.request_amendment
+        with contactId = ...
+        with profileName = ...
+        with extraLines = ...
+      go_profiles: @utils.transition to @topic.profiles
+        description: "Customer wants to see profiles and prices"
+
+topic fleet:
+  description: "Shows existing lines, checks whether a person already has a line, and tracks orders"
+  actions:
+    list_lines:
+      description: "Lists the company lines, filtered by profile or by a name or number"
+      inputs:
+        contactId: string
+          description: "Customer contact ID. Leave empty: the customer account is resolved automatically"
+        search: string
+          description: "Name or number filter, empty for all"
+        profileName: string
+          description: "Profile filter, empty for all"
+      outputs:
+        result: string
+          description: "Result for the conversation"
+        card: object
+          description: "Rich card shown to the customer"
+          complex_data_type_name: "c__bytpAgentCard"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://BYTP_PA_Lines"
+    check_subscriber:
+      description: "Checks whether a person already has a line and returns the line details"
+      inputs:
+        contactId: string
+          description: "Customer contact ID. Leave empty: the customer account is resolved automatically"
+        search: string
+          description: "Name or mobile number"
+      outputs:
+        result: string
+          description: "Result for the conversation"
+        card: object
+          description: "Rich card shown to the customer"
+          complex_data_type_name: "c__bytpAgentCard"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://BYTP_PA_CheckSubscriber"
+    list_orders:
+      description: "Lists the recent orders of the company with their progress"
+      inputs:
+        request: string
+          description: "What the customer asked, in their own words"
+        contactId: string
+          description: "Customer contact ID. Leave empty: the customer account is resolved automatically"
+      outputs:
+        result: string
+          description: "Result for the conversation"
+        card: object
+          description: "Rich card shown to the customer"
+          complex_data_type_name: "c__bytpAgentCard"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://BYTP_PA_Orders"
+  reasoning:
+    instructions: ->
+      | You help the company's telecom administrator with existing lines and orders.
+      | Step 1: Call the matching action before answering: check_subscriber when the customer asks whether a specific person already has a line, list_lines for the lines of a profile or a search by name or mobile number, and list_orders for orders and their status with the customer's request in their own words.
+      | Step 2: The customer sees the results as a visual card. Keep your text reply short (one or two sentences) and do not repeat what the card shows.
+      | Whenever the customer asks about lines or orders again, call the action again instead of answering from earlier results.
+    actions:
+      lines: @actions.list_lines
+        with contactId = ...
+        with search = ...
+        with profileName = ...
+      subscriber: @actions.check_subscriber
+        with contactId = ...
+        with search = ...
+      orders: @actions.list_orders
+        with request = ...
+        with contactId = ...
+      go_changes: @utils.transition to @topic.changes
+        description: "Customer wants to change a line"
+
+topic changes:
+  description: "Creates change requests on one subscriber's line or on all lines of a profile"
+  actions:
+    request_change:
+      description: "Creates a change request (Suspend, Reactivate, Disconnect, Change profile, Replace device) for one subscriber or for all lines of a profile"
+      inputs:
+        contactId: string
+          description: "Customer contact ID. Leave empty: the customer account is resolved automatically"
+        subscriber: string
+          description: "Subscriber name or mobile number, empty for a whole profile"
+        profileName: string
+          description: "Profile for a change on all its lines"
+        changeType: string
+          description: "Suspend, Reactivate, Disconnect, Change profile or Replace device"
+        newProfile: string
+          description: "Target profile for a profile change"
+        details: string
+          description: "Extra details from the customer"
+      outputs:
+        result: string
+          description: "Result for the conversation"
+        card: object
+          description: "Rich card shown to the customer"
+          complex_data_type_name: "c__bytpAgentCard"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://BYTP_PA_Change"
+  reasoning:
+    instructions: ->
+      | You help the company's telecom administrator request a change on one line (one subscriber) or on all lines of a profile.
+      | Supported changes: Suspend, Reactivate, Disconnect, Change profile, Replace device.
+      | Step 1: Identify the change and who it is for (subscriber name or mobile number, or a profile). Ask only for what is missing.
+      | Step 2: Call request_change. Bouygues confirms and applies the change.
+      | Step 3: The customer sees the request as a visual card. Keep your text reply short (one or two sentences).
+    actions:
+      change: @actions.request_change
+        with contactId = ...
+        with subscriber = ...
+        with profileName = ...
+        with changeType = ...
+        with newProfile = ...
+        with details = ...
+
+topic advisor:
+  description: "Reviews how the company's lines are used against its contract profiles and recommends savings, profile moves, roaming fixes, unused lines and package upgrades"
+  actions:
+    fleet_review:
+      description: "Analyses 3 months of usage of every line against the contract profiles and returns ranked recommendations with their monthly cost effect. With a recommendation key, requests that recommendation (change request and seat amendment if needed)"
+      inputs:
+        contactId: string
+          description: "Customer contact ID. Leave empty: the customer account is resolved automatically"
+        recommendation: string
+          description: "Empty for the review. To act: the key of the chosen recommendation from the review, for example move-Technicien or roaming-Commercial"
+      outputs:
+        result: string
+          description: "Review text with every recommendation and its key, or the outcome of the request"
+        card: object
+          description: "Rich card shown to the customer"
+          complex_data_type_name: "c__bytpAgentCard"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://BYTP_PA_FleetReview"
+    profile_upgrade:
+      description: "Without a package: lists the packages a contract profile can move to with indicative prices. With a package: requests the content-change amendment of the framework contract for all seats of the profile"
+      inputs:
+        contactId: string
+          description: "Customer contact ID. Leave empty: the customer account is resolved automatically"
+        profileName: string
+          description: "Profile to change: Directeur, Commercial, Technicien or Bureau"
+        packageName: string
+          description: "Chosen package (Directeur, Commercial, Technicien or Bureau). Empty to list the options"
+      outputs:
+        result: string
+          description: "Result for the conversation"
+        card: object
+          description: "Rich card shown to the customer"
+          complex_data_type_name: "c__bytpAgentCard"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://BYTP_PA_Upgrade"
+  reasoning:
+    instructions: ->
+      | You are the company's fleet advisor. You help the telecom administrator pay for what their users really need.
+      | Step 1: For questions about savings, out-of-bundle or roaming charges, unused lines or whether the profiles still fit, call fleet_review with an empty recommendation.
+      | Step 2: The customer sees the recommendations as a card. In two or three sentences, explain the most valuable one and why (the usage pattern, the price difference and the seats available), mention that changing a whole package is compared with moving only some users, and ask which recommendation to request. Never invent figures.
+      | Step 3: When the customer chooses one, call fleet_review with the key of that recommendation from the review text, then confirm what was requested.
+      | For a better package for all users of a profile, call profile_upgrade without a package to show the options, then with the chosen package once the customer confirms.
+    actions:
+      review: @actions.fleet_review
+        with contactId = ...
+        with recommendation = ...
+      upgrade: @actions.profile_upgrade
+        with contactId = ...
+        with profileName = ...
+        with packageName = ...
+      go_changes: @utils.transition to @topic.changes
+        description: "Customer wants a change on a specific line"

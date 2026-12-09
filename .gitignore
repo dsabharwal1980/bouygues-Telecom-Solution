@@ -1,0 +1,8 @@
+.sf/
+.sfdx/
+.localdevserver/
+node_modules/
+__pycache__/
+*.pyc
+org.json
+.DS_Store

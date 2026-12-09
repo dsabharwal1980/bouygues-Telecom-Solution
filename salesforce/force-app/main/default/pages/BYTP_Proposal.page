@@ -1,0 +1,32 @@
+<apex:page controller="BYTP_ProposalController" renderAs="pdf" showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false">
+<html><head><style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: sans-serif; font-size: 10.5pt; color: #222; }
+.brand { color: #F26322; font-size: 20pt; font-weight: bold; }
+.sub { color: #4D4D4D; font-size: 10pt; }
+h2 { color: #062B3F; font-size: 13pt; border-bottom: 2px solid #F26322; padding-bottom: 3px; margin-top: 18px; }
+table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+th { background: #062B3F; color: #fff; text-align: left; padding: 5px; font-size: 9.5pt; }
+td { border-bottom: 1px solid #ddd; padding: 5px; font-size: 9.5pt; }
+.r { text-align: right; }
+.tot td { font-weight: bold; border-top: 2px solid #062B3F; }
+.sign td { border: none; padding-top: 40px; }
+</style></head><body>
+<div class="brand">Bouygues Telecom Entreprises</div>
+<div class="sub">Commercial proposal · {!quoteName} · {!today}</div>
+<h2>Customer</h2>
+<p><b>{!accountName}</b><br/>Framework offer for mobile profiles and connected sites. Prices in euros excluding VAT.</p>
+<h2>Your profiles</h2>
+<table>
+<tr><th>Profile</th><th class="r">Lines</th><th class="r">Monthly per line</th><th class="r">Deal discount</th><th class="r">Monthly total</th><th class="r">One-time total</th><th class="r">Commitment</th></tr>
+<apex:repeat value="{!rows}" var="r">
+<tr><td>{!r.name}</td><td class="r">{!r.lines}</td><td class="r">{!r.perLine}</td><td class="r">{!r.discount}</td><td class="r">{!r.monthly}</td><td class="r">{!r.oneTime}</td><td class="r">{!r.term}</td></tr>
+</apex:repeat>
+<tr class="tot"><td>Total</td><td class="r">{!totalLines}</td><td></td><td></td><td class="r">{!totalMonthly}</td><td class="r">{!totalOneTime}</td><td></td></tr>
+</table>
+<h2>How ordering works</h2>
+<p>Once the contract is signed, your telecoms administrator orders lines on these profiles in the Bouygues Pro portal, up to the contracted number of lines, with names and phone numbers. Extra lines can be added by amendment at the same price until the end of the contract.</p>
+<h2>Signature</h2>
+<table class="sign"><tr><td>For {!accountName}<br/><br/>Name, date, signature</td><td>For Bouygues Telecom Entreprises<br/><br/>Name, date, signature</td></tr></table>
+</body></html>
+</apex:page>

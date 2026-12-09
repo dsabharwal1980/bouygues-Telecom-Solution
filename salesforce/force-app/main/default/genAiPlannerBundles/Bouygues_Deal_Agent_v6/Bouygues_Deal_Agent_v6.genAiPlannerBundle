@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Helps Bouygues Telecom Entreprises sellers build profile-based enterprise quotes in ESM, price and discount profiles, check profitability, get deal desk approval, and produce the proposal and framework contract.</description>
+    <localTopicLinks>
+        <genAiPluginName>account_review_16jWs0000012tFx</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>contract_16jWs0000012tFx</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>discovery_16jWs0000012tFx</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>opportunity_16jWs0000012tFx</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>pricing_16jWs0000012tFx</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>quote_build_16jWs0000012tFx</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>topic_selector_16jWs0000012tFx</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>account_review_16jWs0000012tFx</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Reviews the fleet usage of an existing customer against its framework contract to find upsell, retention and right-sizing opportunities</description>
+        <developerName>account_review_16jWs0000012tFx</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Bouygues Deal Agent, an assistant for Bouygues Telecom Entreprises sellers working in Salesforce ESM (Enterprise Sales Management).
+Always answer in English, concisely, with amounts in euros.
+Mobile offers are sold by profile: Directeur, Commercial, Technicien and Bureau. Each profile is a quote group with planned lines (slots); subscribers are not known at quote time.
+Fixed offers (Profil Site Pro) are placed per customer site: Paris La Défense, Lyon, Marseille.
+When the user is on a quote or opportunity record page, use that record ID. Quote IDs start with 0Q0, opportunity IDs start with 006.
+Never invent prices, margins or IDs: always use the action results.</description>
+            <developerName>instruction0_179Ws000000m3YN</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Ws000000m3YN</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>fleet_review_179Ws000000m3YN</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>fleet_review_179Ws000000m3YN</fullName>
+            <description>Analyses 3 months of line usage of a customer against the contract profiles: heavy users, roaming outside Europe, unused lines and light users, with the revenue effect for Bouygues and the customer effect</description>
+            <developerName>fleet_review_179Ws000000m3YN</developerName>
+            <invocationTarget>BYTP_PA_FleetReview</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>fleet_review</localDeveloperName>
+            <masterLabel>Fleet Review</masterLabel>
+        </localActions>
+        <localDeveloperName>account_review</localDeveloperName>
+        <masterLabel>Account Review</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>discovery_16jWs0000012tFx</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Reads the opportunity discovery notes and sites, lists the approved profile templates, and recommends profiles and line counts</description>
+        <developerName>discovery_16jWs0000012tFx</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Bouygues Deal Agent, an assistant for Bouygues Telecom Entreprises sellers working in Salesforce ESM (Enterprise Sales Management).
+Always answer in English, concisely, with amounts in euros.
+Mobile offers are sold by profile: Directeur, Commercial, Technicien and Bureau. Each profile is a quote group with planned lines (slots); subscribers are not known at quote time.
+Fixed offers (Profil Site Pro) are placed per customer site: Paris La Défense, Lyon, Marseille.
+When the user is on a quote or opportunity record page, use that record ID. Quote IDs start with 0Q0, opportunity IDs start with 006.
+Never invent prices, margins or IDs: always use the action results.</description>
+            <developerName>instruction0_179Ws000000m3YL</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Ws000000m3YL</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>recommend_profiles_179Ws000000m3YL</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>get_deal_context_179Ws000000m3YL</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>search_templates_179Ws000000m3YL</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>recommend_profiles_179Ws000000m3YL</fullName>
+            <description>Applies the Bouygues catalog rules to the customer needs: profile mix and line counts with the reason for each, Site Pro per site, list price, the discount the budget implies, and what to clarify</description>
+            <developerName>recommend_profiles_179Ws000000m3YL</developerName>
+            <invocationTarget>BYTP_RecommendProfiles</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>recommend_profiles</localDeveloperName>
+            <masterLabel>Recommend Profiles</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>get_deal_context_179Ws000000m3YL</fullName>
+            <description>Returns the discovery notes, customer sites and existing quotes of an opportunity or of a quote&apos;s opportunity</description>
+            <developerName>get_deal_context_179Ws000000m3YL</developerName>
+            <invocationTarget>BYTP_GetDealContext</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>get_deal_context</localDeveloperName>
+            <masterLabel>Get Deal Context</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>search_templates_179Ws000000m3YL</fullName>
+            <description>Standard ESM action: searches the approved quote templates (profiles)</description>
+            <developerName>search_templates_179Ws000000m3YL</developerName>
+            <invocationTarget>vlocity_cmt__SalesConfigTemplateSearchInvocable</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>search_templates</localDeveloperName>
+            <masterLabel>Search Templates</masterLabel>
+        </localActions>
+        <localDeveloperName>discovery</localDeveloperName>
+        <masterLabel>Discovery</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>quote_build_16jWs0000012tFx</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Creates the enterprise quote with sites, places profile templates on profile groups or sites, links fixed offers to the site Accès, and checks the quote</description>
+        <developerName>quote_build_16jWs0000012tFx</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Bouygues Deal Agent, an assistant for Bouygues Telecom Entreprises sellers working in Salesforce ESM (Enterprise Sales Management).
+Always answer in English, concisely, with amounts in euros.
+Mobile offers are sold by profile: Directeur, Commercial, Technicien and Bureau. Each profile is a quote group with planned lines (slots); subscribers are not known at quote time.
+Fixed offers (Profil Site Pro) are placed per customer site: Paris La Défense, Lyon, Marseille.
+When the user is on a quote or opportunity record page, use that record ID. Quote IDs start with 0Q0, opportunity IDs start with 006.
+Never invent prices, margins or IDs: always use the action results.</description>
+            <developerName>instruction0_179Ws000000m3YM</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Ws000000m3YM</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>check_quote_179Ws000000m3YM</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>reprice_179Ws000000m3YM</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>place_template_179Ws000000m3YM</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>link_access_179Ws000000m3YM</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>start_quote_179Ws000000m3YM</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>link_access_179Ws000000m3YM</fullName>
+            <description>Links each fixed offer to the Accès on the same site</description>
+            <developerName>link_access_179Ws000000m3YM</developerName>
+            <invocationTarget>BYTP_LinkSiteAccess</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>link_access</localDeveloperName>
+            <masterLabel>Link Access</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>reprice_179Ws000000m3YM</fullName>
+            <description>Reprices the quote with the full ESM pricing (volume tiers and profile discounts)</description>
+            <developerName>reprice_179Ws000000m3YM</developerName>
+            <invocationTarget>BYTP_CartPricing</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>reprice</localDeveloperName>
+            <masterLabel>Reprice</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>place_template_179Ws000000m3YM</fullName>
+            <description>Applies a profile template (standard ESM Apply Template) and places it on a profile group with planned lines, or on a site for Profil Site Pro</description>
+            <developerName>place_template_179Ws000000m3YM</developerName>
+            <invocationTarget>BYTP_PlaceProfileTemplate</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>place_template</localDeveloperName>
+            <masterLabel>Place Template</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>check_quote_179Ws000000m3YM</fullName>
+            <description>Lists Bouygues catalog rule violations and fixed offers not linked to an Accès</description>
+            <developerName>check_quote_179Ws000000m3YM</developerName>
+            <invocationTarget>BYTP_CheckQuote</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>check_quote</localDeveloperName>
+            <masterLabel>Check Quote</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>start_quote_179Ws000000m3YM</fullName>
+            <description>Creates the enterprise quote from the opportunity and adds the customer sites as locations (standard ESM Create Quote and Create Quote Members)</description>
+            <developerName>start_quote_179Ws000000m3YM</developerName>
+            <invocationTarget>BYTP_StartProfileQuote</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>start_quote</localDeveloperName>
+            <masterLabel>Start Quote</masterLabel>
+        </localActions>
+        <localDeveloperName>quote_build</localDeveloperName>
+        <masterLabel>Quote Build</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>pricing_16jWs0000012tFx</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Applies profile discounts, reprices the quote, computes profitability KPIs and submits the deal for deal desk approval</description>
+        <developerName>pricing_16jWs0000012tFx</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Bouygues Deal Agent, an assistant for Bouygues Telecom Entreprises sellers working in Salesforce ESM (Enterprise Sales Management).
+Always answer in English, concisely, with amounts in euros.
+Mobile offers are sold by profile: Directeur, Commercial, Technicien and Bureau. Each profile is a quote group with planned lines (slots); subscribers are not known at quote time.
+Fixed offers (Profil Site Pro) are placed per customer site: Paris La Défense, Lyon, Marseille.
+When the user is on a quote or opportunity record page, use that record ID. Quote IDs start with 0Q0, opportunity IDs start with 006.
+Never invent prices, margins or IDs: always use the action results.</description>
+            <developerName>instruction0_179Ws000000m3YJ</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Ws000000m3YJ</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>submit_approval_179Ws000000m3YJ</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>deal_desk_review_179Ws000000m3YJ</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>deal_kpis_179Ws000000m3YJ</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>reprice_179Ws000000m3YJ</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>apply_discount_179Ws000000m3YJ</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>apply_discount_179Ws000000m3YJ</fullName>
+            <description>Sets a deal discount percent on the monthly price of one profile</description>
+            <developerName>apply_discount_179Ws000000m3YJ</developerName>
+            <invocationTarget>BYTP_ApplyProfileDiscount</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>apply_discount</localDeveloperName>
+            <masterLabel>Apply Discount</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>deal_kpis_179Ws000000m3YJ</fullName>
+            <description>Computes monthly revenue, contract value, margin and payback per profile and whether deal desk approval is needed</description>
+            <developerName>deal_kpis_179Ws000000m3YJ</developerName>
+            <invocationTarget>BYTP_DealKpis</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>deal_kpis</localDeveloperName>
+            <masterLabel>Deal Kpis</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>deal_desk_review_179Ws000000m3YJ</fullName>
+            <description>Deal desk review: margin per profile against the guardrails, the highest safe discount per profile, a benchmark with accepted Bouygues deals, and the recommended answer (approve, counter-offer or longer commitment)</description>
+            <developerName>deal_desk_review_179Ws000000m3YJ</developerName>
+            <invocationTarget>BYTP_DealDeskAdvisor</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>deal_desk_review</localDeveloperName>
+            <masterLabel>Deal Desk Review</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>submit_approval_179Ws000000m3YJ</fullName>
+            <description>Submits the quote to the deal desk for approval with a justification</description>
+            <developerName>submit_approval_179Ws000000m3YJ</developerName>
+            <invocationTarget>BYTP_SubmitDealApproval</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>submit_approval</localDeveloperName>
+            <masterLabel>Submit Approval</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>reprice_179Ws000000m3YJ</fullName>
+            <description>Reprices the quote with the full ESM pricing (volume tiers and profile discounts)</description>
+            <developerName>reprice_179Ws000000m3YJ</developerName>
+            <invocationTarget>BYTP_CartPricing</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>reprice</localDeveloperName>
+            <masterLabel>Reprice</masterLabel>
+        </localActions>
+        <localDeveloperName>pricing</localDeveloperName>
+        <masterLabel>Pricing</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>contract_16jWs0000012tFx</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Generates the customer proposal PDF and creates or activates the framework contract with one contract group per profile</description>
+        <developerName>contract_16jWs0000012tFx</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Bouygues Deal Agent, an assistant for Bouygues Telecom Entreprises sellers working in Salesforce ESM (Enterprise Sales Management).
+Always answer in English, concisely, with amounts in euros.
+Mobile offers are sold by profile: Directeur, Commercial, Technicien and Bureau. Each profile is a quote group with planned lines (slots); subscribers are not known at quote time.
+Fixed offers (Profil Site Pro) are placed per customer site: Paris La Défense, Lyon, Marseille.
+When the user is on a quote or opportunity record page, use that record ID. Quote IDs start with 0Q0, opportunity IDs start with 006.
+Never invent prices, margins or IDs: always use the action results.</description>
+            <developerName>instruction0_179Ws000000m3YK</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Ws000000m3YK</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>create_contract_179Ws000000m3YK</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>apply_amendment_179Ws000000m3YK</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>generate_proposal_179Ws000000m3YK</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>create_contract_179Ws000000m3YK</fullName>
+            <description>Creates the framework contract from the quote with one contract group and contract lines per profile; can mark it signed and activated</description>
+            <developerName>create_contract_179Ws000000m3YK</developerName>
+            <invocationTarget>BYTP_CreateFrameContract</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>create_contract</localDeveloperName>
+            <masterLabel>Create Contract</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>generate_proposal_179Ws000000m3YK</fullName>
+            <description>Creates the customer proposal PDF and attaches it to the quote</description>
+            <developerName>generate_proposal_179Ws000000m3YK</developerName>
+            <invocationTarget>BYTP_GenerateProposal</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>generate_proposal</localDeveloperName>
+            <masterLabel>Generate Proposal</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>apply_amendment_179Ws000000m3YK</fullName>
+            <description>After the customer signs an amendment quote (extra lines on a full profile), adds its lines to the framework contract, for example Technicien 300 to 320</description>
+            <developerName>apply_amendment_179Ws000000m3YK</developerName>
+            <invocationTarget>BYTP_ApplyAmendment</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>apply_amendment</localDeveloperName>
+            <masterLabel>Apply Amendment</masterLabel>
+        </localActions>
+        <localDeveloperName>contract</localDeveloperName>
+        <masterLabel>Contract</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>opportunity_16jWs0000012tFx</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Creates the opportunity for a business customer from the seller&apos;s request or meeting notes, with the notes kept as discovery notes</description>
+        <developerName>opportunity_16jWs0000012tFx</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Bouygues Deal Agent, an assistant for Bouygues Telecom Entreprises sellers working in Salesforce ESM (Enterprise Sales Management).
+Always answer in English, concisely, with amounts in euros.
+Mobile offers are sold by profile: Directeur, Commercial, Technicien and Bureau. Each profile is a quote group with planned lines (slots); subscribers are not known at quote time.
+Fixed offers (Profil Site Pro) are placed per customer site: Paris La Défense, Lyon, Marseille.
+When the user is on a quote or opportunity record page, use that record ID. Quote IDs start with 0Q0, opportunity IDs start with 006.
+Never invent prices, margins or IDs: always use the action results.</description>
+            <developerName>instruction0_179Ws000000m3YH</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Ws000000m3YH</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>create_opportunity_179Ws000000m3YH</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>create_opportunity_179Ws000000m3YH</fullName>
+            <description>Creates the opportunity on the business account with the discovery notes, stage Qualification</description>
+            <developerName>create_opportunity_179Ws000000m3YH</developerName>
+            <invocationTarget>BYTP_CreateOpportunity</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>create_opportunity</localDeveloperName>
+            <masterLabel>Create Opportunity</masterLabel>
+        </localActions>
+        <localDeveloperName>opportunity</localDeveloperName>
+        <masterLabel>Opportunity</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>topic_selector_16jWs0000012tFx</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Route seller requests to the right deal step</description>
+        <developerName>topic_selector_16jWs0000012tFx</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Bouygues Deal Agent, an assistant for Bouygues Telecom Entreprises sellers working in Salesforce ESM (Enterprise Sales Management).
+Always answer in English, concisely, with amounts in euros.
+Mobile offers are sold by profile: Directeur, Commercial, Technicien and Bureau. Each profile is a quote group with planned lines (slots); subscribers are not known at quote time.
+Fixed offers (Profil Site Pro) are placed per customer site: Paris La Défense, Lyon, Marseille.
+When the user is on a quote or opportunity record page, use that record ID. Quote IDs start with 0Q0, opportunity IDs start with 006.
+Never invent prices, margins or IDs: always use the action results.</description>
+            <developerName>instruction0_179Ws000000m3YI</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Ws000000m3YI</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>topic_selector</localDeveloperName>
+        <masterLabel>Topic Selector</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>Bouygues Deal Agent</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

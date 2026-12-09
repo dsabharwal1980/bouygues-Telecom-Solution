@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses><apexClass>BYTP_AssistantController</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>BYTP_PortalController</apexClass><enabled>true</enabled></classAccesses>
+    <custom>true</custom>
+    <description>Enterprise telecom admin on the Bouygues Pro portal</description>
+    <userLicense>Customer Community</userLicense>
+    <userPermissions><enabled>true</enabled><name>ApiEnabled</name></userPermissions>
+</Profile>

@@ -1,0 +1,68 @@
+<template>
+    <div class="card">
+        <div class={headCls}><span class="brand">bouygues <b>Pro</b></span><span class="t">{title}</span></div>
+        <template lwc:if={isProfiles}>
+            <div class="list">
+                <template for:each={profiles} for:item="p">
+                    <div key={p.key} class="prof">
+                        <div class="ph"><span class="ic">{p.icon}</span><span class="pn">{p.name}</span><span class={p.tagCls}>{p.tag}</span></div>
+                        <div class="price">{p.price}</div>
+                        <div class="ben">{p.benefits}</div>
+                        <div class="bar"><div class={p.barCls} style={p.barStyle}></div></div>
+                        <div class="us">{p.usage}</div>
+                    </div>
+                </template>
+            </div>
+            <div class="foot">{subtitle}</div>
+        </template>
+        <template lwc:if={isUpgrades}>
+            <div class="list">
+                <template for:each={upgrades} for:item="u">
+                    <div key={u.key} class="prof">
+                        <div class="ph"><span class="ic">↑</span><span class="pn">{u.name}</span><span class="tag">{u.price}</span></div>
+                        <div class="price">{u.product}</div>
+                        <div class="ben">{u.benefits}</div>
+                        <div class="us">Indicative, {u.list} at your contract discount</div>
+                    </div>
+                </template>
+            </div>
+            <div class="foot">{subtitle}</div>
+        </template>
+        <template lwc:if={isInsights}>
+            <div class="list">
+                <template for:each={insights} for:item="x">
+                    <div key={x.key} class="ins"><div class="ins-h"><span class="ins-n">{x.n}</span><b>{x.title}</b><span class={x.impactCls}>{x.impact}</span></div><div class="ins-t">{x.text}</div></div>
+                </template>
+            </div>
+            <div class="foot">{subtitle}</div>
+        </template>
+        <template lwc:if={isReview}>
+            <div class="list">
+                <template for:each={reviewItems} for:item="w">
+                    <div key={w.key} class="row"><div><div class="who">! {w.who}</div><div class="what">{w.text}</div></div></div>
+                </template>
+            </div>
+        </template>
+        <template lwc:if={isLines}>
+            <div class="list">
+                <template for:each={lines} for:item="l">
+                    <div key={l.key} class="row"><div><div class="who">{l.who}</div><div class="what">{l.what}</div><div class="what">{l.phone} {l.num}</div></div><span class={l.stCls}>{l.st}</span></div>
+                </template>
+            </div>
+            <div class="foot">{subtitle}</div>
+        </template>
+        <template lwc:if={isOrders}>
+            <div class="list">
+                <template for:each={orders} for:item="o">
+                    <div key={o.key} class="row"><div><div class="who">{o.ref}</div><div class="what">{o.what}</div></div><span class={o.stCls}>{o.st}</span></div>
+                </template>
+            </div>
+        </template>
+        <template lwc:if={isStatus}>
+            <div class="status"><span class="si">{statusIcon}</span><p>{subtitle}</p></div>
+            <template lwc:if={hasFacts}>
+                <div class="facts"><template for:each={facts} for:item="f"><div key={f.key} class="fact"><span>{f.k}</span><b>{f.v}</b></div></template></div>
+            </template>
+        </template>
+    </div>
+</template>

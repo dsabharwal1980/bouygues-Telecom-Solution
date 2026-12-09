@@ -1,0 +1,5 @@
+{
+  "title" : "Bouygues Pro agent card",
+  "description" : "Lines, orders, order confirmations, change requests, amendments and checks shown by the Assistant Bouygues Pro",
+  "lightning:type" : "@apexClassType/c__BYTP_AgentCards$Card"
+}

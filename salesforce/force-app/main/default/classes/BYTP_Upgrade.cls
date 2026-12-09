@@ -1,0 +1,123 @@
+/**
+ * Content-change amendment of a framework contract profile (e.g. Technicien gets the Commercial package: 100 Go + Samsung).
+ *  options()        upgrade menu = the other approved profile packages (catalog templates), list and indicative price
+ *  requestUpgrade() amendment quote linked to the framework contract, chosen package placed on the profile group for all its seats
+ *  apply()          after signature: the profile's contract line is end-dated (Inactive) and a new line is added in the same
+ *                   contract group (Original Line Item = old line). The new line fires the order template sync.
+ */
+public without sharing class BYTP_Upgrade {
+    public static final String CONTENT_TAG = '[CONTENT CHANGE]';
+
+    public class Option {
+        @AuraEnabled public String packageName;   // Directeur, Commercial, ... (profile package)
+        @AuraEnabled public String templateName;  // Profil Commercial
+        @AuraEnabled public String productId;
+        @AuraEnabled public String productName;
+        @AuraEnabled public String benefits;
+        @AuraEnabled public Decimal listPrice;
+        @AuraEnabled public Decimal indicativePrice;
+    }
+    public class Result {
+        @AuraEnabled public Boolean ok = false; @AuraEnabled public String message; @AuraEnabled public String quoteId; @AuraEnabled public String quoteNumber;
+    }
+
+    /** Upgrade menu for a profile: every other approved mobile package, priced at the profile's current discount (indicative). */
+    public static List<Option> options(Id acc, String profileName) { return options(BYTP_Portal.profile(acc, profileName)); }
+    public static List<Option> options(BYTP_Portal.Profile p) {
+        List<Option> res = new List<Option>();
+        if (p == null || !BYTP_Portal.MOBILE.contains(p.name)) return res;
+        Map<String, Decimal> listPrice = new Map<String, Decimal>();
+        Map<Id, String> pkgByOrder = new Map<Id, String>();
+        Map<String, String> pkgByTemplateName = new Map<String, String>();
+        for (String pkg : BYTP_Portal.ORDER_TEMPLATE.keySet()) pkgByTemplateName.put(BYTP_Portal.ORDER_TEMPLATE.get(pkg), pkg);
+        for (vlocity_cmt__SalesConfigTemplate__c t : [SELECT Name, vlocity_cmt__TemplateOrderId__c, vlocity_cmt__TemplateQuoteId__c, vlocity_cmt__TemplateQuoteId__r.vlocity_cmt__EffectiveRecurringTotal__c
+                FROM vlocity_cmt__SalesConfigTemplate__c WHERE vlocity_cmt__Status__c = 'Approved' AND (Name LIKE 'Profil %') ORDER BY CreatedDate]) {
+            if (pkgByTemplateName.containsKey(t.Name) && t.vlocity_cmt__TemplateOrderId__c != null) pkgByOrder.put(t.vlocity_cmt__TemplateOrderId__c, pkgByTemplateName.get(t.Name));
+            else if (t.vlocity_cmt__TemplateQuoteId__c != null) listPrice.put(t.Name.removeStart('Profil ').trim(), nz(t.vlocity_cmt__TemplateQuoteId__r.vlocity_cmt__EffectiveRecurringTotal__c));
+        }
+        Map<String, OrderItem> rootByPkg = new Map<String, OrderItem>();
+        for (OrderItem i : [SELECT OrderId, Product2Id, Product2.Name FROM OrderItem WHERE OrderId IN :pkgByOrder.keySet() AND vlocity_cmt__ParentItemId__c = null ORDER BY vlocity_cmt__LineNumber__c])
+            if (!rootByPkg.containsKey(pkgByOrder.get(i.OrderId))) rootByPkg.put(pkgByOrder.get(i.OrderId), i);
+        for (String pkg : new List<String>{ 'Directeur', 'Commercial', 'Technicien', 'Bureau' }) {
+            OrderItem root = rootByPkg.get(pkg);
+            if (root == null || !listPrice.containsKey(pkg) || root.Product2Id == (Id) p.productId) continue;   // current content is not an upgrade
+            Option o = new Option();
+            o.packageName = pkg; o.templateName = 'Profil ' + pkg; o.productId = root.Product2Id; o.productName = root.Product2.Name;
+            o.benefits = BYTP_Portal.BENEFITS.get(pkg);
+            o.listPrice = listPrice.get(pkg);
+            o.indicativePrice = (o.listPrice * (1 - nz(p.discount) / 100)).setScale(2);
+            res.add(o);
+        }
+        return res;
+    }
+
+    /** Customer request: amendment quote for the whole profile with the chosen package, linked to the framework contract. */
+    public static Result requestUpgrade(Id acc, String profileName, String packageName, String requestedBy) {
+        Result r = new Result();
+        BYTP_Portal.Profile p = BYTP_Portal.profile(acc, profileName);
+        Contract c = BYTP_Portal.activeContract(acc);
+        Option chosen;
+        for (Option o : options(p)) if (o.packageName.equalsIgnoreCase(String.valueOf(packageName).trim()) || o.productName.equalsIgnoreCase(String.valueOf(packageName).trim())) chosen = o;
+        if (p == null || c == null) { r.message = 'No profile named "' + profileName + '" in your contract.'; return r; }
+        if (chosen == null) { r.message = 'This package is not an upgrade option for the ' + p.name + ' profile. Ask for the upgrade options to see what is available.'; return r; }
+        Account a = [SELECT Name FROM Account WHERE Id = :acc];
+        String what = p.name + ': ' + p.productName + ' → ' + chosen.productName;
+        String note = CONTENT_TAG + ' Amendment request from the Bouygues Pro portal' + (String.isBlank(requestedBy) ? '' : ' by ' + requestedBy) + '. Profile ' + what
+            + ' for all ' + p.contracted.intValue() + ' seats, contract ' + c.ContractNumber + '. Indicative price €' + chosen.indicativePrice + '/line/month (list €' + chosen.listPrice + ', current discount ' + p.discount + ' %).';
+        Opportunity o = new Opportunity(Name = (a.Name + ' – Avenant ' + p.name + ' → package ' + chosen.packageName).left(120), AccountId = acc, StageName = 'Proposal/Price Quote',
+            CloseDate = Date.today().addDays(14), ContractId = c.Id, Description = note.left(32000));
+        insert o;
+        BYTP_StartProfileQuote.Input si = new BYTP_StartProfileQuote.Input(); si.opportunityId = o.Id;
+        si.quoteName = (a.Name + ' – Avenant contrat ' + c.ContractNumber + ' (' + p.name + ' → ' + chosen.packageName + ')').left(80);
+        Id q = (Id) BYTP_StartProfileQuote.start(new List<BYTP_StartProfileQuote.Input>{ si })[0].quoteId;
+        update new Quote(Id = q, ContractId = c.Id, vlocity_cmt__FrameContractId__c = c.Id, Description = note.left(32000));
+        BYTP_PlaceProfileTemplate.Input pi = new BYTP_PlaceProfileTemplate.Input(); pi.quoteId = q; pi.templateName = chosen.templateName; pi.profileName = p.name; pi.slots = p.contracted.intValue();
+        BYTP_PlaceProfileTemplate.place(new List<BYTP_PlaceProfileTemplate.Input>{ pi });
+        if (nz(p.discount) > 0) BYTP_Deal.setDiscount(q, p.name, p.discount);
+        if (!Test.isRunningTest()) System.enqueueJob(new BYTP_Portal.Reprice(q));
+        r.ok = true; r.quoteId = q; r.quoteNumber = [SELECT QuoteNumber FROM Quote WHERE Id = :q].QuoteNumber;
+        r.message = 'Amendment quote ' + r.quoteNumber + ' created: ' + what + ' for all ' + p.contracted.intValue() + ' ' + p.name + ' seats, indicative €' + chosen.indicativePrice
+            + '/line/month. Your Bouygues account manager confirms the price and sends it for signature; once signed, new ' + p.name + ' lines get the new package.';
+        return r;
+    }
+    public static Boolean isContentChange(Id quoteId) {
+        Quote q = [SELECT Description FROM Quote WHERE Id = :quoteId];
+        return q.Description != null && q.Description.contains(CONTENT_TAG);
+    }
+
+    /** After signature: end-date the profile's contract line and add the new one (same group, same seats, new bundle and price). */
+    public static String apply(Id quoteId) {
+        Quote q = [SELECT ContractId, Contract.ContractNumber FROM Quote WHERE Id = :quoteId];
+        if (q.ContractId == null) return 'This quote is not an amendment of a contract.';
+        Map<Id, QuoteLineItem> roots = new Map<Id, QuoteLineItem>([SELECT Id, Product2Id, Product2.Name, PricebookEntryId, Quantity, vlocity_cmt__RecurringTotal__c,
+            vlocity_cmt__OneTimeTotal__c, vlocity_cmt__AttributeSelectedValues__c FROM QuoteLineItem WHERE QuoteId = :quoteId AND vlocity_cmt__ParentItemId__c = null]);
+        Datetime now = System.now();
+        List<String> done = new List<String>();
+        for (BYTP_Deal.Profile p : BYTP_Deal.profiles(quoteId)) {
+            if (!BYTP_Portal.MOBILE.contains(p.name) || p.rootIds.isEmpty()) continue;
+            QuoteLineItem r = roots.get(p.rootIds[0]);
+            List<vlocity_cmt__ContractLineItem__c> cur = [SELECT Id, Name, vlocity_cmt__ContractGroupId__c, vlocity_cmt__Quantity__c, vlocity_cmt__EffectiveEndDate__c, vlocity_cmt__Product2Id__c
+                FROM vlocity_cmt__ContractLineItem__c WHERE vlocity_cmt__ContractId__c = :q.ContractId AND vlocity_cmt__ContractGroupId__r.Name = :p.name AND vlocity_cmt__LineStatus__c != 'Inactive' LIMIT 1];
+            if (r == null || cur.isEmpty()) continue;
+            vlocity_cmt__ContractLineItem__c old = cur[0];
+            Decimal seats = nz(old.vlocity_cmt__Quantity__c);
+            Decimal qty = r.Quantity == null || r.Quantity == 0 ? 1 : r.Quantity;
+            Decimal perLine = (nz(r.vlocity_cmt__RecurringTotal__c) / qty).setScale(2);
+            Datetime originalEnd = old.vlocity_cmt__EffectiveEndDate__c;
+            old.vlocity_cmt__LineStatus__c = 'Inactive'; old.vlocity_cmt__Status__c = 'Inactive'; old.vlocity_cmt__EffectiveEndDate__c = now;
+            update old;
+            insert new vlocity_cmt__ContractLineItem__c(vlocity_cmt__ContractId__c = q.ContractId, vlocity_cmt__ContractGroupId__c = old.vlocity_cmt__ContractGroupId__c,
+                vlocity_cmt__Product2Id__c = r.Product2Id, vlocity_cmt__PricebookEntryId__c = String.valueOf(r.PricebookEntryId), Name = (p.name + ' – ' + r.Product2.Name).left(80),
+                vlocity_cmt__Quantity__c = seats, vlocity_cmt__RecurringCharge__c = perLine, vlocity_cmt__RecurringTotal__c = (perLine * seats).setScale(2),
+                vlocity_cmt__RecurringManualDiscount__c = p.discount, vlocity_cmt__OneTimeCharge__c = (nz(r.vlocity_cmt__OneTimeTotal__c) / qty).setScale(2),
+                vlocity_cmt__EffectiveStartDate__c = now, vlocity_cmt__EffectiveEndDate__c = originalEnd,
+                vlocity_cmt__LineStatus__c = 'Active', vlocity_cmt__Status__c = 'Active', vlocity_cmt__OriginalLineItemId__c = old.Id,
+                vlocity_cmt__QuoteLineItem__c = r.Id, vlocity_cmt__AttributeSelectedValues__c = r.vlocity_cmt__AttributeSelectedValues__c);
+            done.add(p.name + ': ' + old.Name.substringAfter('– ') + ' → ' + r.Product2.Name + ' (€' + perLine + '/line, ' + seats.intValue() + ' seats)');
+        }
+        update new Quote(Id = quoteId, Status = 'Accepted');
+        return done.isEmpty() ? 'No profile content to change on this quote.'
+            : 'Contract ' + q.Contract.ContractNumber + ' amended: ' + String.join(done, '; ') + '. The previous line is end-dated and kept for history; the customer order template is being refreshed.';
+    }
+    static Decimal nz(Decimal d) { return d == null ? 0 : d; }
+}

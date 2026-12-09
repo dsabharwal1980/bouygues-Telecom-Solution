@@ -1,0 +1,5 @@
+{
+  "title" : "Bouygues Pro profiles card",
+  "description" : "Contract profiles with prices and lines left, shown by the Assistant Bouygues Pro",
+  "lightning:type" : "@apexClassType/c__BYTP_PA_Profiles$ProfileCard"
+}

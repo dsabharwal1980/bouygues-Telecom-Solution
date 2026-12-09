@@ -1,0 +1,29 @@
+<template>
+    <button class="fab" onclick={toggle} aria-label="Assistant Bouygues Pro">
+        <span class="dot"></span><span class="fab-t">Assistant Bouygues Pro</span>
+    </button>
+    <div class={panelCls}>
+        <div class="head">
+            <div class="avatar">B</div>
+            <div class="ht"><div class="hn">Assistant Bouygues Pro</div><div class="hs"><span class="on"></span>Online · Bouygues Telecom Entreprises</div></div>
+            <button class="close" onclick={toggle} aria-label="Close">×</button>
+        </div>
+        <div class="body">
+            <template for:each={messages} for:item="m">
+                <div key={m.key} class={m.cls}>
+                    <template lwc:if={m.text}><div class="bubble">{m.text}</div></template>
+                    <template lwc:if={m.card}><div class="cardwrap"><c-bytp-card-renderer value={m.card}></c-bytp-card-renderer></div></template>
+                </div>
+            </template>
+            <template lwc:if={busy}><div class="msg bot"><div class="bubble typing"><span></span><span></span><span></span></div></div></template>
+            <template lwc:if={hasSuggestions}>
+                <div class="chips"><template for:each={chips} for:item="c"><button key={c.key} class="chip" data-label={c.label} onclick={chip}>{c.label}</button></template></div>
+            </template>
+        </div>
+        <div class="foot">
+            <input type="text" placeholder="Ask about profiles, orders, lines, RIO…" value={text} oninput={onInput} onkeydown={onKey}/>
+            <button class="send" onclick={send} disabled={busy} aria-label="Send">➤</button>
+        </div>
+        <div class="powered">Powered by Agentforce · Bouygues Pro actions</div>
+    </div>
+</template>

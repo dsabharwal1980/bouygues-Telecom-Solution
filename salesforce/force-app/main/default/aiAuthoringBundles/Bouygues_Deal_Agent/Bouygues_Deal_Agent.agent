@@ -1,0 +1,526 @@
+config:
+  developer_name: "Bouygues_Deal_Agent"
+  agent_label: "Bouygues Deal Agent"
+  description: "Helps Bouygues Telecom Entreprises sellers build profile-based enterprise quotes in ESM, price and discount profiles, check profitability, get deal desk approval, and produce the proposal and framework contract."
+  agent_template: "EmployeeCopilot__AgentforceEmployeeAgent"
+  agent_type: "AgentforceEmployeeAgent"
+
+variables:
+  currentRecordId: mutable string = ""
+    description: "Id of the record the seller has open in Lightning Experience. Set by the Agentforce panel."
+    visibility: "External"
+  currentObjectApiName: mutable string = ""
+    description: "API name of the object of the open record, for example Quote or Opportunity. Set by the Agentforce panel."
+    visibility: "External"
+  quote_id: mutable string = ""
+    description: "Salesforce ID of the enterprise quote being worked on (starts with 0Q0)"
+  opportunity_id: mutable string = ""
+    description: "Salesforce ID of the opportunity (starts with 006)"
+  needs_reprice: mutable boolean = False
+    description: "True after a discount change, until the quote is repriced and KPIs refreshed"
+  kpi_summary: mutable string = ""
+    description: "Latest profitability summary of the quote"
+  approval_required: mutable boolean = False
+    description: "True when the deal needs deal desk approval"
+
+system:
+  messages:
+    welcome: "Hi! I'm the Bouygues Deal Agent. I can create the opportunity from your meeting notes, turn a customer email or tender into a reasoned profile proposal, build and price the quote, review the deal for the deal desk, prepare the proposal and contract, and review an existing customer's fleet for upsell and retention."
+    error: "Sorry, something went wrong. Please try again."
+  instructions: |
+    You are the Bouygues Deal Agent, an assistant for Bouygues Telecom Entreprises sellers working in Salesforce ESM (Enterprise Sales Management).
+    Always answer in English, concisely, with amounts in euros.
+    Mobile offers are sold by profile: Directeur, Commercial, Technicien and Bureau. Each profile is a quote group with planned lines (slots); subscribers are not known at quote time.
+    Fixed offers (Profil Site Pro) are placed per customer site: Paris La Défense, Lyon, Marseille.
+    When the user is on a quote or opportunity record page, use that record ID. Quote IDs start with 0Q0, opportunity IDs start with 006.
+    Never invent prices, margins or IDs: always use the action results.
+
+start_agent topic_selector:
+  description: "Route seller requests to the right deal step"
+  reasoning:
+    instructions: ->
+      | Route the seller's request:
+      | - A new customer request, meeting notes, or creating an opportunity -> opportunity
+      | - Understanding the customer's needs, recommending profiles, listing profile templates -> discovery
+      | - Creating the quote, adding profiles or sites, linking Accès, checking the quote -> quote_build
+      | - Discounts, prices, margin, KPIs, deal desk approval -> pricing
+      | - Proposal document, framework contract, signature, signed amendments -> contract
+      | - Reviewing an existing customer's fleet usage, upsell or retention opportunities, account review -> account_review
+      | - Deal desk review of a quote, whether to approve a discount, a counter-offer -> pricing
+      if @variables.quote_id != "":
+        | Current quote: {!@variables.quote_id}. "This quote" means this record: use it as quoteId and do not ask for an ID.
+      if @variables.opportunity_id != "":
+        | Current opportunity: {!@variables.opportunity_id}. "This opportunity" means this record: use it and do not ask for an ID.
+    actions:
+      go_opportunity: @utils.transition to @topic.opportunity
+        description: "Create the opportunity for a customer from the seller's request or meeting notes"
+      go_discovery: @utils.transition to @topic.discovery
+        description: "Customer needs, profile recommendations, available profile templates"
+      go_quote: @utils.transition to @topic.quote_build
+        description: "Create the quote, place profile templates on groups or sites, link Accès, check the quote"
+      go_pricing: @utils.transition to @topic.pricing
+        description: "Profile discounts, repricing, margin KPIs and deal desk approval"
+      go_contract: @utils.transition to @topic.contract
+        description: "Generate the proposal PDF and create or activate the framework contract"
+      go_account_review: @utils.transition to @topic.account_review
+        description: "Fleet usage review of an existing customer: upsell, retention and right-sizing"
+
+topic opportunity:
+  description: "Creates the opportunity for a business customer from the seller's request or meeting notes, with the notes kept as discovery notes"
+  actions:
+    create_opportunity:
+      description: "Creates the opportunity on the business account with the discovery notes, stage Qualification"
+      inputs:
+        account: string
+          description: "Business account ID (starts with 001) or customer name"
+        opportunityName: string
+          description: "Opportunity name, for example Groupe Horizon – Flotte mobile & réseau 2027"
+        needs: string
+          description: "The seller's meeting notes or request, kept in full as discovery notes"
+        closeDate: string
+          description: "Expected decision date, format YYYY-MM-DD"
+        amount: number
+          description: "Estimated total contract value in euros"
+      outputs:
+        opportunityId: string
+          description: "New opportunity ID"
+        result: string
+          description: "Result message"
+        record: object
+          description: "The new opportunity, shown to the seller as a clickable record"
+          complex_data_type_name: "lightning__recordInfoType"
+          is_displayable: True
+      target: "apex://BYTP_CreateOpportunity"
+  reasoning:
+    instructions: ->
+      | Step 1: Call create_opportunity with:
+      | - account: the open account record ID when the seller is on an account page, otherwise the customer name given by the seller.
+      | - opportunityName: "<customer> – <short subject> <year>".
+      | - needs: the seller's meeting notes or request, copied in full.
+      | - closeDate: the decision date from the notes (YYYY-MM-DD), if any.
+      | - amount: the monthly budget times the commitment in months, if both are given.
+      | Step 2: Confirm in two or three lines: name, close date, amount, sites (the opportunity record is shown to the seller as a clickable card), then offer to recommend the profiles from the notes.
+      if @variables.currentObjectApiName == "Account" and @variables.currentRecordId != "":
+        | The seller is on account {!@variables.currentRecordId}: use it as account.
+    actions:
+      new_opportunity: @actions.create_opportunity
+        with account = ...
+        with opportunityName = ...
+        with needs = ...
+        with closeDate = ...
+        with amount = ...
+        set @variables.opportunity_id = @outputs.opportunityId
+      go_discovery: @utils.transition to @topic.discovery
+        description: "Seller wants the profile recommendation for the new opportunity"
+
+topic discovery:
+  description: "Reads the opportunity discovery notes and sites, lists the approved profile templates, and recommends profiles and line counts"
+  before_reasoning:
+    if @variables.quote_id == "" and @variables.currentObjectApiName == "Quote" and @variables.currentRecordId != "":
+      set @variables.quote_id = @variables.currentRecordId
+    if @variables.opportunity_id == "" and @variables.currentObjectApiName == "Opportunity" and @variables.currentRecordId != "":
+      set @variables.opportunity_id = @variables.currentRecordId
+  actions:
+    get_deal_context:
+      description: "Returns the discovery notes, customer sites and existing quotes of an opportunity or of a quote's opportunity"
+      inputs:
+        recordId: string
+          description: "Opportunity ID or quote ID"
+      outputs:
+        opportunityId: string
+          description: "Opportunity ID"
+        accountName: string
+          description: "Customer name"
+        needs: string
+          description: "Discovery notes describing the customer's needs"
+        sites: string
+          description: "Customer sites"
+        quotes: string
+          description: "Existing quotes on the opportunity"
+      target: "apex://BYTP_GetDealContext"
+    search_templates:
+      description: "Standard ESM action: searches the approved quote templates (profiles)"
+      inputs:
+        searchJson: string
+          description: "JSON with fields and value, for example {\"fields\":\"Name\",\"value\":\"Profil\"}"
+      outputs:
+        formattedOutput: string
+          description: "Readable list of matching templates"
+        success: boolean
+          description: "Whether the search succeeded"
+      target: "apex://vlocity_cmt__SalesConfigTemplateSearchInvocable"
+    recommend_profiles:
+      description: "Applies the Bouygues catalog rules to the customer needs: profile mix and line counts with the reason for each, Site Pro per site, list price, the discount the budget implies, and what to clarify"
+      inputs:
+        executives: object
+          description: "Number of executives or board members (0 if none)"
+          complex_data_type_name: "lightning__integerType"
+        salesStaff: object
+          description: "Number of sales people (0 if none)"
+          complex_data_type_name: "lightning__integerType"
+        fieldStaff: object
+          description: "Number of field technicians or engineers (0 if none)"
+          complex_data_type_name: "lightning__integerType"
+        officeStaff: object
+          description: "Number of office staff (0 if none)"
+          complex_data_type_name: "lightning__integerType"
+        travelOutsideEurope: object
+          description: "How many of these people travel regularly outside Europe; 0 if the text does not give a number"
+          complex_data_type_name: "lightning__integerType"
+        heavyDataUsers: object
+          description: "How many field or office people need a lot of data (video, hotspot, large files); 0 if not given"
+          complex_data_type_name: "lightning__integerType"
+        sites: string
+          description: "Office sites that need fixed connectivity, comma separated cities"
+        monthlyBudget: number
+          description: "Monthly budget in euros if given, otherwise leave empty"
+        termMonths: object
+          description: "Commitment in months if given, otherwise leave empty"
+          complex_data_type_name: "lightning__integerType"
+        notes: string
+          description: "The customer text (email, tender or meeting notes) in full"
+      outputs:
+        result: string
+          description: "Recommended profiles with the reasoning, price, discount implied and points to clarify"
+        planJson: string
+          description: "Profiles, line counts and sites to place on the quote"
+        discountNeeded: number
+          description: "Discount off list implied by the budget"
+        approvalLikely: boolean
+          description: "True when the budget implies a discount above seller authority"
+      target: "apex://BYTP_RecommendProfiles"
+  reasoning:
+    instructions: ->
+      | Read the deal context first (or use the customer email, tender or notes the seller pastes in the chat).
+      | Understand the text yourself: count the people per role (executives, sales, field, office), who travels outside Europe, who needs a lot of data, the office sites, the monthly budget and the commitment. Do not guess numbers that are not in the text: use 0 and let the action ask.
+      | Then call recommend_profiles with those values and the full text as notes.
+      | Present the result as a short table (profile, lines, why), the price and the discount implied, and the points to clarify with the customer. Explain the reasoning in your own words (for example why travellers outside Europe go to Directeur and heavy data users to Commercial).
+      | Offer to build the quote with this plan: in quote_build, place each template of the plan with its slots and a Site Pro per site.
+    actions:
+      read_context: @actions.get_deal_context
+        with recordId = ...
+        set @variables.opportunity_id = @outputs.opportunityId
+      list_templates: @actions.search_templates
+        with searchJson = "{\"fields\":\"Name\",\"value\":\"Profil\"}"
+      recommend: @actions.recommend_profiles
+        with executives = ...
+        with salesStaff = ...
+        with fieldStaff = ...
+        with officeStaff = ...
+        with travelOutsideEurope = ...
+        with heavyDataUsers = ...
+        with sites = ...
+        with monthlyBudget = ...
+        with termMonths = ...
+        with notes = ...
+      go_quote: @utils.transition to @topic.quote_build
+        description: "Seller agrees to build the quote"
+
+topic quote_build:
+  description: "Creates the enterprise quote with sites, places profile templates on profile groups or sites, links fixed offers to the site Accès, and checks the quote"
+  before_reasoning:
+    if @variables.quote_id == "" and @variables.currentObjectApiName == "Quote" and @variables.currentRecordId != "":
+      set @variables.quote_id = @variables.currentRecordId
+    if @variables.opportunity_id == "" and @variables.currentObjectApiName == "Opportunity" and @variables.currentRecordId != "":
+      set @variables.opportunity_id = @variables.currentRecordId
+  actions:
+    start_quote:
+      description: "Creates the enterprise quote from the opportunity and adds the customer sites as locations (standard ESM Create Quote and Create Quote Members)"
+      inputs:
+        opportunityId: string
+          description: "Opportunity ID"
+        quoteName: string
+          description: "Quote name"
+      outputs:
+        quoteId: string
+          description: "New quote ID"
+        result: string
+          description: "Result message"
+        record: object
+          description: "The new enterprise quote, shown to the seller as a clickable record"
+          complex_data_type_name: "lightning__recordInfoType"
+          is_displayable: True
+      target: "apex://BYTP_StartProfileQuote"
+    place_template:
+      description: "Applies a profile template (standard ESM Apply Template) and places it on a profile group with planned lines, or on a site for Profil Site Pro"
+      inputs:
+        quoteId: string
+          description: "Quote ID"
+        templateName: string
+          description: "Template name, for example Profil Technicien or Profil Site Pro"
+        profileName: string
+          description: "Profile group name for mobile profiles: Directeur, Commercial, Technicien or Bureau. Empty for Site Pro."
+        slots: object
+          description: "Number of planned lines for the profile"
+          complex_data_type_name: "lightning__integerType"
+        siteName: string
+          description: "Site for Profil Site Pro: Paris La Défense, Lyon or Marseille. Empty for mobile profiles."
+      outputs:
+        result: string
+          description: "Result message"
+        groupId: string
+          description: "Profile group ID"
+      target: "apex://BYTP_PlaceProfileTemplate"
+    link_access:
+      description: "Links each fixed offer to the Accès on the same site"
+      inputs:
+        quoteId: string
+          description: "Quote ID"
+      outputs:
+        result: string
+          description: "Result message"
+      target: "apex://BYTP_LinkSiteAccess"
+    reprice:
+      description: "Reprices the quote with the full ESM pricing (volume tiers and profile discounts)"
+      inputs:
+        cartId: string
+          description: "Quote ID"
+      outputs:
+        success: boolean
+          description: "Whether pricing succeeded"
+        message: string
+          description: "Result message"
+      target: "apex://BYTP_CartPricing"
+    check_quote:
+      description: "Lists Bouygues catalog rule violations and fixed offers not linked to an Accès"
+      inputs:
+        quoteId: string
+          description: "Quote ID"
+      outputs:
+        ok: boolean
+          description: "True when the quote has no issue"
+        issues: string
+          description: "Issues found"
+      target: "apex://BYTP_CheckQuote"
+  reasoning:
+    instructions: ->
+      | Build the quote step by step and report each result in one line.
+      | If there is no quote yet, create it from the opportunity first.
+      | Place each requested profile: mobile profiles on their profile group with the number of lines, Profil Site Pro once per site.
+      | After placing templates, link the fixed offers to their Accès, reprice the quote and run the quote check. If the check reports missing Accès links, run link_access and check again.
+      if @variables.quote_id != "":
+        | Current quote: {!@variables.quote_id}. "This quote" means this record: use it as quoteId and do not ask for an ID.
+      if @variables.opportunity_id != "":
+        | Current opportunity: {!@variables.opportunity_id}. "This opportunity" means this record: use it and do not ask for an ID.
+    actions:
+      create_quote: @actions.start_quote
+        with opportunityId = ...
+        with quoteName = ...
+        set @variables.quote_id = @outputs.quoteId
+      add_profile: @actions.place_template
+        with quoteId = ...
+        with templateName = ...
+        with profileName = ...
+        with slots = ...
+        with siteName = ...
+      link_fixed_offers: @actions.link_access
+        with quoteId = ...
+      reprice_quote: @actions.reprice
+        with cartId = ...
+      run_check: @actions.check_quote
+        with quoteId = ...
+      go_pricing: @utils.transition to @topic.pricing
+        description: "Move on to discounts, margin and approval"
+
+topic pricing:
+  description: "Applies profile discounts, reprices the quote, computes profitability KPIs and submits the deal for deal desk approval"
+  before_reasoning:
+    if @variables.quote_id == "" and @variables.currentObjectApiName == "Quote" and @variables.currentRecordId != "":
+      set @variables.quote_id = @variables.currentRecordId
+    if @variables.opportunity_id == "" and @variables.currentObjectApiName == "Opportunity" and @variables.currentRecordId != "":
+      set @variables.opportunity_id = @variables.currentRecordId
+  actions:
+    apply_discount:
+      description: "Sets a deal discount percent on the monthly price of one profile"
+      inputs:
+        quoteId: string
+          description: "Quote ID"
+        profileName: string
+          description: "Directeur, Commercial, Technicien, Bureau or Site Pro"
+        discountPercent: number
+          description: "Discount percent, for example 12"
+      outputs:
+        result: string
+          description: "Result message"
+        kpisJson: string
+          description: "Not used"
+        quoteId: string
+          description: "Quote ID"
+      target: "apex://BYTP_ApplyProfileDiscount"
+    deal_desk_review:
+      description: "Deal desk review: margin per profile against the guardrails, the highest safe discount per profile, a benchmark with accepted Bouygues deals, and the recommended answer (approve, counter-offer or longer commitment)"
+      inputs:
+        quoteId: string
+          description: "Quote ID"
+        altTermMonths: object
+          description: "Longer commitment to test, default 48"
+          complex_data_type_name: "lightning__integerType"
+      outputs:
+        result: string
+          description: "Review with the recommendation"
+        recommendation: string
+          description: "approve, counter or term"
+      target: "apex://BYTP_DealDeskAdvisor"
+    reprice:
+      description: "Reprices the quote with the full ESM pricing (volume tiers and profile discounts)"
+      inputs:
+        cartId: string
+          description: "Quote ID"
+      outputs:
+        success: boolean
+          description: "Whether pricing succeeded"
+        message: string
+          description: "Result message"
+      target: "apex://BYTP_CartPricing"
+    deal_kpis:
+      description: "Computes monthly revenue, contract value, margin and payback per profile and whether deal desk approval is needed"
+      inputs:
+        quoteId: string
+          description: "Quote ID"
+      outputs:
+        summary: string
+          description: "Readable KPI summary"
+        kpisJson: string
+          description: "KPI details as JSON"
+        approvalRequired: boolean
+          description: "True when approval is needed"
+      target: "apex://BYTP_DealKpis"
+    submit_approval:
+      description: "Submits the quote to the deal desk for approval with a justification"
+      inputs:
+        quoteId: string
+          description: "Quote ID"
+        justification: string
+          description: "Why the discount is needed"
+      outputs:
+        result: string
+          description: "Result message"
+      target: "apex://BYTP_SubmitDealApproval"
+  reasoning:
+    instructions: ->
+      if @variables.needs_reprice == True and @variables.quote_id != "":
+        run @actions.reprice
+          with cartId = @variables.quote_id
+        run @actions.deal_kpis
+          with quoteId = @variables.quote_id
+          set @variables.kpi_summary = @outputs.summary
+          set @variables.approval_required = @outputs.approvalRequired
+        set @variables.needs_reprice = False
+      | Help the seller with prices, discounts and profitability.
+      | Business rules: approval is needed when a profile discount is above 7 % or the deal margin is below 30 %.
+      | Before recommending a discount, show the current KPIs. After any discount, show the new price impact and margin per profile.
+      if @variables.quote_id != "":
+        | Current quote: {!@variables.quote_id}. "This quote" means this record: use it as quoteId and do not ask for an ID.
+      if @variables.opportunity_id != "":
+        | Current opportunity: {!@variables.opportunity_id}. "This opportunity" means this record: use it and do not ask for an ID.
+      if @variables.kpi_summary != "":
+        | Latest KPIs:
+        | {!@variables.kpi_summary}
+      if @variables.approval_required == True:
+        | This deal needs deal desk approval. Offer to submit it and ask the seller for a short justification.
+      | When the deal desk (or the seller) asks whether to approve, what to counter, or for a deal desk review, call deal_desk_review and explain the recommendation in two or three sentences: which profile drives the risk, the safe discount, how the deal compares with past deals, and the trade-off (price versus commitment). Do not just say approve or reject.
+    actions:
+      discount_profile: @actions.apply_discount
+        with quoteId = ...
+        with profileName = ...
+        with discountPercent = ...
+        set @variables.quote_id = @outputs.quoteId
+        set @variables.needs_reprice = True
+      show_kpis: @actions.deal_kpis
+        with quoteId = ...
+        set @variables.kpi_summary = @outputs.summary
+        set @variables.approval_required = @outputs.approvalRequired
+      send_for_approval: @actions.submit_approval
+        with quoteId = ...
+        with justification = ...
+      desk_review: @actions.deal_desk_review
+        with quoteId = ...
+        with altTermMonths = ...
+      go_contract: @utils.transition to @topic.contract
+        description: "Move on to the proposal and framework contract"
+
+topic contract:
+  description: "Generates the customer proposal PDF and creates or activates the framework contract with one contract group per profile"
+  before_reasoning:
+    if @variables.quote_id == "" and @variables.currentObjectApiName == "Quote" and @variables.currentRecordId != "":
+      set @variables.quote_id = @variables.currentRecordId
+    if @variables.opportunity_id == "" and @variables.currentObjectApiName == "Opportunity" and @variables.currentRecordId != "":
+      set @variables.opportunity_id = @variables.currentRecordId
+  actions:
+    generate_proposal:
+      description: "Creates the customer proposal PDF and attaches it to the quote"
+      inputs:
+        quoteId: string
+          description: "Quote ID"
+      outputs:
+        documentId: string
+          description: "File ID"
+        result: string
+          description: "Result message"
+      target: "apex://BYTP_GenerateProposal"
+    create_contract:
+      description: "Creates the framework contract from the quote with one contract group and contract lines per profile; can mark it signed and activated"
+      inputs:
+        quoteId: string
+          description: "Quote ID"
+        activateContract: boolean
+          description: "True when the customer has signed and the contract should be activated"
+      outputs:
+        contractId: string
+          description: "Contract ID"
+        result: string
+          description: "Result message"
+      target: "apex://BYTP_CreateFrameContract"
+    apply_amendment:
+      description: "After the customer signs an amendment quote (extra lines on a full profile), adds its lines to the framework contract, for example Technicien 300 to 320"
+      inputs:
+        quoteId: string
+          description: "Amendment quote ID"
+      outputs:
+        result: string
+          description: "Result message"
+      target: "apex://BYTP_ApplyAmendment"
+  reasoning:
+    instructions: ->
+      | Prepare the customer documents.
+      | Only create the framework contract when the deal is approved or needs no approval.
+      | Ask whether the customer has signed before activating the contract.
+      | For an amendment quote (its name contains Avenant), do not create a new contract: once signed, use apply_amendment to add the lines to the existing framework contract.
+      if @variables.quote_id != "":
+        | Current quote: {!@variables.quote_id}. "This quote" means this record: use it as quoteId and do not ask for an ID.
+      if @variables.opportunity_id != "":
+        | Current opportunity: {!@variables.opportunity_id}. "This opportunity" means this record: use it and do not ask for an ID.
+    actions:
+      make_proposal: @actions.generate_proposal
+        with quoteId = ...
+      make_contract: @actions.create_contract
+        with quoteId = ...
+        with activateContract = ...
+      amend_contract: @actions.apply_amendment
+        with quoteId = ...
+
+topic account_review:
+  description: "Reviews the fleet usage of an existing customer against its framework contract to find upsell, retention and right-sizing opportunities"
+  actions:
+    fleet_review:
+      description: "Analyses 3 months of line usage of a customer against the contract profiles: heavy users, roaming outside Europe, unused lines and light users, with the revenue effect for Bouygues and the customer effect"
+      inputs:
+        accountId: string
+          description: "Customer account ID (starts with 001) or customer name"
+        sellerView: boolean
+          description: "Always True for sellers"
+      outputs:
+        result: string
+          description: "Recommendations with the Bouygues view and the customer view"
+      target: "apex://BYTP_PA_FleetReview"
+  reasoning:
+    instructions: ->
+      | Help the seller prepare an account review or a renewal with an existing customer.
+      | Call fleet_review with the customer (the open account record ID when the seller is on an account page, otherwise the name) and sellerView = True.
+      | Summarise in a short table: opportunity, lines, Bouygues revenue effect, customer effect. Then advise the seller: which upsell to lead with, which savings to offer proactively to protect the renewal, and which seat amendments are needed. Explain why in your own words; never invent figures.
+      if @variables.currentObjectApiName == "Account" and @variables.currentRecordId != "":
+        | The seller is on account {!@variables.currentRecordId}: use it as accountId.
+    actions:
+      review: @actions.fleet_review
+        with accountId = ...
+        with sellerView = True

@@ -1,0 +1,28 @@
+[
+ {
+  "Id": "a47Ws000000ukbFIAQ",
+  "OwnerId": "005Ws00000CnP6PIAV",
+  "IsDeleted": false,
+  "Name": "B2B Pricelist",
+  "RecordTypeId": null,
+  "CreatedDate": "2026-09-02T05:36:04.000+0000",
+  "CreatedById": "005Ws00000CnP6PIAV",
+  "LastModifiedDate": "2026-12-04T05:24:49.000+0000",
+  "LastModifiedById": "005Ws00000CnP6PIAV",
+  "SystemModstamp": "2026-12-04T05:24:49.000+0000",
+  "LastViewedDate": "2026-12-04T12:34:41.000+0000",
+  "LastReferencedDate": "2026-12-04T12:34:41.000+0000",
+  "vlocity_cmt__Code__c": "VEPC_PRICELIST_B2B_PRICELIST",
+  "vlocity_cmt__CurrencyCode__c": "EUR",
+  "vlocity_cmt__Description__c": null,
+  "vlocity_cmt__EffectiveFromDate__c": "2021-09-05T00:00:00.000+0000",
+  "vlocity_cmt__EffectiveUntilDate__c": null,
+  "vlocity_cmt__GlobalKey__c": "df67e1eb-1617-17b5-d1c2-4879c6cb71c8",
+  "vlocity_cmt__IsActive__c": true,
+  "vlocity_cmt__LoyaltyCode__c": "PTS",
+  "vlocity_cmt__ParentPriceListId__c": null,
+  "vlocity_cmt__Pricebook2Id__c": "01sWs000003n5fFIAQ",
+  "vlocity_cmt__Sequence__c": null,
+  "vlocity_cmt__CountOfActiveEntries__c": 284
+ }
+]

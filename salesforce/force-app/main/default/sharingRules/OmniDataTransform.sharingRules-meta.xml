@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>BYTP_Active_DataMappers_Customer</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Active OmniStudio DataMappers definitions readable by portal users so ESM self-service runs for them.</description>
+        <label>BYTP Active DataMappers Customer</label>
+        <sharedTo>
+            <allCustomerPortalUsers></allCustomerPortalUsers>
+        </sharedTo>
+        <criteriaItems>
+            <field>IsActive</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>BYTP_Active_DataMappers_Partner</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Active OmniStudio DataMappers definitions readable by portal users so ESM self-service runs for them.</description>
+        <label>BYTP Active DataMappers Partner</label>
+        <sharedTo>
+            <allPartnerUsers></allPartnerUsers>
+        </sharedTo>
+        <criteriaItems>
+            <field>IsActive</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

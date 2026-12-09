@@ -1,0 +1,279 @@
+<template>
+    <div class="app">
+        <!-- header -->
+        <header class="topbar">
+            <div class="brand"><img src={logo} alt="Bouygues Telecom Pro" class="logo"/><span class="sep"></span><span class="space">Espace Entreprise</span></div>
+            <div class="searchbox">
+                <lightning-icon icon-name="utility:search" size="x-small" class="sicon"></lightning-icon>
+                <input type="search" placeholder="Search lines, subscribers, numbers, orders…" value={search} oninput={onSearch}/>
+            </div>
+            <div class="user"><div class="company"><span class="cname">{data.company}</span><span class="crole">{data.userName} · Telecom admin</span></div><div class="avatar">{initials}</div></div>
+        </header>
+        <nav class="nav">
+            <template for:each={tabs} for:item="t">
+                <button key={t.id} class={t.cls} data-id={t.id} onclick={selectTab}><lightning-icon icon-name={t.icon} size="x-small"></lightning-icon><span>{t.label}</span></button>
+            </template>
+        </nav>
+
+        <template lwc:if={toast}><div class={toast.cls}><span>{toast.text}</span><button class="x" onclick={closeToast}>×</button></div></template>
+
+        <template lwc:if={loading}><div class="loading"><lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner></div></template>
+        <template lwc:if={error}><div class="toast err">{error}</div></template>
+
+        <!-- hero -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Bonjour {firstName}</h1>
+                <p>Your Bouygues Telecom fleet for <b>{data.company}</b> at a glance. Ask the <b>Assistant Bouygues Pro</b> anytime (bottom right) to order lines, check a subscriber or change a plan.</p>
+            </div>
+            <div class="kpis">
+                <template for:each={kpis} for:item="k">
+                    <div key={k.label} class="kpi"><lightning-icon icon-name={k.icon} size="small" class="kicon"></lightning-icon><div><div class="kval">{k.value}</div><div class="klabel">{k.label}</div><div class="ksub">{k.sub}</div></div></div>
+                </template>
+            </div>
+        </section>
+
+        <main class="content">
+            <!-- OVERVIEW -->
+            <template lwc:if={isOverview}>
+                <div class="grid2">
+                    <div class="card">
+                        <div class="card-h"><h2>Profiles usage</h2><button class="link" data-id="profiles" onclick={selectTab}>See profiles &amp; prices →</button></div>
+                        <template for:each={mobileProfiles} for:item="p">
+                            <div key={p.name} class="usage">
+                                <div class="usage-h"><span class="pname"><lightning-icon icon-name={p.icon} size="x-small"></lightning-icon> {p.name}</span><span class={p.badgeCls}>{p.badge}</span></div>
+                                <div class="bar"><div class={p.barCls} style={p.barStyle}></div></div>
+                                <div class="usage-s">{p.usage}</div>
+                            </div>
+                        </template>
+                        <button class="btn primary" onclick={openOrder} data-profile="Commercial">+ Order new lines</button>
+                    </div>
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-h"><h2>Recent orders</h2><button class="link" data-id="orders" onclick={selectTab}>All orders →</button></div>
+                            <template lwc:if={hasOrders}>
+                                <template for:each={recentOrders} for:item="o">
+                                    <div key={o.id} class="row"><div><div class="rt">{o.orderNumber} · {o.profile} · {o.lines} line(s)</div><div class="rs">{o.created}</div></div><span class={o.statusCls}>{o.status}</span></div>
+                                </template>
+                            </template>
+                            <template lwc:else><p class="empty">No orders yet. Order lines from a profile or ask the assistant.</p></template>
+                        </div>
+                        <div class="card">
+                            <div class="card-h"><h2>Recent changes</h2><button class="link" data-id="changes" onclick={selectTab}>All changes →</button></div>
+                            <template lwc:if={hasChanges}>
+                                <template for:each={recentChanges} for:item="c">
+                                    <div key={c.caseNumber} class="row"><div><div class="rt">{c.subject}</div><div class="rs">{c.caseNumber} · {c.created}</div></div><span class={c.statusCls}>{c.status}</span></div>
+                                </template>
+                            </template>
+                            <template lwc:else><p class="empty">No change requests.</p></template>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- ADVISOR -->
+            <template lwc:if={isAdvisor}>
+                <div class="card">
+                    <div class="card-h"><h2>Fleet advisor</h2><button class="btn ghost" onclick={loadAdvisor} disabled={advisorBusy}>Refresh</button></div>
+                    <template lwc:if={advisorBusy}><lightning-spinner size="small" alternative-text="Analysing"></lightning-spinner></template>
+                    <template lwc:if={advisor}>
+                        <p class="m-info">{advisor.summary}</p>
+                        <div class="adv-kpis"><div><span>Out-of-bundle charges</span><b>{advisorOutOfBundle} / month</b></div><div><span>Saving available now</span><b>{advisorSaving} / month</b></div><div><span>Lines analysed</span><b>{advisor.lines}</b></div></div>
+                        <template for:each={advisorCards} for:item="x">
+                            <div key={x.key} class="adv">
+                                <div class="adv-h"><lightning-icon icon-name={x.kindIcon} size="small"></lightning-icon><span class="ins-n">{x.n}</span><h3>{x.title}</h3><span class={x.impactCls}>{x.impact}</span></div>
+                                <p class="adv-f">{x.finding}</p>
+                                <p class="adv-r"><b>Recommendation:</b> {x.recommendation}</p>
+                                <template lwc:if={x.removed}><p class="adv-s">{x.removed}</p></template>
+                                <p class="adv-s">For example: {x.sampleText}</p>
+                                <template lwc:if={x.done}><div class="success"><lightning-icon icon-name="utility:success" size="x-small"></lightning-icon><p>{x.done}</p></div></template>
+                                <template lwc:else><button class="btn primary" data-key={x.key} onclick={actInsight} disabled={x.busy}>{x.actionLabel}</button></template>
+                            </div>
+                        </template>
+                        <p class="hint">Based on the last 3 months of usage from your bills. Prices are your contract prices; changes are confirmed and applied by Bouygues.</p>
+                    </template>
+                </div>
+            </template>
+
+            <!-- PROFILES -->
+            <template lwc:if={isProfiles}>
+                <div class="pgrid">
+                    <template for:each={profiles} for:item="p">
+                        <div key={p.name} class="pcard">
+                            <div class="pc-h"><div class="pc-icon"><lightning-icon icon-name={p.icon} size="small" variant="inverse"></lightning-icon></div><div><h3>{p.name}</h3><div class="pc-price">{p.priceLabel}</div></div><span class={p.badgeCls}>{p.badge}</span></div>
+                            <template lwc:if={p.discountLabel}><div class="disc">{p.discountLabel}</div></template>
+                            <ul class="benefits"><template for:each={p.benefitList} for:item="b"><li key={b.key}><lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>{b.text}</li></template></ul>
+                            <div class="bar"><div class={p.barCls} style={p.barStyle}></div></div>
+                            <div class="usage-s">{p.usage}</div>
+                            <template lwc:if={p.mobile}>
+                                <div class="pc-actions"><button class="btn primary" data-profile={p.name} onclick={openOrder}>{p.cta}</button><button class="btn ghost" data-profile={p.name} onclick={openUpgrade}>Change package</button><button class="btn ghost" data-profile={p.name} onclick={profileChange}>Change all lines</button></div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- LINES -->
+            <template lwc:if={isLines}>
+                <div class="card">
+                    <div class="filters">
+                        <lightning-combobox label="Profile" value={lineProfile} options={lineProfileOptions} onchange={onLineProfile} class="f"></lightning-combobox>
+                        <lightning-combobox label="Status" value={lineStatus} options={statusOptions} onchange={onLineStatus} class="f"></lightning-combobox>
+                        <div class="count">{linesCount} line(s) shown{search}</div>
+                        <button class="btn primary" onclick={openOrder} data-profile="Commercial">+ Order lines</button>
+                    </div>
+                    <table class="tbl">
+                        <thead><tr><th>Subscriber</th><th>Mobile number</th><th>Profile</th><th>Offer</th><th>Device</th><th>Monthly</th><th>Since</th><th>Status</th><th></th></tr></thead>
+                        <tbody>
+                            <template for:each={filteredLines} for:item="l">
+                                <tr key={l.assetId}><td class="b">{l.subscriber}</td><td>{l.msisdnLabel}</td><td>{l.profile}</td><td>{l.offer}</td><td>{l.phone}</td><td>{l.monthlyLabel}</td><td>{l.since}</td><td><span class={l.statusCls}>{l.status}</span></td>
+                                    <td><lightning-button-menu alternative-text="Actions" icon-size="x-small" menu-alignment="right" data-id={l.assetId} onselect={onLineAction}>
+                                        <template for:each={lineActions} for:item="a"><lightning-menu-item key={a.value} value={a.value} label={a.label}></lightning-menu-item></template>
+                                    </lightning-button-menu></td></tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+
+            <!-- ORDERS -->
+            <template lwc:if={isOrders}>
+                <div class="card">
+                    <div class="card-h"><h2>Orders</h2><button class="btn primary" onclick={openOrder} data-profile="Commercial">+ Order lines</button></div>
+                    <table class="tbl">
+                        <thead><tr><th>Order</th><th>Profile</th><th>Lines</th><th>Created</th><th>Progress</th><th>Status</th></tr></thead>
+                        <tbody><template for:each={orderRows} for:item="o"><tr key={o.id}><td class="b">{o.orderNumber}</td><td>{o.profile}</td><td>{o.lines}</td><td>{o.created}</td><td><lightning-progress-bar value={o.progress} size="small"></lightning-progress-bar></td><td><span class={o.statusCls}>{o.status}</span></td></tr></template></tbody>
+                    </table>
+                    <template lwc:if={hasOrders}></template><template lwc:else><p class="empty">No orders yet.</p></template>
+                </div>
+            </template>
+
+            <!-- SITES -->
+            <template lwc:if={isSites}>
+                <div class="pgrid">
+                    <template for:each={siteRows} for:item="s">
+                        <div key={s.key} class="pcard">
+                            <div class="pc-h"><div class="pc-icon site"><lightning-icon icon-name="utility:company" size="small" variant="inverse"></lightning-icon></div><div><h3>{s.name}</h3><div class="pc-price">{s.street} · {s.city}</div></div></div>
+                            <ul class="benefits"><template for:each={s.serviceList} for:item="x"><li key={x.key}><lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>{x.text}</li></template></ul>
+                            <div class="usage-s">{s.monthlyLabel} / month · Site Pro</div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- CHANGES -->
+            <template lwc:if={isChanges}>
+                <div class="card">
+                    <div class="card-h"><h2>Change requests and amendments</h2></div>
+                    <table class="tbl">
+                        <thead><tr><th>Reference</th><th>Request</th><th>Created</th><th>Status</th></tr></thead>
+                        <tbody><template for:each={changeRows} for:item="c"><tr key={c.caseNumber}><td class="b">{c.caseNumber}</td><td>{c.subject}</td><td>{c.created}</td><td><span class={c.statusCls}>{c.status}</span></td></tr></template></tbody>
+                    </table>
+                    <template lwc:if={hasChanges}></template><template lwc:else><p class="empty">No change requests.</p></template>
+                </div>
+            </template>
+        </main>
+
+        <!-- ORDER DIALOG -->
+        <template lwc:if={showOrder}>
+            <div class="backdrop">
+                <div class="modal">
+                    <div class="m-h"><h2>Order new lines</h2><button class="x" onclick={closeOrder}>×</button></div>
+                    <div class="m-b">
+                        <div class="m-row"><lightning-combobox label="Profile" value={orderProfile} options={profileOptions} onchange={onOrderProfile} class="f"></lightning-combobox>
+                            <div class="m-info"><b>{selectedProfile.priceLabel}</b><br/>{selectedProfile.usage}</div></div>
+                        <template lwc:if={needAmendment}>
+                            <div class="amend">
+                                <lightning-icon icon-name="utility:warning" size="small"></lightning-icon>
+                                <div><p>{orderResult.message}</p>
+                                    <template lwc:if={amendmentSent}></template>
+                                    <template lwc:else><div class="m-row"><label>Extra lines <input type="number" min="1" value={amendmentExtra} onchange={onExtra} class="num"/></label>
+                                        <button class="btn primary" onclick={submitAmendment} disabled={orderBusy}>Request amendment</button></div>
+                                        <p class="hint">Only the extra lines are quoted, at your contracted price, co-terminated with your framework contract.</p></template>
+                                </div>
+                            </div>
+                        </template>
+                        <template lwc:if={amendmentSent}><div class="success"><lightning-icon icon-name="utility:success" size="small"></lightning-icon><p>{orderResult.message}</p></div></template>
+                        <template lwc:if={orderDone}><div class="success"><lightning-icon icon-name="utility:success" size="small"></lightning-icon><p>{orderResult.message}</p></div></template>
+                        <template lwc:if={needAmendment}></template>
+                        <template lwc:elseif={orderDone}></template>
+                        <template lwc:else>
+                            <table class="tbl subs">
+                                <thead><tr><th>First name</th><th>Last name</th><th>Job title</th><th>Mobile to port (optional)</th><th>RIO</th><th></th></tr></thead>
+                                <tbody><template for:each={subs} for:item="s"><tr key={s.key}>
+                                    <td><input data-key={s.key} data-f="firstName" value={s.firstName} oninput={onSub}/></td>
+                                    <td><input data-key={s.key} data-f="lastName" value={s.lastName} oninput={onSub}/></td>
+                                    <td><input data-key={s.key} data-f="title" value={s.title} oninput={onSub}/></td>
+                                    <td><input data-key={s.key} data-f="msisdn" value={s.msisdn} oninput={onSub} placeholder="06…"/></td>
+                                    <td><div class="riocell"><input data-key={s.key} data-f="rio" value={s.rio} oninput={onSub} placeholder="02P…"/><button class="btn small" data-key={s.key} onclick={checkRio}>Check</button></div><div class={s.rioCls}>{s.rioMsg}</div></td>
+                                    <td><button class="x" data-key={s.key} onclick={removeSub}>×</button></td></tr></template></tbody>
+                            </table>
+                            <button class="btn ghost" onclick={addSub}>+ Add subscriber</button>
+                            <div class="total">{orderTotal}</div>
+                        </template>
+                    </div>
+                    <template lwc:if={orderReview}>
+                        <div class="review">
+                            <div class="rv-h"><lightning-icon icon-name="utility:warning" size="x-small" variant="warning"></lightning-icon><b>Please check before placing the order</b></div>
+                            <ul><template for:each={reviewWarnings} for:item="w"><li key={w.key}>{w.message}</li></template></ul>
+                        </div>
+                    </template>
+                    <div class="m-f">
+                        <button class="btn ghost" onclick={closeOrder}>Close</button>
+                        <template lwc:if={orderReview}>
+                            <template lwc:if={suggestedProfile}><button class="btn ghost" onclick={useSuggested}>Use {suggestedProfile} profile</button></template>
+                            <button class="btn primary" onclick={placeAnyway} disabled={orderBusy}>Place anyway</button>
+                        </template>
+                        <template lwc:elseif={needAmendment}></template><template lwc:elseif={orderDone}></template>
+                        <template lwc:else><button class="btn primary" onclick={submitOrder} disabled={orderBusy}>Place order</button></template>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- UPGRADE MENU (content change of a profile) -->
+        <template lwc:if={showUpgrade}>
+            <div class="backdrop">
+                <div class="modal">
+                    <div class="m-h"><h2>Change the {upgradeProfile} package</h2><button class="x" onclick={closeUpgrade}>×</button></div>
+                    <div class="m-b">
+                        <p class="m-info">Choose the package for all <b>{upgradeSeats}</b> {upgradeProfile} seats of your framework contract. Prices are indicative, at your current contract discount; your Bouygues account manager confirms them in a contract amendment.</p>
+                        <template lwc:if={upgradeBusy}><lightning-spinner size="small" alternative-text="Loading"></lightning-spinner></template>
+                        <template lwc:if={noUpgradeOpts}><p class="hint">No other package is available for this profile.</p></template>
+                        <div class="ugrid">
+                            <template for:each={upgradeCards} for:item="o">
+                                <div key={o.key} class={o.cls} data-pkg={o.packageName} onclick={pickUpgrade}>
+                                    <div class="u-h"><b>Package {o.packageName}</b><span class="u-p">{o.price}</span></div>
+                                    <div class="u-prod">{o.productName}</div>
+                                    <div class="u-ben">{o.benefitText}</div>
+                                    <div class="u-list">{o.list}</div>
+                                </div>
+                            </template>
+                        </div>
+                        <template lwc:if={upgradeResult}><div class="success"><lightning-icon icon-name="utility:success" size="small"></lightning-icon><p>{upgradeResult.message}</p></div></template>
+                        <p class="hint">Existing lines keep their current package until the amendment is signed; then the contract line is end-dated, the new package line is added, and new orders use it.</p>
+                    </div>
+                    <div class="m-f"><button class="btn ghost" onclick={closeUpgrade}>Close</button><button class="btn primary" onclick={submitUpgrade} disabled={upgradeDisabled}>Request the change</button></div>
+                </div>
+            </div>
+        </template>
+        <!-- CHANGE DIALOG -->
+        <template lwc:if={showChange}>
+            <div class="backdrop">
+                <div class="modal small">
+                    <div class="m-h"><h2>Request a change</h2><button class="x" onclick={closeChange}>×</button></div>
+                    <div class="m-b">
+                        <p class="m-info"><b>{change.subscriber}</b> · {change.profile}</p>
+                        <lightning-combobox label="Change" value={change.changeType} options={changeTypeOptions} data-f="changeType" onchange={onChangeField}></lightning-combobox>
+                        <template lwc:if={isProfileChange}><lightning-combobox label="New profile" value={change.newProfile} options={profileOptions} data-f="newProfile" onchange={onChangeField}></lightning-combobox></template>
+                        <lightning-textarea label="Details" value={change.details} data-f="details" onchange={onChangeField}></lightning-textarea>
+                        <p class="hint">Bouygues confirms the change and applies it as an ESM change order on the line(s).</p>
+                    </div>
+                    <div class="m-f"><button class="btn ghost" onclick={closeChange}>Cancel</button><button class="btn primary" onclick={submitChange} disabled={changeBusy}>Send request</button></div>
+                </div>
+            </div>
+        </template>
+        <c-bytp-assistant onchanged={refresh}></c-bytp-assistant>
+        <footer class="foot">Bouygues Telecom Entreprises · Espace client démo · Données Groupe Horizon</footer>
+    </div>
+</template>

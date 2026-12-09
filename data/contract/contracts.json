@@ -1,0 +1,26 @@
+[
+ {
+  "Id": "800Ws00001LzQx4IAF",
+  "ContractNumber": "00000105",
+  "Status": "Activated",
+  "StartDate": "2026-12-05",
+  "EndDate": "2028-12-04",
+  "ContractTerm": 24,
+  "Account": {
+   "Name": "Groupe Horizon"
+  },
+  "vlocity_cmt__IsFrameContract__c": true
+ },
+ {
+  "Id": "800Ws00001LzlobIAB",
+  "ContractNumber": "00000106",
+  "Status": "Activated",
+  "StartDate": "2026-12-05",
+  "EndDate": "2029-12-04",
+  "ContractTerm": 36,
+  "Account": {
+   "Name": "Groupe Horizon"
+  },
+  "vlocity_cmt__IsFrameContract__c": true
+ }
+]

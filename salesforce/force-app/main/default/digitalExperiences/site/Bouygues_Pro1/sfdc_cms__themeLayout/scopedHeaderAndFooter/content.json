@@ -1,0 +1,92 @@
+{
+  "type" : "sfdc_cms__themeLayout",
+  "title" : "Scoped Header and Footer",
+  "contentBody" : {
+    "component" : {
+      "attributes" : {
+        "hideThemeFooter" : false,
+        "showThemeFooterAtBottom" : true,
+        "stickyThemeHeader" : false
+      },
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "dxpStyle" : { },
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"b47e9543-49ec-4945-bb7f-245f65a4a7e5\",\"columns\":[{\"UUID\":\"0d334738-86b2-478a-8854-2a2482b2317a\",\"columnName\":\"Column 1\",\"columnKey\":\"headerSection\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "id" : "0d334738-86b2-478a-8854-2a2482b2317a",
+            "name" : "headerSection",
+            "title" : "Theme Header",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "b47e9543-49ec-4945-bb7f-245f65a4a7e5",
+          "type" : "component"
+        } ],
+        "id" : "4cd1a19f-e186-4247-a76f-54a40cd15504",
+        "name" : "header",
+        "title" : "Theme Header",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "dxpStyle" : { },
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"1538fb06-d9c1-4ffd-987a-af5d072abcc3\",\"columns\":[{\"UUID\":\"e5cc5ff9-0904-4fe7-a3fb-de454c5ad01a\",\"columnName\":\"Column 1\",\"columnKey\":\"footerSection\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : {
+                "clientVersion" : "WebV2",
+                "deploymentName" : "Bouygues_Pro_Chat",
+                "dxpStyle" : { },
+                "hideChatButtonOnLoad" : "Default",
+                "isExpSiteAuthMode" : false,
+                "scrtUrl" : "https://esm264.my.salesforce-scrt.com",
+                "siteEndpoint" : "https://esm264.my.site.com/ESWBouyguesProC1796567670625"
+              },
+              "definition" : "experience_messaging:embeddedMessaging",
+              "id" : "a89cd112-9880-49b1-988d-b0905d58ea15",
+              "type" : "component"
+            } ],
+            "id" : "e5cc5ff9-0904-4fe7-a3fb-de454c5ad01a",
+            "name" : "footerSection",
+            "title" : "Theme Footer",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "1538fb06-d9c1-4ffd-987a-af5d072abcc3",
+          "type" : "component"
+        } ],
+        "id" : "4a813772-f847-4c79-85bd-fbfe4e5e776d",
+        "name" : "footer",
+        "title" : "Theme Footer",
+        "type" : "region"
+      } ],
+      "definition" : "community_byo:scopedHeaderAndFooter",
+      "id" : "d4c36f5a-b724-4511-bb37-75125c117cdf",
+      "type" : "component"
+    }
+  },
+  "urlName" : "scoped-header-and-footer"
+}

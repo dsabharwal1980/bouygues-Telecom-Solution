@@ -1,0 +1,38 @@
+{
+  "type" : "sfdc_cms__themeLayout",
+  "title" : "Service Not Available Theme Layout",
+  "contentBody" : {
+    "component" : {
+      "attributes" : { },
+      "children" : [ {
+        "id" : "f605205b-9eea-40b0-9c0c-7e47c8bbcca6",
+        "name" : "header",
+        "title" : "Theme Header",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "clientVersion" : "WebV2",
+            "deploymentName" : "Bouygues_Pro_Chat",
+            "dxpStyle" : { },
+            "hideChatButtonOnLoad" : "Default",
+            "isExpSiteAuthMode" : false,
+            "scrtUrl" : "https://esm264.my.salesforce-scrt.com",
+            "siteEndpoint" : "https://esm264.my.site.com/ESWBouyguesProC1796567670625"
+          },
+          "definition" : "experience_messaging:embeddedMessaging",
+          "id" : "10858c4b-14c3-4a40-96eb-20a64747ce3b",
+          "type" : "component"
+        } ],
+        "id" : "dc8e63ce-aeb6-4d33-a943-39c4f91ff9b1",
+        "name" : "footer",
+        "title" : "Theme Footer",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:simpleThemeLayout",
+      "id" : "383421b9-1b2b-4cc2-a980-ece6ff8053bd",
+      "type" : "component"
+    }
+  },
+  "urlName" : "service-not-available-theme-layout"
+}

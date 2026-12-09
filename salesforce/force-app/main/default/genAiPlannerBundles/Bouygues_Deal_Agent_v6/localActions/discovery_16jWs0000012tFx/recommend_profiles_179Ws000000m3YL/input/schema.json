@@ -1,0 +1,77 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "executives" : {
+      "title" : "Executives",
+      "description" : "Number of executives or board members (0 if none)",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "fieldStaff" : {
+      "title" : "Field Staff",
+      "description" : "Number of field technicians or engineers (0 if none)",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "heavyDataUsers" : {
+      "title" : "Heavy Data Users",
+      "description" : "How many field or office people need a lot of data (video, hotspot, large files); 0 if not given",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "monthlyBudget" : {
+      "title" : "Monthly Budget",
+      "description" : "Monthly budget in euros if given, otherwise leave empty",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "notes" : {
+      "title" : "Notes",
+      "description" : "The customer text (email, tender or meeting notes) in full",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "officeStaff" : {
+      "title" : "Office Staff",
+      "description" : "Number of office staff (0 if none)",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "salesStaff" : {
+      "title" : "Sales Staff",
+      "description" : "Number of sales people (0 if none)",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "sites" : {
+      "title" : "Sites",
+      "description" : "Office sites that need fixed connectivity, comma separated cities",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "termMonths" : {
+      "title" : "Term Months",
+      "description" : "Commitment in months if given, otherwise leave empty",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "travelOutsideEurope" : {
+      "title" : "Travel Outside Europe",
+      "description" : "How many of these people travel regularly outside Europe; 0 if the text does not give a number",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

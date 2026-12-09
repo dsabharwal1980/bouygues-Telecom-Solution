@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Bouygues demo: use the ESM account record types (Business, Billing, Service, Subscriber)</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>BYTP Account Record Types</label>
+    <recordTypeVisibilities><recordType>Account.vlocity_cmt__Business</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Account.vlocity_cmt__Billing</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Account.vlocity_cmt__Service</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Account.vlocity_cmt__Subscriber</recordType><visible>true</visible></recordTypeVisibilities>
+</PermissionSet>

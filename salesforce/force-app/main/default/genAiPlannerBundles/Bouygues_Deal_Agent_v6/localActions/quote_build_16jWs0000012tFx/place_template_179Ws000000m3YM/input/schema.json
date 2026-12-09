@@ -1,0 +1,42 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "profileName" : {
+      "title" : "Profile Name",
+      "description" : "Profile group name for mobile profiles: Directeur, Commercial, Technicien or Bureau. Empty for Site Pro.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "quoteId" : {
+      "title" : "Quote Id",
+      "description" : "Quote ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "siteName" : {
+      "title" : "Site Name",
+      "description" : "Site for Profil Site Pro: Paris La Défense, Lyon or Marseille. Empty for mobile profiles.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "slots" : {
+      "title" : "Slots",
+      "description" : "Number of planned lines for the profile",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "templateName" : {
+      "title" : "Template Name",
+      "description" : "Template name, for example Profil Technicien or Profil Site Pro",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
