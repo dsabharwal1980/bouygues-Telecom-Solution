@@ -20,10 +20,10 @@ public without sharing class BYTP_OrderReview {
     }
     // job title keywords -> profile (French and English)
     static final List<List<String>> RULES = new List<List<String>>{
-        new List<String>{ 'Directeur', 'directeur|directrice|director|ceo|cfo|coo|cto|président|president|dg |pdg|general manager|vp |vice president|head of|chief' },
-        new List<String>{ 'Commercial', 'commercial|commerciale|sales|vente|account manager|business developer|ingénieur d\'affaires|key account|chargé d\'affaires|chargée d\'affaires' },
-        new List<String>{ 'Technicien', 'technicien|technicienne|technician|engineer|ingénieur|field|terrain|maintenance|installateur|réseau|network|support' },
-        new List<String>{ 'Bureau', 'assistant|assistante|comptable|accountant|office|accueil|receptionist|rh|hr |gestionnaire|administrati|secrétaire' } };
+        new List<String>{ 'Directeur', 'directeur|directrice|director| ceo | cfo | coo | cto |président|president|dg |pdg|general manager|vp |vice president|head of|chief' },
+        new List<String>{ 'Commercial', 'commercial|commerciale|sales|vente|account manager|business developer|ingénieur d\'affaires|ingénieure d\'affaires|key account|chargé d\'affaires|chargée d\'affaires|conseiller|conseillère|boutique|événementiel' },
+        new List<String>{ 'Technicien', 'technicien|technicienne|technician|engineer|ingénieur|field|terrain|maintenance|installateur|réseau|network|support|chauffeur|livreur|mécanicien|chef de chantier|conducteur|biomédical|infirmi|consultant|logistique' },
+        new List<String>{ 'Bureau', 'assistant|assistante|comptable|accountant|office|accueil|receptionist|réception|gouvernante|rh|hr |gestionnaire|administrati|secrétaire|analyste|exploitant' } };
 
     public static String profileForTitle(String title) {
         if (String.isBlank(title)) return null;

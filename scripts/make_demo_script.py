@@ -262,4 +262,74 @@ bullets(['Portal logins exist for the admins of Groupe Méridien, Atelier Navarr
          'Reset after a run (ask MeshMesh): the customer\'s opportunity, quotes, contract, orders, lines, change requests and customer templates are removed; sites, billing account, contacts and the portal login stay, so the customer can be used again.',
          'Deputy admins (second contact of each customer) have no portal login; they are there for the story and for change requests in the back office.'])
 
+# ---------- appendix B: sample subscribers, numbers, RIO ----------
+import re as _re
+def _fit(title):
+    t=' '+title.lower()+' '
+    rules=[('Directeur','directeur|directrice|director| ceo | cfo | coo | cto |président|president|dg |pdg|general manager|vp |vice president|head of|chief'),
+           ('Commercial',"commercial|commerciale|sales|vente|account manager|business developer|ingénieur d'affaires|ingénieure d'affaires|key account|chargé d'affaires|chargée d'affaires|conseiller|conseillère|boutique|événementiel"),
+           ('Technicien','technicien|technicienne|technician|engineer|ingénieur|field|terrain|maintenance|installateur|réseau|network|support|chauffeur|livreur|mécanicien|chef de chantier|conducteur|biomédical|infirmi|consultant|logistique'),
+           ('Bureau','assistant|assistante|comptable|accountant|office|accueil|receptionist|réception|gouvernante|rh|hr |gestionnaire|administrati|secrétaire|analyste|exploitant')]
+    for p,rx in rules:
+        if _re.search('('+rx+')',t): return p
+    return '–'
+OPS=[('01','Orange'),('02','SFR'),('04','Free Mobile')]
+def _num(i,j): return f'06 39 98 {i:02d} {j:02d}'
+def _rio(i,j):
+    op,_=OPS[(i+j)%3]; body=f'{(i*7+j*13)%1000000:06d}'; key='ABCDEFGHJKLMNPQRSTUVWXYZ'[(i+j)%24]+'K'+str((i*j)%10)
+    return op+'E'+body+key
+def _tbl(header, rows, w):
+    t = d.add_table(rows=1, cols=len(header)); t.style = 'Table Grid'
+    for i, h in enumerate(header):
+        c = t.rows[0].cells[i]; c.text = ''; r = c.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(8.5); r.font.color.rgb = RGBColor(255, 255, 255); shade(c, '022C5F')
+    for row in rows:
+        cells = t.add_row().cells
+        for i, v in enumerate(row): cells[i].text = ''; r = cells[i].paragraphs[0].add_run(v); r.font.size = Pt(8.5)
+    widths(t, w); d.add_paragraph()
+d.add_page_break()
+d.add_heading('Appendix B – Sample subscribers, mobile numbers and RIO codes', 1)
+p('Use these when ordering lines in the portal (Profiles & prices → profile → Order lines → + Add subscriber) or in the chat. '
+  'Mobile numbers are from the 06 39 98 range reserved for fiction. A RIO has 12 characters: operator code (01 Orange, 02 SFR, 04 Free Mobile), E for a business line (P for consumer), 6 characters and a 3-character key; '
+  'the user gets it by calling 3179. "Mobile to port" and "RIO" are optional: leave both empty for a new Bouygues number. In the order form, type the number and the RIO, then click Check.', size=10)
+d.add_heading('B.1 Groupe Altea (Act 3) – new subscribers, no warning expected', 2)
+alt=[('Paul','Garnier','Technicien logistique','Technicien'),('Inès','Roussel','Technicienne de maintenance','Technicien'),('Camille','Henry','Assistante administrative','Bureau'),
+     ('Lina','Moreau','Responsable grands comptes – Sales','Commercial'),('Yanis','Lefort','Chargé d\'affaires','Commercial'),('Mathis','Perrot','Directeur logistique','Directeur'),
+     ('Zoé','Lemaire','Comptable','Bureau'),('Théo','Charpentier','Technicien entrepôt','Technicien')]
+rows=[]
+for k,(a,b,t,pf) in enumerate(alt):
+    port = k % 2 == 0
+    rows.append([f'{a} {b}', t, pf, _num(10,k) if port else '— (new number)', _rio(10,k) if port else '—', OPS[(10+k)%3][1] if port else '—'])
+_tbl(['First and last name','Job title','Profile to use','Mobile to port','RIO','Current operator'], rows, [3.0,3.6,2.2,2.9,2.8,2.4])
+p('Example in the chat: "Order 2 Technicien lines for Paul Garnier and Inès Roussel" · "Check RIO ' + _rio(10,0) + ' for ' + _num(10,0).replace(' ','') + '".', size=9.5, italic=True, color=MUTED)
+d.add_heading('B.2 Groupe Horizon (Acts 5–6)', 2)
+p('New subscribers (no warning expected):', bold_lead=None, size=10)
+hz=[('Jade','Mallet','Technicienne réseau','Technicien'),('Nathan','Collin','Business developer','Commercial'),('Léna','Picard','Office manager','Bureau'),('Sacha','Renaud','Technicien fibre','Technicien')]
+_tbl(['First and last name','Job title','Profile to use','Mobile to port','RIO','Current operator'],
+     [[f'{a} {b}', t, pf, _num(20,k), _rio(20,k), OPS[(20+k)%3][1]] for k,(a,b,t,pf) in enumerate(hz)], [3.0,3.6,2.2,2.9,2.8,2.4])
+p('Order check examples (warnings expected):', size=10)
+_tbl(['What to order','What the order check says'],
+ [['1 Commercial line for Hugo Martin','He is "Technicien réseau terrain" in the directory (fits Technicien) and already has a line → "Use the Technicien profile instead" or "Place it anyway"'],
+  ['1 Technicien line for Emma Petit','She already has a line and is "Chargée d\'affaires grands comptes" (fits Commercial)'],
+  ['1 Bureau line for Clara Benoit','She already has an active line'],
+  ['Line for Adam Fleury, number 06 39 98 21 01, RIO 03E123456ABC','RIO starting with 03 = already a Bouygues number: transfer the line instead of porting'],
+  ['Line for Manon Gilles, number 01 45 00 00 00, RIO 01E123456ABC','Not a French mobile number (must start with 06 or 07)'],
+  ['Line for Noah Lacroix, number 06 39 98 21 02, RIO 02P12345','RIO not valid: it must have 12 characters']], [6.0,11.4])
+p('Existing Groupe Horizon lines for change requests (Act 6) – use the mobile number, as some names appear on more than one line:', size=10)
+_tbl(['Subscriber','Profile','Offer','Mobile number','Change to show'],
+ [['Lucie Legrand','Technicien','Forfait Pro 5G 50 Go + Smartphone','06 40 10 00 00','Suspend (prepared request 00001027)'],
+  ['Isabelle Martin','Technicien','Forfait Pro 5G 50 Go + Google Pixel 10a','06 40 10 02 40','Replace device'],
+  ['Camille Laine','Commercial','Forfait Pro 5G 100 Go + Galaxy S26 EE','06 20 10 09 20','Change profile → Directeur'],
+  ['Sarah Vincent','Bureau','Forfait Pro 5G 5 Go','06 60 10 00 00','Suspend, then Reactivate'],
+  ['Valérie Leroux','Bureau','Forfait Pro 5G 5 Go','06 60 10 01 20','Disconnect'],
+  ['Olivier Lacroix','Directeur','Forfait Pro 5G Monde Idéal + iPhone 17 Pro','06 10 10 00 40','Replace device']], [3.0,2.2,5.2,2.8,4.2])
+p('Chat examples: "Suspend the line 06 60 10 00 00, Sarah Vincent is on leave" · "Replace the device of 06 40 10 02 40" · "Change the profile of 06 20 10 09 20 to Directeur".', size=9.5, italic=True, color=MUTED)
+d.add_heading('B.3 Ten demo customers – directory employees with sample numbers', 2)
+p('Ordering a person on the profile that fits their job title passes the order check; ordering them on another profile shows the warning (good for the intelligence demo).', size=10)
+for ci, c in enumerate(CS):
+    p(c['name'], size=10.5, color=NAVY, after=1).runs[0].bold = True
+    rows=[]
+    for k,(a,b,t) in enumerate(c['directory']):
+        rows.append([f'{a} {b}', t, _fit(t), _num(30+ci,k), _rio(30+ci,k), OPS[(30+ci+k)%3][1]])
+    _tbl(['First and last name','Job title (directory)','Profile that fits','Mobile to port','RIO','Current operator'], rows, [3.0,3.8,2.2,2.9,2.8,2.2])
+
 d.save(OUT); print('saved', OUT)
