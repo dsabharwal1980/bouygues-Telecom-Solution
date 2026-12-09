@@ -289,8 +289,28 @@ def _tbl(header, rows, w):
 d.add_page_break()
 d.add_heading('Appendix B – Sample subscribers, mobile numbers and RIO codes', 1)
 p('Use these when ordering lines in the portal (Profiles & prices → profile → Order lines → + Add subscriber) or in the chat. '
-  'Mobile numbers are from the 06 39 98 range reserved for fiction. A RIO has 12 characters: operator code (01 Orange, 02 SFR, 04 Free Mobile), E for a business line (P for consumer), 6 characters and a 3-character key; '
-  'the user gets it by calling 3179. "Mobile to port" and "RIO" are optional: leave both empty for a new Bouygues number. In the order form, type the number and the RIO, then click Check.', size=10)
+  'Mobile numbers are from the 06 39 98 range reserved for fiction.', size=10)
+d.add_heading('B.0 Number portability and the RIO – what to say', 2)
+p('When a company moves to Bouygues it usually wants its employees to keep their existing mobile numbers. In France this is number portability, '
+  'and each mobile line has a RIO (Relevé d\'Identité Opérateur), a 12-character code that proves the line belongs to the customer and authorises the transfer. '
+  'The line holder gets it free of charge by calling 3179 from the phone (or in the current operator\'s customer area). Bouygues sends the request; '
+  'the old contract is closed automatically and the number moves about 3 working days after the new line is activated.', size=10)
+_tbl(['Part of the RIO','Example (02 E 7K3M9Q 4XA)','Meaning'], [
+    ['Characters 1–2','02','Current operator: 01 Orange, 02 SFR, 04 Free Mobile. 03 is Bouygues itself, so it is refused (a Bouygues line is transferred, not ported).'],
+    ['Character 3','E','E = business line (contract owned by the company), P = consumer line'],
+    ['Characters 4–9','7K3M9Q','Line reference at the current operator'],
+    ['Characters 10–12','4XA','Control key computed from the number'],
+], [3.0,3.6,9.4])
+p('"Current operator: SFR (business line)" in the tables below therefore means the number is with SFR today, on a company contract (02 + E). '
+  'In the demo the portal checks the format and consistency only; it does not call the operators.', size=10)
+_tbl(['What you enter, then click Check','Message shown'], [
+    ['Both fields empty','No number to port: a new Bouygues number will be assigned. (Allowed: the line gets a new number.)'],
+    ['Only the number or only the RIO','To keep an existing number, enter both the mobile number and its RIO (or leave both empty for a new number).'],
+    ['A number not starting with 06 or 07','… is not a French mobile number (06 or 07).'],
+    ['A RIO with the wrong format','… is not valid: it has 12 characters (operator code, P or E, 6 characters, 3-character key). The user gets it by calling 3179.'],
+    ['A RIO starting with 03','This number is already with Bouygues Telecom: no portability needed, transfer the line instead.'],
+    ['A valid number and RIO','RIO valid: 06 39 98 … can be ported from SFR (business line). Porting takes 3 working days after activation.'],
+], [5.2,10.8])
 d.add_heading('B.1 Groupe Altea (Act 3) – new subscribers, no warning expected', 2)
 alt=[('Paul','Garnier','Technicien logistique','Technicien'),('Inès','Roussel','Technicienne de maintenance','Technicien'),('Camille','Henry','Assistante administrative','Bureau'),
      ('Lina','Moreau','Responsable grands comptes – Sales','Commercial'),('Yanis','Lefort','Chargé d\'affaires','Commercial'),('Mathis','Perrot','Directeur logistique','Directeur'),
