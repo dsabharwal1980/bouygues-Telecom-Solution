@@ -23,7 +23,7 @@ public with sharing class BYTP_PA_Upgrade {
                 List<String> t = new List<String>();
                 for (BYTP_Upgrade.Option x : opts) t.add('Package ' + x.packageName + ' (' + x.productName + ', about €' + x.indicativePrice + '/line/month)');
                 o.result = opts.isEmpty() ? 'No other package is available for the ' + i.profileName + ' profile.' : 'The ' + i.profileName + ' profile can move to: ' + String.join(t, '; ') + '. The change applies to all seats of the profile through a contract amendment.';
-                o.card = BYTP_AgentCards.of(BYTP_PortalCards.card('upgrades', 'Upgrade options – ' + i.profileName, 'Indicative prices at your current contract discount; confirmed by your account manager.', opts));
+                o.card = BYTP_AgentCards.of(BYTP_PortalCards.card('upgrades', 'Upgrade options – ' + i.profileName, 'Indicative prices at your contract rate; confirmed by your account manager.', opts));
             } else {
                 BYTP_Upgrade.Result r = BYTP_Upgrade.requestUpgrade(acc, i.profileName, i.packageName, i.requestedBy);
                 o.result = r.message; o.quoteId = r.quoteId;

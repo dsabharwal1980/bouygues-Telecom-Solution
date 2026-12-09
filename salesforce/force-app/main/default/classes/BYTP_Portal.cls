@@ -355,7 +355,7 @@ public without sharing class BYTP_Portal {
         Account a = [SELECT Name FROM Account WHERE Id = :acc];
         Opportunity o = new Opportunity(Name = (a.Name + ' – Avenant +' + extraLines + ' ' + p.name).left(120), AccountId = acc, StageName = 'Proposal/Price Quote', CloseDate = Date.today().addDays(14),
             ContractId = c.Id, Description = 'Amendment request from the Bouygues Pro portal' + (String.isBlank(requestedBy) ? '' : ' by ' + requestedBy) + ': ' + extraLines + ' extra ' + p.name
-                + ' line(s) at the contracted price (€' + p.price.setScale(2) + '/month, ' + p.discount + ' % deal discount), co-terminated with contract ' + c.ContractNumber + ' (ends ' + c.EndDate.format() + ').');
+                + ' line(s) at the contracted price (€' + p.price.setScale(2) + '/month, ' + p.discount + ' % below list), co-terminated with contract ' + c.ContractNumber + ' (ends ' + c.EndDate.format() + ').');
         insert o;
         BYTP_StartProfileQuote.Input si = new BYTP_StartProfileQuote.Input(); si.opportunityId = o.Id; si.quoteName = (a.Name + ' – Avenant contrat ' + c.ContractNumber + ' (+' + extraLines + ' ' + p.name + ')').left(80);
         Id q = (Id) BYTP_StartProfileQuote.start(new List<BYTP_StartProfileQuote.Input>{ si })[0].quoteId;

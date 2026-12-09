@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BYTP_Demo_Quotes</fullName>
+    <columns>QUOTE.NAME</columns>
+    <columns>QUOTE.STATUS</columns>
+    <columns>BYTP_Deal_Margin__c</columns>
+    <columns>BYTP_Max_Profile_Discount__c</columns>
+    <columns>BYTP_Approval_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters><field>QUOTE.NAME</field><operation>startsWith</operation><value>Groupe Horizon,Groupe Altea,Groupe Méridien,Atelier Navarre,Clinéa Santé,Batiloire Construction,Verdance Énergie,Hôtels Riviera Azur,TransAlpes Logistique,Banque Solidaire du Nord,Agrinova Coopérative,Numéria Services</value></filters>
+    <label>Bouygues – Demo quotes</label>
+</ListView>

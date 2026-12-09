@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BYTP_All_Product_Rules</fullName>
+    <columns>NAME</columns>
+    <columns>vlocity_cmt__Product2Id__c</columns>
+    <columns>vlocity_cmt__RelationshipType__c</columns>
+    <columns>vlocity_cmt__RelatedProductId__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters><field>NAME</field><operation>contains</operation><value>Accès,Forfait,relies on</value></filters>
+    <label>Bouygues – All product rules</label>
+</ListView>

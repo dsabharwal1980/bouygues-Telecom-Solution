@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BYTP_Template_Tags</fullName>
+    <columns>NAME</columns>
+    <columns>vlocity_cmt__IsActive__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters><field>NAME</field><operation>contains</operation><value>Mobile,Fixe,Directeur,Commercial,Technicien,Bureau,Site Pro,Grands Comptes,Contrat,Groupe,Atelier,Clinéa,Batiloire,Verdance,Hôtels,TransAlpes,Banque Solidaire,Agrinova,Numéria</value></filters>
+    <label>Bouygues – Template tags</label>
+</ListView>

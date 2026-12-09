@@ -94,7 +94,7 @@ public without sharing class BYTP_AssistantController {
                 List<BYTP_Upgrade.Option> opts = BYTP_Upgrade.options(acc, source);
                 state.put('pendingUpgradeProfile', source);
                 r.text = opts.isEmpty() ? 'No other package is available for ' + source + '.' : 'Here are the packages your ' + source + ' profile can move to. The change applies to all ' + source + ' seats through a short contract amendment. Which one would you like?';
-                r.card = BYTP_PortalCards.card('upgrades', 'Upgrade options – ' + source, 'Indicative prices at your current contract discount; confirmed by your account manager.', opts);
+                r.card = BYTP_PortalCards.card('upgrades', 'Upgrade options – ' + source, 'Indicative prices at your contract rate; confirmed by your account manager.', opts);
                 for (BYTP_Upgrade.Option o : opts) r.suggestions.add('Package ' + o.packageName);
                 return;
             }

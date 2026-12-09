@@ -1,6 +1,6 @@
 # Recording script – agent screens in ESM and in the portal
 
-Org: esm264 · App: **Enterprise Sales** · Agents: **Bouygues Deal Agent** (v6, active) in the Agentforce panel, **Assistant Bouygues Pro** (v11) in the portal chat
+Org: esm264 · App: **Enterprise Sales** · Agents: **Bouygues Deal Agent** (v8, active) in the Agentforce panel, **Assistant Bouygues Pro** (v11) in the portal chat
 
 ## Before you start
 - Browser window about 1600 × 900 (or full HD); close other console tabs if possible.
@@ -41,9 +41,9 @@ Expected: "No issue: the quote follows the Bouygues rules" (or the issues it fix
 ### Scene E – Pricing and deal desk rule
 > Give me the KPIs of this quote.
 
-> Apply a 12% discount on the Technicien profile.
+> Apply a 12% price adjustment on the Technicien profile.
 
-Expected: new price and margin per profile, "deal desk approval required" (discount above 7 %).
+Expected: "Profile price adjustment of 12 % applied to the Technicien monthly plan price (Technicien lines only)", new price and margin per profile (Site Pro in sites), and "approval required because the Technicien price adjustment of 12 % is above the 7 % seller authority".
 
 > Submit it for deal desk approval: the customer expects about 8% extra discount on field technicians to match the incumbent.
 
@@ -52,9 +52,9 @@ Expected: new price and margin per profile, "deal desk approval required" (disco
 ## Part 2 – Deal desk (Claire Moreau) · Bouygues Deal Agent (same quote)
 
 ### Scene F – Intelligence: deal desk counter-proposal
-> Review this deal for the deal desk: should I approve the 12% on Technicien?
+> Review this deal for the deal desk: should I approve the 12% price adjustment on Technicien?
 
-Expected: margin per profile against the guardrails (profile floor 20 %, deal floor 30 %), the safe maximum discount per profile, a benchmark with the deals Bouygues already accepted, and a recommendation (approve, counter with a safe discount, or keep the price with 48 months instead of 36) explained in a few sentences.
+Expected: margin per profile against the guardrails (profile floor 20 %, deal floor 30 %), the highest safe price adjustment per profile, a benchmark with the deals Bouygues already accepted, and a recommendation (approve, counter with a safe price adjustment, or keep the price with 48 months instead of 36) explained in a few sentences.
 
 Then approve from the quote's approval history (Approve), or ask: *"What would you counter with?"*
 

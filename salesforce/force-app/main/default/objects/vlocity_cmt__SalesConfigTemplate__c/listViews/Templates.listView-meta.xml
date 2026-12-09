@@ -1,20 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Templates</fullName>
+    <booleanFilter>(1 OR 2) AND 3</booleanFilter>
     <columns>NAME</columns>
-    <columns>vlocity_cmt__TemplateOrderId__c</columns>
-    <columns>vlocity_cmt__TemplateQuoteId__c</columns>
-    <columns>vlocity_cmt__Category__c</columns>
-    <columns>vlocity_cmt__Description__c</columns>
     <columns>vlocity_cmt__Status__c</columns>
+    <columns>vlocity_cmt__Category__c</columns>
     <columns>BYTP_Profile__c</columns>
     <columns>BYTP_Account__c</columns>
     <columns>BYTP_Contract__c</columns>
+    <columns>vlocity_cmt__TemplateQuoteId__c</columns>
+    <columns>vlocity_cmt__TemplateOrderId__c</columns>
     <filterScope>Everything</filterScope>
-    <filters>
-        <field>NAME</field>
-        <operation>startsWith</operation>
-        <value>Profil,Groupe Horizon</value>
-    </filters>
+    <filters><field>NAME</field><operation>startsWith</operation><value>Profil</value></filters>
+    <filters><field>BYTP_Account__c</field><operation>notEqual</operation><value></value></filters>
+    <filters><field>vlocity_cmt__Status__c</field><operation>notEqual</operation><value>Obsolete</value></filters>
     <label>Templates – Bouygues Profiles</label>
 </ListView>

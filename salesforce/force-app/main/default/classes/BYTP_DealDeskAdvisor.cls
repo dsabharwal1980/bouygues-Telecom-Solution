@@ -16,7 +16,7 @@ public with sharing class BYTP_DealDeskAdvisor {
         @InvocableVariable(label='Review') public String result;
         @InvocableVariable(label='Recommendation' description='approve, counter or term') public String recommendation;
     }
-    @InvocableMethod(label='BYTP Deal Desk Review' description='Reviews a quote for the deal desk: margin by profile against the guardrails, benchmark with accepted deals, and a recommended counter-offer (max safe discount per profile or a longer commitment).')
+    @InvocableMethod(label='BYTP Deal Desk Review' description='Reviews a quote for the deal desk: margin by profile against the guardrails, benchmark with accepted deals, and a recommended counter-offer (highest safe profile price adjustment or a longer commitment).')
     public static List<Output> run(List<Input> inputs) {
         List<Output> res = new List<Output>();
         for (Input i : inputs) res.add(review(i.quoteId, i.altTermMonths == null ? 48 : i.altTermMonths));
@@ -42,12 +42,12 @@ public with sharing class BYTP_DealDeskAdvisor {
             Decimal safe = Math.min(disc, Math.floor(maxDisc));
             Decimal cm = listMonthly * (1 - safe / 100);
             counterMrr += cm;
-            if (safe < disc) { counter.add(name + ' ' + disc + ' % → ' + safe + ' %'); gap += cm - monthly; }
+            if (safe < disc) { counter.add(name + ' price adjustment ' + disc + ' % → ' + safe + ' %'); gap += cm - monthly; }
             if (margin < PROFILE_MARGIN_FLOOR) breaches.add(name + ' margin ' + margin + ' %');
             // term trade: same price, subsidy spread over the longer term
             Decimal altCost = cost - subsidyMonthly + (altTerm == 0 ? 0 : subsidy / altTerm);
             termNet += monthly - altCost; termMrr += monthly;
-            rows.add(name + ': ' + disc + ' % off, margin ' + margin + ' %' + (disc > BYTP_Deal.APPROVAL_DISCOUNT ? ' (above the ' + BYTP_Deal.APPROVAL_DISCOUNT + ' % seller authority)' : '') + ', max safe discount ' + maxDisc + ' %');
+            rows.add(name + ': price adjustment ' + disc + ' %, margin ' + margin + ' %' + (disc > BYTP_Deal.APPROVAL_DISCOUNT ? ' (above the ' + BYTP_Deal.APPROVAL_DISCOUNT + ' % seller authority)' : '') + ', highest safe price adjustment ' + maxDisc + ' %');
         }
         Decimal counterMargin = counterMrr == 0 ? 0 : ((counterMrr - costTotal) / counterMrr * 100).setScale(1);
         Decimal termMargin = termMrr == 0 ? 0 : (termNet / termMrr * 100).setScale(1);
@@ -56,7 +56,7 @@ public with sharing class BYTP_DealDeskAdvisor {
             WHERE Status = 'Accepted' AND BYTP_Deal_Margin__c != null AND Id != :quoteId];
         Integer bn = (Integer) b.get('n');
         String bench = bn == 0 ? 'No accepted deal to compare with yet.'
-            : 'Benchmark: ' + bn + ' accepted deal(s) averaged ' + ((Decimal) b.get('d')).setScale(1) + ' % max profile discount and ' + ((Decimal) b.get('m')).setScale(1) + ' % margin.';
+            : 'Benchmark: ' + bn + ' accepted deal(s) averaged ' + ((Decimal) b.get('d')).setScale(1) + ' % highest profile price adjustment and ' + ((Decimal) b.get('m')).setScale(1) + ' % margin.';
         Output out = new Output();
         String reco;
         if (breaches.isEmpty() && deal >= BYTP_Deal.MARGIN_FLOOR) {
@@ -69,7 +69,7 @@ public with sharing class BYTP_DealDeskAdvisor {
                 + (counter.isEmpty() ? '' : ' If the customer refuses, counter with: ' + String.join(counter, ', ') + ' (margin ' + counterMargin + ' %, +€' + gap.setScale(2) + '/month).');
         } else {
             out.recommendation = 'counter';
-            reco = 'Recommendation: counter with ' + (counter.isEmpty() ? 'the same discounts and a longer term' : String.join(counter, ', ')) + ': deal margin ' + deal + ' % → ' + counterMargin + ' %, the customer pays €' + gap.setScale(2) + '/month more than requested.';
+            reco = 'Recommendation: counter with ' + (counter.isEmpty() ? 'the same price adjustments and a longer term' : String.join(counter, ', ')) + ': deal margin ' + deal + ' % → ' + counterMargin + ' %, the customer pays €' + gap.setScale(2) + '/month more than requested.';
         }
         out.result = 'Deal desk review – €' + mrr + '/month, deal margin ' + deal + ' %.\n- ' + String.join(rows, '\n- ')
             + (breaches.isEmpty() ? '' : '\nBelow the ' + PROFILE_MARGIN_FLOOR + ' % profile floor: ' + String.join(breaches, ', ') + '.')

@@ -136,7 +136,7 @@ export default class BytpPortal extends LightningElement {
                 usage: mobile ? `${num(p.active)} active · ${num(p.open)} on order · ${num(p.left)} left of ${num(p.contracted)}` : `${num(p.contracted)} site(s) connected`,
                 barStyle: `width:${pct}%`, barCls: 'bar-fill' + (full ? ' full' : pct > 90 ? ' warn' : ''),
                 benefitList: (p.benefits || '').split(/:\s|,\s/).slice(1).map((b, i) => ({ key: p.name + i, text: b })),
-                discountLabel: p.discount > 0 ? `-${p.discount}% deal discount` : null,
+                discountLabel: p.discount > 0 ? `Contract price: ${p.discount} % below list` : null,
                 badge: full ? 'Profile full' : mobile ? `${num(p.left)} available` : 'Fixed',
                 badgeCls: 'badge ' + (full ? 'badge-red' : mobile ? 'badge-green' : 'badge-grey'),
                 cta: full ? 'Request more lines' : 'Order lines'

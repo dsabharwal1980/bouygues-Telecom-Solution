@@ -65,7 +65,7 @@ p('Org esm264 · version of 9 December 2026 · about 60 minutes (a 30-minute cut
 
 d.add_heading('The story in one paragraph', 2)
 p('Groupe Altea, a new enterprise customer, asks Bouygues for a mobile fleet and site connectivity. The seller builds a profile-based offer with the Bouygues Deal Agent, '
-  'the deal desk reviews the discount with the agent\'s counter-proposal, the framework contract is created and activated, and the customer\'s order templates appear by themselves. '
+  'the deal desk reviews the profile price adjustment with the agent\'s counter-proposal, the framework contract is created and activated, and the customer\'s order templates appear by themselves. '
   'Hélène, Altea\'s telecom manager, orders lines in the Bouygues Pro portal and later asks for more seats and a better package – both run as contract amendments. '
   'Groupe Horizon, an existing customer with 1,500 lines, shows the run phase: the fleet advisor tells Sophie what to change and why, the order check catches mistakes, '
   'and a change request is approved by the Bouygues back office and executed as a standard ESM change order.')
@@ -100,31 +100,51 @@ d.add_page_break()
 d.add_heading('Act 0 – Design time: catalog, rules and templates (8 min)', 1)
 p('Talk track: "Everything the agents do is driven by the Bouygues catalog and its rules – one data model for sellers, customers and agents."', italic=True, color=MUTED)
 steps([
- ['1', 'Admin · Product Designer / Vlocity Product Console', 'Open the catalogs: Mobile Offers (Plans, Plan with Device, Handsets) and Add On for the mobile options; Enterprise Catalog → Fixe (Internet Pro, Voix Pro, Réseau Pro) for the fixed offers.', 'Mobile plans, plan + smartphone bundles, options and fixed offers.'],
- ['2', 'Same', 'Open the bundle "Forfait Pro 5G 100 Go + Smartphone".', 'Structure: plan, SIM, services, options, smartphone choice. Attributes: calls, data, commitment; device make, model, colour, storage.'],
- ['3', 'Same · Pricing', 'Open the B2B Pricelist entries for the bundle.', 'List prices and volume tiers (the price per line drops with the number of lines). Contract prices per profile sit on top.'],
- ['4', 'Same · Relationships', 'Open the fixed offers (Internet sur Fibre Garantie, VPN MPLS, BSIP) → Relationships.', 'Rule: each fixed offer relies on the Accès of the same site. The agent links them automatically; the rules check verifies it.'],
- ['5', 'Enterprise Sales → Sales Config Templates → list view "Templates – Bouygues Profiles"', 'Open "Profil Technicien" (quote template) and "Profil Technicien (commande)" (order template).', 'Category Mobile, tags (role, offer type, segment), the source Template Quote / Template Order with its lines. These are the profiles the seller and the customer use.'],
- ['6', 'Same list', 'Show the customer templates "Groupe Horizon – Profil … (commande)".', 'Customer, framework contract and profile fields; tags "Groupe Horizon", "Contrat 00000106". Created automatically from the contract (Act 2 shows it live).'],
- ['7', 'Talk track', '—', 'Bouygues rules on top of the catalog: deal desk above 7 % discount or margin below 30 %; profile seats from the framework contract; changes approved by the back office.']])
+ ['1', 'Admin · App Launcher → Vlocity Product Designer → tab Catalogs → list view "Bouygues – Catalogs"', 'Open Mobile Offers → its sub-catalogs Plans, Plan with Device, Handsets; then Add On; then Enterprise Catalog → Fixe → Internet Pro, Voix Pro, Réseau Pro. Each catalog shows its description and products.', 'How Bouygues sells: SIM-only plans, plan + smartphone bundles, phones and options for mobile; Internet, voice and network offers per site for fixed.'],
+ ['2', 'Same app → tab Products → list view "Bouygues – Mobile plans, phones, options"', 'Open "Forfait Pro 5G 100 Go + Smartphone" → STRUCTURE tab.', 'Bundle structure: the plan Forfait Pro 5G 100 Go, SIM card, mobile services, phone number, roaming, options group and "Choisissez votre smartphone" (handset choice).'],
+ ['3', 'Same product → DETAILS tab, then open the child plan "Forfait Pro 5G 100 Go" from STRUCTURE', 'Show the attributes: voice, SMS/MMS, data, network, roaming zone, commitment (24/36 months); on a handset: make, model, colour, storage.', 'Attributes drive configuration and price. Attribute definitions: tab Attributes → "Bouygues – Attributes"; their groups: tab Attribute Categories → "Bouygues – Attribute categories".'],
+ ['4', 'Plan "Forfait Pro 5G 100 Go" → PRICING tab (and the bundle\'s PRICING tab)', 'Show the monthly price by commitment (1 year 25 €, 2 years 37 €, 3 years 33 €) on the plan, the SIM card fee and the handset price; on the bundle the entries say "priced on the plan and options" / "one-time fees on the SIM card and handset".', 'Prices come from pricing elements on the components; the bundle adds them up. Price list: App Launcher → Vlocity Pricing Designer → tab Price Lists → "Bouygues – B2B price list" (entries and volume tiers); promotions: tab Promotions → "Bouygues – Promotions".'],
+ ['5', 'Vlocity Product Designer → tab Product Relationships → list view "Bouygues – Site Accès rules" (or "Bouygues – All product rules")', 'Open "VPN MPLS sur Fibre relies on Accès (même site)" and "BSIP sur Fibre relies on Accès (même site)"; show the "Modify Attributes" rules per access type (FTTE / FTTH / FTTO).', 'Rule: every fixed offer relies on the Accès of the same site and inherits its access type. The Deal Agent links them automatically; the rules check verifies it.'],
+ ['6', 'App Launcher → Enterprise Sales → tab Sales Config Templates → list view "Templates – Bouygues Profiles"', 'Open "Profil Technicien" (quote template): Category, Status Approved, Template Quote link → open it (record type Template Quote) and show its lines; back on the template, the Tags related list. Then open "Profil Technicien (commande)" (order template, Template Order).', 'The profiles the seller (quote templates) and the customer portal (order templates) use. Tags: tab Sales Config Template Tags → "Bouygues – Template tags".'],
+ ['7', 'Same list view', 'Open a customer template "Groupe Horizon – Profil Technicien (commande)".', 'Customer, Framework Contract and Profile fields, tags "Groupe Horizon" and "Contrat 00000106": built automatically from the framework contract (Act 2 shows it live).'],
+ ['8', 'Talk track', '—', 'Bouygues rules on top of the catalog: deal desk approval when a profile price adjustment is above 7 % or the overall deal margin is below 30 %; seats per profile from the framework contract; changes approved by the back office.']])
+
+d.add_heading('Where to find things (list views built for the demo)', 2)
+tw = d.add_table(rows=1, cols=3); tw.style = 'Table Grid'
+for i, h in enumerate(['App → tab', 'List view', 'What it shows']):
+    c = tw.rows[0].cells[i]; c.text = ''; r = c.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(8.5); r.font.color.rgb = RGBColor(255, 255, 255); shade(c, '022C5F')
+for row in [
+  ['Vlocity Product Designer → Catalogs', 'Bouygues – Catalogs', 'Mobile Offers, Plans, Plan with Device, Handsets, Add On, Enterprise Catalog, Fixe, Internet Pro, Voix Pro, Réseau Pro'],
+  ['Vlocity Product Designer → Products', 'Bouygues – All products · Mobile plans, phones, options · Fixed offers (Fixe)', 'The 77 Bouygues products (code BYTP_…)'],
+  ['Vlocity Product Designer → Attributes', 'Bouygues – Attributes', 'Plan, handset, access and service attributes'],
+  ['Vlocity Product Designer → Attribute Categories', 'Bouygues – Attribute categories', 'Bouygues Mobile Plan / Access / Fixed Service details, Contract and Other details'],
+  ['Vlocity Product Designer → Product Relationships', 'Bouygues – Site Accès rules · All product rules', 'Relies-on and modify-attribute rules (fixed offers ↔ site Accès, options ↔ plans)'],
+  ['Vlocity Pricing Designer → Price Lists / Promotions', 'Bouygues – B2B price list · Bouygues – Promotions', 'The B2B price list (entries, volume tiers) and Bouygues promotions'],
+  ['Enterprise Sales → Sales Config Templates / Tags', 'Templates – Bouygues Profiles · Bouygues – Template tags', 'Quote and order profile templates, customer order templates; their tags'],
+  ['Enterprise Sales → Accounts / Opportunities / Quotes / Orders', 'Bouygues – Demo customers · Demo opportunities · Demo quotes · Demo orders', 'Groupe Horizon, Groupe Altea and the ten demo customers, their deals and orders'],
+  ['App Launcher → Contacts / Contracts / Assets', 'Bouygues – Demo contacts · Framework contracts · Groupe Horizon lines', 'Admins and employee directories; framework contracts; Horizon lines with their usage snapshot'],
+  ['Enterprise Sales → Cases', 'Bouygues – Change requests to approve · All change requests', 'Customer change requests for the back office']]:
+    cells = tw.add_row().cells
+    for i, v in enumerate(row): cells[i].text = ''; r = cells[i].paragraphs[0].add_run(v); r.font.size = Pt(8.5)
+widths(tw, [4.6, 5.6, 7.2]); d.add_paragraph()
 
 # ---------- Act 1 ----------
 d.add_heading('Act 1 – New customer Groupe Altea: from email to approved deal (15 min)', 1)
 d.add_heading('Thomas, seller · Enterprise Sales → Opportunities · Agentforce panel: Bouygues Deal Agent', 3)
 steps([
- ['1', 'Thomas · Opportunities tab', '» Create an opportunity for Groupe Altea from my meeting notes: Groupe Altea, logistics group, 110 employees to equip, 36-month framework contract. 10 directors who travel to the US and Asia; 50 sales people on the road, heavy data, Samsung; 30 field technicians on warehouses, moderate data; 20 office staff SIM only. Three sites to connect: Lille, Nantes and Toulouse (VPN, guaranteed fibre internet, IP telephony). Budget about 3,500 euros per month. Decision by 31 January 2027.',
+ ['1', 'Thomas · Enterprise Sales → tab Opportunities → list view "Bouygues – Demo opportunities" · Agentforce panel', '» Create an opportunity for Groupe Altea from my meeting notes: Groupe Altea, logistics group, 110 employees to equip, 36-month framework contract. 10 directors who travel to the US and Asia; 50 sales people on the road, heavy data, Samsung; 30 field technicians on warehouses, moderate data; 20 office staff SIM only. Three sites to connect: Lille, Nantes and Toulouse (VPN, guaranteed fibre internet, IP telephony). Budget about 3,500 euros per month. Decision by 31 January 2027.',
   'The opportunity "Groupe Altea – … 2027" is created (stage Qualification, close date, amount) and shown as a card. Click it.'],
  ['2', 'Thomas · on the opportunity', '» Recommend the profiles for this opportunity and explain why.',
   'Intelligence: the agent maps the people to profiles with a reason for each (travel outside Europe → Directeur/Monde, heavy data → Commercial), adds a Site Pro per site, the list price, the discount the budget implies and what to clarify.'],
  ['3', 'Thomas', '» Yes, build the quote: Directeur 10 lines, Commercial 50, Technicien 30, Bureau 20, and Profil Site Pro on Lille, Nantes and Toulouse.',
   'ESM quote with the sites, one quote group per profile with its slots, fixed offers on each site linked to the Accès, repriced. If the agent pauses: "Continue." Click the quote card.'],
  ['4', 'Thomas · on the quote', '» Check this quote against the Bouygues rules.', '"No issue: the quote follows the Bouygues rules."'],
- ['5', 'Thomas', '» Give me the KPIs, then apply a 12% discount on the Technicien profile.', 'Margin, ARPU, contract value per profile. With 12 % on Technicien: "deal desk approval required" (above 7 %).'],
+ ['5', 'Thomas', '» Give me the KPIs, then apply a 12% price adjustment on the Technicien profile.', 'The agent confirms "Profile price adjustment of 12 % applied to the Technicien monthly plan price (Technicien lines only)" and shows margin, ARPU and contract value per profile (Site Pro in sites). Approval: "required because the Technicien price adjustment of 12 % is above the 7 % seller authority" – the overall margin stays above 30 %.'],
  ['6', 'Thomas', '» Submit it for deal desk approval: Altea has a competing offer on field technicians.', 'The quote goes to the deal desk (approval process).']])
 d.add_heading('Claire, deal desk · same quote · Bouygues Deal Agent', 3)
 steps([
- ['7', 'Claire · on the quote', '» Review this deal for the deal desk: should I approve the 12% on Technicien?',
-  'Intelligence: margin per profile against the guardrails, the safe maximum discount per profile, a benchmark with accepted deals, and a recommendation – approve, counter, or keep the price with a longer commitment – explained in a few sentences.'],
+ ['7', 'Claire · on the quote', '» Review this deal for the deal desk: should I approve the 12% price adjustment on Technicien?',
+  'Intelligence: margin per profile against the guardrails, the highest safe price adjustment per profile, a benchmark with accepted deals, and a recommendation – approve, counter, or keep the price with a longer commitment – explained in a few sentences.'],
  ['8', 'Claire · quote → Approval History', 'Approve (comment "Approved – technician competitor price confirmed").', 'Quote approved.'],
  ['9', 'Thomas', '» Generate the customer proposal.', 'Proposal PDF attached to the quote.']])
 
@@ -132,9 +152,9 @@ steps([
 d.add_heading('Act 2 – Contract signed and activated; order templates appear by themselves (7 min)', 1)
 steps([
  ['1', 'Thomas · on the quote', '» The customer has signed. Create the framework contract from this quote and activate it.',
-  'Framework contract created and activated: one contract group per profile (Directeur, Commercial, Technicien, Bureau, Site Pro) with the contracted lines, prices and discounts. Open the contract.'],
- ['2', 'Admin · Contract → Contract Groups / Contract Line Items', 'Show the Technicien line (30 seats, contract price, 12 %).', 'The contract is the source of truth for the portal: seats per profile and contract price.'],
- ['3', 'Enterprise Sales → Sales Config Templates (1–2 minutes after activation)', 'Filter on "Groupe Altea".', 'Four customer order templates "Groupe Altea – Profil … (commande)", Approved, tagged with the customer and "Contrat <n°>", linked to the contract lines. Built with standard ESM actions (Create Cart, Apply Template, Save Template).'],
+  'Framework contract created and activated: one contract group per profile (Directeur, Commercial, Technicien, Bureau, Site Pro) with the contracted lines, prices and price adjustments. Open the contract.'],
+ ['2', 'Admin · App Launcher → Contracts → list view "Bouygues – Framework contracts" → contract → related lists Contract Groups / Contract Line Items', 'Show the Technicien line (30 seats, contract price €23.76 = 12 % below list).', 'The contract is the source of truth for the portal: seats per profile and contract price.'],
+ ['3', 'Enterprise Sales → tab Sales Config Templates → "Templates – Bouygues Profiles" (1–2 minutes after activation)', 'Search "Groupe Altea".', 'Four customer order templates "Groupe Altea – Profil … (commande)", Approved, tagged with the customer and "Contrat <n°>", linked to the contract lines. Built with standard ESM actions (Create Cart, Apply Template, Save Template).'],
  ['4', 'Talk track', '—', 'If the contract changes later (amendment), the template is rebuilt and the old one becomes Obsolete – Act 4 shows it.']])
 
 # ---------- Act 3 ----------
@@ -156,7 +176,7 @@ steps([
 d.add_heading('4b · A better package for a whole profile (content change)', 3)
 steps([
  ['3', 'Hélène · Profiles & prices → Technicien → Change package', 'Choose "Package Commercial" → Request the change (or chat: "Upgrade the Technicien package to Commercial").',
-  'The other approved packages with an indicative price at her contract discount. An amendment quote is created for all Technicien seats.'],
+  'The other approved packages with an indicative price at her contract rate. An amendment quote is created for all Technicien seats.'],
  ['4', 'Thomas · the amendment quote', '» The customer has signed this amendment. Apply it to the framework contract.',
   'On the contract: the Technicien 50 Go line is end-dated and kept for history; a new 100 Go + Samsung line is added in the same group (linked to the old one).'],
  ['5', 'Sales Config Templates (1–2 minutes later)', 'Filter on "Groupe Altea – Profil Technicien".', 'The order template is rebuilt with the new bundle; the previous version is Obsolete. New portal orders get the new package.']])
@@ -193,7 +213,7 @@ bullets(['One platform and one data model: catalog, profiles, quote, contract, o
          'Rules everywhere: catalog relationships, Bouygues pricing guardrails, contract seats and back-office approval apply to people and agents alike.',
          'Standard ESM: quote and order templates, groups and slots, Create Final Orders, Order Management, Asset to Quote for changes – configured, not rebuilt.'])
 d.add_heading('30-minute cut', 2)
-p('Act 0 steps 1, 4, 5 (3 min) · Act 1 steps 1–3, 5, 7, 8 (10 min) · Act 2 steps 1 and 3 (3 min) · Act 3 step 2 (4 min) · Act 4b steps 3–4 (4 min) · Act 5 steps 1 and 4 (3 min) · Act 6 steps 2–3 (3 min).')
+p('Act 0 steps 1, 2, 5, 6 (4 min) · Act 1 steps 1–3, 5, 7, 8 (10 min) · Act 2 steps 1 and 3 (3 min) · Act 3 step 2 (4 min) · Act 4b steps 3–4 (4 min) · Act 5 steps 1 and 4 (3 min) · Act 6 steps 2–3 (3 min).')
 d.add_heading('If something does not respond', 2)
 bullets(['Agent pauses in a multi-step task: type "Continue."',
          'Portal order still "In progress" after 10 minutes: refresh the Orders tab; sub-orders are submitted one by one by the back office automatically.',

@@ -24,10 +24,11 @@ public with sharing class BYTP_DealKpis {
             List<String> lines = new List<String>();
             for (Object r : (List<Object>) k.get('profiles')) {
                 Map<String, Object> m = (Map<String, Object>) r;
-                lines.add(m.get('profile') + ': ' + m.get('lines') + ' lines, €' + m.get('monthly') + '/month, discount ' + m.get('discount') + ' %, margin ' + m.get('margin') + ' %');
+                String qty = m.get('profile') == 'Site Pro' ? m.get('sites') + ' site(s)' : ((Decimal) m.get('lines')).intValue() + ' lines';
+                lines.add(m.get('profile') + ': ' + qty + ', €' + m.get('monthly') + '/month, price adjustment ' + m.get('discount') + ' %, margin ' + m.get('margin') + ' %');
             }
             o.summary = String.join(lines, '\n') + '\nDeal: €' + k.get('monthly') + '/month, contract value €' + k.get('contractValue') + ', margin ' + k.get('margin')
-                + ' %. ' + ((Boolean) k.get('approvalRequired') ? 'Deal desk approval required. ' : 'No approval needed. ') + k.get('rules');
+                + ' %. ' + ((Boolean) k.get('approvalRequired') ? 'Deal desk approval required because ' + String.join((List<String>) k.get('approvalReasons'), ' and ') + '. ' : 'No approval needed. ') + k.get('rules');
             res.add(o);
         }
         return res;

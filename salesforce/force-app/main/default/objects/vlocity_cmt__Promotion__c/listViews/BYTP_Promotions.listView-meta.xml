@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BYTP_Promotions</fullName>
+    <columns>NAME</columns>
+    <columns>vlocity_cmt__Code__c</columns>
+    <columns>vlocity_cmt__IsActive__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters><field>vlocity_cmt__Code__c</field><operation>startsWith</operation><value>BYTP</value></filters>
+    <label>Bouygues – Promotions</label>
+</ListView>

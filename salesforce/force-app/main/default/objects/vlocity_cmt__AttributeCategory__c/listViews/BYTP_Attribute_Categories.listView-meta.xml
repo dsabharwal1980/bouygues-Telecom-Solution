@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BYTP_Attribute_Categories</fullName>
+    <columns>NAME</columns>
+    <columns>vlocity_cmt__Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters><field>vlocity_cmt__Code__c</field><operation>startsWith</operation><value>BYTP_ATTR_CAT,VEPC_ATTRIBUTE_CATEGORY_CONTRACT,VEPC_ATTRIBUTE_CATEGORY_OTHER</value></filters>
+    <label>Bouygues – Attribute categories</label>
+</ListView>

@@ -25,6 +25,7 @@ public with sharing class BYTP_Deal {
         public List<Id> rootIds = new List<Id>();
         public List<Id> planIds = new List<Id>();
         public Decimal lines = 0;
+        public Set<Id> siteIds = new Set<Id>();   // Site Pro: one site per quote member
         public Decimal monthly = 0;
         public Decimal oneTime = 0;
         public Integer termMonths = 0;
@@ -63,7 +64,7 @@ public with sharing class BYTP_Deal {
         List<QuoteLineItem> all = [SELECT Id, Quantity, Product2.ProductCode, vlocity_cmt__QuoteGroupId__c, vlocity_cmt__ParentItemId__c,
                 vlocity_cmt__RootItemId__c, vlocity_cmt__AssetReferenceId__c, vlocity_cmt__RecurringTotal__c, vlocity_cmt__OneTimeTotal__c,
                 vlocity_cmt__EffectiveRecurringTotal__c, vlocity_cmt__EffectiveOneTimeTotal__c,
-                vlocity_cmt__RecurringManualDiscount__c, vlocity_cmt__AttributeSelectedValues__c
+                vlocity_cmt__RecurringManualDiscount__c, vlocity_cmt__AttributeSelectedValues__c, vlocity_cmt__QuoteMemberId__c
             FROM QuoteLineItem WHERE QuoteId = :quoteId AND Product2.ProductCode LIKE 'BYTP_%'];
         Map<String, List<QuoteLineItem>> byRoot = new Map<String, List<QuoteLineItem>>();
         for (QuoteLineItem l : all) {
@@ -82,6 +83,7 @@ public with sharing class BYTP_Deal {
             if (p == null) { p = new Profile(); p.name = key; p.groupId = root.vlocity_cmt__QuoteGroupId__c; out.put(key, p); }
             p.rootIds.add(root.Id);
             if (!key.equals('Site Pro')) p.lines += root.Quantity == null ? 1 : root.Quantity;
+            else if (root.vlocity_cmt__QuoteMemberId__c != null) p.siteIds.add(root.vlocity_cmt__QuoteMemberId__c);
             p.monthly += nz(root.vlocity_cmt__RecurringTotal__c);
             p.oneTime += nz(root.vlocity_cmt__OneTimeTotal__c);
             for (QuoteLineItem c : byRoot.containsKey(root.vlocity_cmt__RootItemId__c) ? byRoot.get(root.vlocity_cmt__RootItemId__c) : new List<QuoteLineItem>()) {
@@ -117,15 +119,18 @@ public with sharing class BYTP_Deal {
             p.contractValue = (p.monthly * term + p.oneTime).setScale(0);
             p.paybackMonths = p.subsidy == 0 || (p.monthly - p.monthlyCost) <= 0 ? 0 : (p.subsidy / (p.monthly - p.monthlyCost)).setScale(1);
             mrr += p.monthly; cost += p.monthlyCost; subsidyMonthly += p.subsidy / term; tcv += p.contractValue; maxDisc = Math.max(maxDisc, p.discount);
-            rows.add(new Map<String, Object>{ 'profile' => p.name, 'lines' => p.lines, 'monthly' => p.monthly.setScale(2), 'oneTime' => p.oneTime.setScale(2),
+            rows.add(new Map<String, Object>{ 'profile' => p.name, 'lines' => p.lines, 'sites' => p.siteIds.size(), 'monthly' => p.monthly.setScale(2), 'oneTime' => p.oneTime.setScale(2),
                 'termMonths' => term, 'discount' => p.discount, 'arpu' => p.arpu, 'margin' => p.margin, 'contractValue' => p.contractValue,
                 'subsidy' => p.subsidy.setScale(0), 'paybackMonths' => p.paybackMonths, 'plan' => p.planCode, 'phone' => p.phoneCode });
         }
         Decimal margin = mrr == 0 ? 0 : ((mrr - cost - subsidyMonthly) / mrr * 100).setScale(1);
         Boolean approval = maxDisc > APPROVAL_DISCOUNT || margin < MARGIN_FLOOR;
+        List<String> reasons = new List<String>();
+        for (Profile p : ps) if (p.discount > APPROVAL_DISCOUNT) reasons.add('the ' + p.name + ' price adjustment of ' + p.discount.setScale(1) + ' % is above the ' + APPROVAL_DISCOUNT + ' % seller authority');
+        if (margin < MARGIN_FLOOR) reasons.add('deal margin ' + margin + ' % is below the ' + MARGIN_FLOOR + ' % floor');
         return new Map<String, Object>{ 'profiles' => rows, 'monthly' => mrr.setScale(2), 'contractValue' => tcv, 'margin' => margin,
-            'maxDiscount' => maxDisc, 'approvalRequired' => approval,
-            'rules' => 'Approval needed when a profile discount is above ' + APPROVAL_DISCOUNT + ' % or the deal margin is below ' + MARGIN_FLOOR + ' %.' };
+            'maxDiscount' => maxDisc, 'approvalRequired' => approval, 'approvalReasons' => reasons,
+            'rules' => 'Rule: deal desk approval when any profile price adjustment is above ' + APPROVAL_DISCOUNT + ' % or the overall deal margin is below ' + MARGIN_FLOOR + ' %.' };
     }
 
     /** Sets the deal discount (%) on the plan lines of a profile. Pricing must run afterwards (BYTP_CartPricing). */

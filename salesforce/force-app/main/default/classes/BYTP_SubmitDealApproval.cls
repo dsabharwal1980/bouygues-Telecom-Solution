@@ -2,7 +2,7 @@
 public with sharing class BYTP_SubmitDealApproval {
     public class Input {
         @InvocableVariable(label='Quote ID' required=true) public String quoteId;
-        @InvocableVariable(label='Justification' description='Why the discount is needed (volume, competitor price, margin)') public String justification;
+        @InvocableVariable(label='Justification' description='Why the profile price adjustment is needed (volume, competitor price, margin)') public String justification;
     }
     public class Output { @InvocableVariable public String result; }
     @InvocableMethod(label='BYTP Submit Deal Approval' description='Submits the quote for deal desk approval with a justification.')

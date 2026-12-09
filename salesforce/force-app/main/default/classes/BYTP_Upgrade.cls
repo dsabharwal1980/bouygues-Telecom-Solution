@@ -63,7 +63,7 @@ public without sharing class BYTP_Upgrade {
         Account a = [SELECT Name FROM Account WHERE Id = :acc];
         String what = p.name + ': ' + p.productName + ' → ' + chosen.productName;
         String note = CONTENT_TAG + ' Amendment request from the Bouygues Pro portal' + (String.isBlank(requestedBy) ? '' : ' by ' + requestedBy) + '. Profile ' + what
-            + ' for all ' + p.contracted.intValue() + ' seats, contract ' + c.ContractNumber + '. Indicative price €' + chosen.indicativePrice + '/line/month (list €' + chosen.listPrice + ', current discount ' + p.discount + ' %).';
+            + ' for all ' + p.contracted.intValue() + ' seats, contract ' + c.ContractNumber + '. Indicative price €' + chosen.indicativePrice + '/line/month (list €' + chosen.listPrice + ', your contract rate ' + p.discount + ' % below list).';
         Opportunity o = new Opportunity(Name = (a.Name + ' – Avenant ' + p.name + ' → package ' + chosen.packageName).left(120), AccountId = acc, StageName = 'Proposal/Price Quote',
             CloseDate = Date.today().addDays(14), ContractId = c.Id, Description = note.left(32000));
         insert o;

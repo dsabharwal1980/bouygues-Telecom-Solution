@@ -73,9 +73,9 @@ public with sharing class BYTP_RecommendProfiles {
         if (i.monthlyBudget != null && listTotal > 0) {
             o.discountNeeded = Math.max(0, (100 * (1 - i.monthlyBudget / listTotal))).setScale(1);
             o.approvalLikely = o.discountNeeded > BYTP_Deal.APPROVAL_DISCOUNT;
-            priceText += ' The budget of €' + i.monthlyBudget.setScale(0) + '/month means about ' + o.discountNeeded + ' % off list'
-                + (o.discountNeeded == 0 ? ': no discount needed, €' + (i.monthlyBudget - listTotal).setScale(0) + '/month of headroom (room for premium phones or options).' : o.approvalLikely
-                    ? ', above the ' + BYTP_Deal.APPROVAL_DISCOUNT + ' % seller authority: expect deal desk approval. Put the discount where the margin is highest (Bureau, Directeur) rather than across the board.'
+            priceText += ' The budget of €' + i.monthlyBudget.setScale(0) + '/month means about ' + o.discountNeeded + ' % below list price'
+                + (o.discountNeeded == 0 ? ': no price adjustment needed, €' + (i.monthlyBudget - listTotal).setScale(0) + '/month of headroom (room for premium phones or options).' : o.approvalLikely
+                    ? ', above the ' + BYTP_Deal.APPROVAL_DISCOUNT + ' % seller authority: expect deal desk approval. Put the profile price adjustment where the margin is highest (Bureau, Directeur) rather than on every profile.'
                     : ', within seller authority.');
         }
         o.result = 'Recommended profiles:\n- ' + String.join(why, '\n- ') + '\n' + priceText + (ask.isEmpty() ? '' : '\nTo clarify with the customer:\n- ' + String.join(ask, '\n- '));
