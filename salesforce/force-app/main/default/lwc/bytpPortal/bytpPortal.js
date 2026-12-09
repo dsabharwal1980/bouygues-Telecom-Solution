@@ -213,10 +213,13 @@ export default class BytpPortal extends LightningElement {
     onOrderProfile(e) { this.orderProfile = e.detail.value; this.orderResult = undefined; }
     addSub() { this.subs = [...this.subs, this.blank(this.subs.length)]; }
     removeSub(e) { const k = e.currentTarget.dataset.key; this.subs = this.subs.filter((s) => s.key !== k); if (!this.subs.length) this.subs = [this.blank(0)]; }
-    onSub(e) { const k = e.target.dataset.key, f = e.target.dataset.f; this.subs = this.subs.map((s) => (s.key === k ? { ...s, [f]: e.target.value } : s)); }
+    onSub(e) { const k = e.target.dataset.key, f = e.target.dataset.f; const reset = f === 'msisdn' || f === 'rio'; this.subs = this.subs.map((s) => (s.key === k ? { ...s, [f]: e.target.value, ...(reset ? { rioMsg: '', rioCls: '' } : {}) } : s)); }
     async checkRio(e) {
         const k = e.currentTarget.dataset.key, s = this.subs.find((x) => x.key === k);
-        const r = await checkRio({ msisdn: s.msisdn, rio: s.rio });
+        const num = (s.msisdn || '').trim(), rio = (s.rio || '').trim();
+        if (!num && !rio) { this.subs = this.subs.map((x) => (x.key === k ? { ...x, rioMsg: 'No number to port: a new Bouygues number will be assigned.', rioCls: 'rio ok' } : x)); return; }
+        if (!num || !rio) { this.subs = this.subs.map((x) => (x.key === k ? { ...x, rioMsg: 'To keep an existing number, enter both the mobile number and its RIO (or leave both empty for a new number).', rioCls: 'rio err' } : x)); return; }
+        const r = await checkRio({ msisdn: num, rio: rio });
         this.subs = this.subs.map((x) => (x.key === k ? { ...x, rioMsg: r.message, rioCls: r.ok ? 'rio ok' : 'rio err' } : x));
     }
     get selectedProfile() { return this.profiles.find((p) => p.name === this.orderProfile) || {}; }
