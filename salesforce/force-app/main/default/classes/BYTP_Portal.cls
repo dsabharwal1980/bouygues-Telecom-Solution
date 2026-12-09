@@ -94,7 +94,15 @@ public without sharing class BYTP_Portal {
     public class Subscriber { public String firstName; public String lastName; public String title; public String email; public String msisdn; public String rio; }
     public class OrderResult { @AuraEnabled public Boolean ok = false; @AuraEnabled public Boolean needAmendment = false; @AuraEnabled public String message; @AuraEnabled public String enterpriseOrderId; @AuraEnabled public String orderNumber; @AuraEnabled public Decimal left; @AuraEnabled public Decimal price; }
 
+    /** Company e-mail domain derived from the account name, e.g. Groupe Altea -> groupe-altea.fr (demo). */
+    public static String emailDomain(Id acc) {
+        String n = [SELECT Name FROM Account WHERE Id = :acc].Name.toLowerCase();
+        Map<String, String> m = new Map<String, String>{ 'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e', 'à' => 'a', 'â' => 'a', 'ç' => 'c', 'î' => 'i', 'ï' => 'i', 'ô' => 'o', 'ù' => 'u', 'û' => 'u' };
+        for (String k : m.keySet()) n = n.replace(k, m.get(k));
+        return n.replaceAll('[^a-z0-9]+', '-').replaceAll('^-|-$', '') + '.fr';
+    }
     public static OrderResult orderLines(Id acc, String profileName, List<Subscriber> subs) {
+        if (subs != null && acc != null) { String dom = emailDomain(acc); for (Subscriber x : subs) if (x.email != null && x.email.endsWith('@groupe-horizon.fr')) x.email = x.email.replace('@groupe-horizon.fr', '@' + dom); }
         OrderResult r = new OrderResult();
         Profile p = profile(acc, profileName);
         if (p == null || !MOBILE.contains(p.name)) { r.message = 'No mobile profile named "' + profileName + '" in your contract.'; return r; }

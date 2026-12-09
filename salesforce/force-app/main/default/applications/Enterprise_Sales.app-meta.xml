@@ -18,6 +18,22 @@
         <type>Flexipage</type>
         <pageOrSobjectType>Account</pageOrSobjectType>
     </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>BYTP_Change_Request_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>BYTP_Change_Request_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+    </actionOverrides>
     <brand>
         <headerColor>#0070D2</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
@@ -263,6 +279,7 @@
     <tabs>standard-Opportunity</tabs>
     <tabs>standard-Quote</tabs>
     <tabs>standard-Order</tabs>
+    <tabs>standard-Case</tabs>
     <tabs>vlocity_cmt__QuoteGroup__c</tabs>
     <tabs>vlocity_cmt__QuoteMember__c</tabs>
     <tabs>vlocity_cmt__OrderGroup__c</tabs>
@@ -272,6 +289,10 @@
     <uiType>Lightning</uiType>
     <utilityBar>Vlocity_Enterprise_Sales_App_UtilityBar</utilityBar>
     <workspaceConfig>
+        <mappings>
+            <fieldName>AccountId</fieldName>
+            <tab>standard-Case</tab>
+        </mappings>
         <mappings>
             <tab>standard-Account</tab>
         </mappings>

@@ -124,4 +124,27 @@ private class BYTP_DealTest {
         System.assert(r.startsWith('1 fixed') && r.contains('1 offers have no'), r);
         System.assertEquals('Lyon', BYTP_PlaceProfileTemplate.findSite(q, 'Lyo').Name);
     }
+
+    @IsTest static void dealDeskReviewAndRecommendation() {
+        Quote old = new Quote(Name = 'Won', OpportunityId = [SELECT Id FROM Opportunity LIMIT 1].Id, Status = 'Accepted', BYTP_Deal_Margin__c = 50, BYTP_Max_Profile_Discount__c = 8); insert old;
+        BYTP_DealDeskAdvisor.Input i = new BYTP_DealDeskAdvisor.Input(); i.quoteId = qid();
+        BYTP_DealDeskAdvisor.Output o = BYTP_DealDeskAdvisor.run(new List<BYTP_DealDeskAdvisor.Input>{ i })[0];
+        System.assert(o.result.contains('Benchmark: 1 accepted deal'), o.result);
+        BYTP_Deal.setDiscount(qid(), 'Technicien', 60);
+        QuoteLineItem root = [SELECT Id FROM QuoteLineItem WHERE Product2.ProductCode = 'BYTP_MOB_BNDL_50GO'];
+        update new QuoteLineItem(Id = root.Id, vlocity_cmt__RecurringTotal__c = 1200);
+        o = BYTP_DealDeskAdvisor.review(qid(), 60);
+        System.assert(o.recommendation == 'counter' || o.recommendation == 'term' || o.recommendation == 'approve', o.result);
+        System.assertNotEquals(null, BYTP_DealDeskAdvisor.review(qid(), 36).result);
+        // recommendation from the customer needs
+        insert new vlocity_cmt__PriceList__c(Name = 'B2B Pricelist', vlocity_cmt__Code__c = 'BYTP_DT_PL');
+        BYTP_RecommendProfiles.Input r = new BYTP_RecommendProfiles.Input();
+        r.executives = 6; r.salesStaff = 40; r.fieldStaff = 120; r.officeStaff = 25; r.travelOutsideEurope = 4; r.heavyDataUsers = 15; r.sites = 'Lille, Nantes et Toulouse'; r.monthlyBudget = 100; r.termMonths = 36;
+        r.notes = 'Field engineers share video; some travel to the Middle East; offices in three cities.';
+        BYTP_RecommendProfiles.Output ro = BYTP_RecommendProfiles.run(new List<BYTP_RecommendProfiles.Input>{ r })[0];
+        System.assert(ro.result.contains('Directeur 10'), ro.result);
+        System.assertEquals(7, ((List<Object>) JSON.deserializeUntyped(ro.planJson)).size(), ro.planJson);
+        BYTP_RecommendProfiles.Input r2 = new BYTP_RecommendProfiles.Input(); r2.notes = 'We travel worldwide, use hotspot a lot, and have two sites.';
+        System.assert(BYTP_RecommendProfiles.recommend(r2).result.contains('To clarify'));
+    }
 }

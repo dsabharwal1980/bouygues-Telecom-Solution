@@ -1,14 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>BYTP_Months_Over_Allowance__c</fullName>
-    <description>Usage snapshot: months out of the last 3 where data exceeded the plan allowance.</description>
-    <externalId>false</externalId>
-    <inlineHelpText>Usage snapshot: months out of the last 3 where data exceeded the plan allowance.</inlineHelpText>
     <label>Months over allowance</label>
-    <precision>1</precision>
-    <required>false</required>
-    <scale>0</scale>
-    <trackHistory>false</trackHistory>
-    <type>Number</type>
-    <unique>false</unique>
+    <description>Usage snapshot: months out of the last 3 where data exceeded the plan allowance.</description>
+    <inlineHelpText>Usage snapshot: months out of the last 3 where data exceeded the plan allowance.</inlineHelpText>
+    <type>Number</type><precision>1</precision><scale>0</scale><required>false</required>
 </CustomField>

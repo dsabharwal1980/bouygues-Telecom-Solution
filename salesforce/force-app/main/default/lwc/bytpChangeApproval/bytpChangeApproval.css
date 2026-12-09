@@ -1,0 +1,6 @@
+.head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.decision { border-radius: 12px; padding: 2px 10px; font-size: 12px; font-weight: 600; background: #fef1e6; color: #a96404; }
+.decision.approved { background: #e8f5ec; color: #2e844a; }
+.decision.rejected { background: #f3f3f3; color: #706e6b; }
+.chk { display: flex; gap: 6px; align-items: center; margin: 2px 0; font-size: 13px; }
+.btns { display: flex; gap: 8px; }

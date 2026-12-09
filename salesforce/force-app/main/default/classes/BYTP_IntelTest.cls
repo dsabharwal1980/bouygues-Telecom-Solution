@@ -93,4 +93,26 @@ private class BYTP_IntelTest {
         r = BYTP_AssistantController.ask('Place it anyway', r.stateJson);
         System.assertNotEquals(null, r.text);
     }
+
+    @IsTest static void backOfficeApproval() {
+        BYTP_Portal.ChangeResult c1 = BYTP_Portal.requestChange(acc(), null, 'Technicien', 'Suspend', null, 'Leave');
+        BYTP_Portal.ChangeResult c2 = BYTP_Portal.requestChange(acc(), null, 'Bureau', 'Change profile', 'Technicien', 'Promotion');
+        Id k1 = [SELECT Id FROM Case WHERE CaseNumber = :c1.caseNumber].Id, k2 = [SELECT Id FROM Case WHERE CaseNumber = :c2.caseNumber].Id;
+        BYTP_ChangeApproval.Review r = BYTP_ChangeApproval.review(k1);
+        System.assert(r.isChange && r.canDecide && r.decision == 'Pending', r.decision);
+        System.assert(!r.checks.isEmpty());
+        System.assert(BYTP_ChangeApproval.review(k2).checks.size() >= 3);
+        try { BYTP_ChangeApproval.reject(k1, ''); System.assert(false); } catch (AuraHandledException e) { System.assert(true); }
+        System.assertEquals('Rejected', BYTP_ChangeApproval.reject(k1, 'Line is needed for the audit').decision);
+        try { BYTP_ChangeApproval.approve(k1, 'x'); System.assert(false); } catch (AuraHandledException e) { System.assert(true); }
+        BYTP_Ootb.mocks = new Map<String, Map<String, Object>>{ 'B2BCmexCreateQuoteInvocable' => new Map<String, Object>() };
+        Test.startTest();
+        System.assertEquals('Approved', BYTP_ChangeApproval.approve(k2, 'OK').decision);
+        Test.stopTest();
+        Case other = new Case(AccountId = acc(), Subject = 'Question'); insert other;
+        System.assert(!BYTP_ChangeApproval.review(other.Id).isChange);
+        List<Map<String, Object>> ch = BYTP_PortalController.changes(10);
+        Set<Object> st = new Set<Object>(); for (Map<String, Object> m : ch) st.add(m.get('status'));
+        System.assert(st.contains('Rejected'), st);
+    }
 }

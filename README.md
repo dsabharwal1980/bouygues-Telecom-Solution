@@ -16,7 +16,7 @@ Demo org: `esm264` (shared trial org). Customer personas: Groupe Horizon (live f
 | `data/pricing/` | B2B price list, price list entries (incl. volume tiers), pricing elements, pricebook entries |
 | `data/templates/` | ESM Sales Config Templates (quote and order profile templates, customer order templates), tags, tag links, template quote lines and template order items |
 | `data/contract/` | Groupe Horizon framework contract and its profile lines (current and end-dated) |
-| `docs/` | E2E demo story (docx/pdf), product model design and simple guide, use-case deck (pptx/pdf), business video and narration script, ESM agent recording script, screenshots |
+| `docs/` | Combined demo script for all personas (docx/pdf), E2E demo story (docx/pdf), product model design and simple guide, use-case deck (pptx/pdf), business video and narration script, ESM agent recording script, screenshots |
 | `scripts/` | Data export script, deck and video generators, build and test scripts used during the build |
 
 Data exports keep the org record IDs so the relationships between records can be followed.
@@ -34,6 +34,8 @@ Data exports keep the org record IDs so the relationships between records can be
 **Customer – Bouygues Pro portal (Experience Cloud) and Assistant Bouygues Pro (service agent, v11, Enhanced Chat).** Profiles, prices and seats; ordering lines for named subscribers (one Enterprise Order, one sub-order per subscriber, Order Management); subscriber and RIO checks; lines and orders; changes (suspend, reactivate, disconnect, change profile, replace device) approved by the back office and executed as ESM change orders; seat amendments and package (content) amendments.
 
 **Contract amendments.** Seats: the contract line quantity is increased at the contract price. Content: the profile's contract line is end-dated (Inactive) and a new line with the new bundle is added in the same group (Original Line Item = old line); the customer order template is rebuilt.
+
+**Back-office approval.** Customer change requests (MACD cases) are reviewed in the Enterprise Sales app (Cases → "Bouygues – Change requests to approve") with the Change request approval panel: lines, contract checks, comment, Approve or Reject. Approve runs the standard ESM change order; Reject records the reason, shown to the customer in the portal.
 
 **Agent intelligence.**
 1. Fleet right-sizing advisor – usage vs profiles, priced recommendations, seat checks across recommendations, one-click action (portal Advisor tab, assistant, chat, seller account review).

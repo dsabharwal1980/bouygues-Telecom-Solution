@@ -192,7 +192,7 @@ export default class BytpPortal extends LightningElement {
     }
     get recentOrders() { return this.orderRows.slice(0, 4); }
     get hasOrders() { return this.orderRows.length > 0; }
-    get changeRows() { return this.changes.map((c) => ({ ...c, statusCls: 'pill ' + (c.status === 'Closed' || c.status === 'Accepted' ? 'pill-green' : c.priority === 'Amendment' ? 'pill-blue' : 'pill-amber') })); }
+    get changeRows() { return this.changes.map((c) => ({ ...c, statusCls: 'pill ' + (['Closed', 'Accepted', 'Done', 'Approved'].includes(c.status) ? 'pill-green' : c.status === 'Rejected' ? 'pill-grey' : c.priority === 'Amendment' ? 'pill-blue' : 'pill-amber') })); }
     get recentChanges() { return this.changeRows.slice(0, 4); }
     get hasChanges() { return this.changeRows.length > 0; }
     get siteRows() { return this.sites.map((s, i) => ({ ...s, key: 'site' + i, monthlyLabel: eur(s.monthly), serviceList: (s.services || []).map((x, j) => ({ key: i + '-' + j, text: x })) })); }

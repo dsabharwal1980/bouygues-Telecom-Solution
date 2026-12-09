@@ -1,0 +1,203 @@
+"""Combined demo script – all personas (Bouygues Telecom Entreprises agentic ESM demo)."""
+from docx import Document
+from docx.shared import Pt, Cm, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
+
+NAVY = RGBColor(0x02, 0x2C, 0x5F); MUTED = RGBColor(0x5C, 0x6C, 0x82); ORANGE = RGBColor(0xC2, 0x5E, 0x10)
+OUT = '/workspace/Atlas/deliverables/Bouygues_Combined_Demo_Script.docx'
+SH = '/workspace/Atlas/video/shots_intel/'; SV = '/workspace/Atlas/video/shots/'; SD = '/workspace/Atlas/deliverables/screens/'
+
+d = Document()
+st = d.styles['Normal']; st.font.name = 'Calibri'; st.font.size = Pt(10.5)
+for s in d.sections: s.left_margin = s.right_margin = Cm(1.8); s.top_margin = s.bottom_margin = Cm(1.6)
+for lvl, size in ((1, 16), (2, 13), (3, 11.5)):
+    h = d.styles[f'Heading {lvl}']; h.font.name = 'Calibri'; h.font.size = Pt(size); h.font.color.rgb = NAVY
+
+def shade(cell, hexcolor):
+    tcPr = cell._tc.get_or_add_tcPr(); sh = OxmlElement('w:shd'); sh.set(qn('w:val'), 'clear'); sh.set(qn('w:color'), 'auto'); sh.set(qn('w:fill'), hexcolor); tcPr.append(sh)
+def widths(t, ws):
+    t.autofit = False
+    for gc, w in zip(t._tbl.tblGrid.findall(qn('w:gridCol')), ws): gc.set(qn('w:w'), str(int(Cm(w).twips)))
+    for r in t.rows:
+        for c, w in zip(r.cells, ws): c.width = Cm(w)
+def p(text='', bold_lead=None, size=None, color=None, italic=False, after=4):
+    x = d.add_paragraph()
+    if bold_lead: r = x.add_run(bold_lead + ' '); r.bold = True
+    r = x.add_run(text); r.italic = italic
+    if size: r.font.size = Pt(size)
+    if color: r.font.color.rgb = color
+    x.paragraph_format.space_after = Pt(after); return x
+def bullets(items):
+    for it in items: d.add_paragraph(it, style='List Bullet').paragraph_format.space_after = Pt(1)
+def say(text):
+    """What to type in an agent window – shaded box."""
+    t = d.add_table(rows=1, cols=1); t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    c = t.rows[0].cells[0]; shade(c, 'EAF2FB'); c.text = ''
+    r = c.paragraphs[0].add_run('Type:  '); r.bold = True; r.font.color.rgb = NAVY; r.font.size = Pt(9.5)
+    r = c.paragraphs[0].add_run(text); r.font.size = Pt(9.5)
+    widths(t, [17.4]); d.add_paragraph().paragraph_format.space_after = Pt(0)
+def steps(rows):
+    t = d.add_table(rows=1, cols=4); t.style = 'Table Grid'
+    hdr = ['#', 'Who · where', 'Do', 'The audience sees / talk track']
+    for i, h in enumerate(hdr):
+        c = t.rows[0].cells[i]; c.text = ''; r = c.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(9); r.font.color.rgb = RGBColor(255, 255, 255); shade(c, '022C5F')
+    for row in rows:
+        cells = t.add_row().cells
+        for i, v in enumerate(row):
+            cells[i].text = ''; para = cells[i].paragraphs[0]
+            if i == 2 and v.startswith('» '):
+                r = para.add_run('Type: '); r.bold = True; r.font.size = Pt(9); r.font.color.rgb = NAVY; v = v[2:]
+            r = para.add_run(v); r.font.size = Pt(9)
+    widths(t, [0.8, 3.2, 7.2, 6.2]); d.add_paragraph().paragraph_format.space_after = Pt(0)
+def img(path, w=15.5, cap=None):
+    try: d.add_picture(path, width=Cm(w)); d.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    except Exception as e: p(f'[screenshot missing: {path}]', color=MUTED); return
+    if cap: c = p(cap, size=8.5, color=MUTED, italic=True); c.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+# ---------- cover ----------
+t = d.add_paragraph(); r = t.add_run('Bouygues Telecom Entreprises'); r.font.size = Pt(12); r.font.color.rgb = MUTED
+t = d.add_paragraph(); r = t.add_run('Agentic quote-to-order on Salesforce ESM'); r.bold = True; r.font.size = Pt(24); r.font.color.rgb = NAVY
+t = d.add_paragraph(); r = t.add_run('Combined demo script – all personas, with what to click and what to type'); r.font.size = Pt(13)
+p('Org esm264 · version of 9 December 2026 · about 60 minutes (a 30-minute cut is given at the end)', size=10, color=MUTED, after=12)
+
+d.add_heading('The story in one paragraph', 2)
+p('Groupe Altea, a new enterprise customer, asks Bouygues for a mobile fleet and site connectivity. The seller builds a profile-based offer with the Bouygues Deal Agent, '
+  'the deal desk reviews the discount with the agent\'s counter-proposal, the framework contract is created and activated, and the customer\'s order templates appear by themselves. '
+  'Hélène, Altea\'s telecom manager, orders lines in the Bouygues Pro portal and later asks for more seats and a better package – both run as contract amendments. '
+  'Groupe Horizon, an existing customer with 1,500 lines, shows the run phase: the fleet advisor tells Sophie what to change and why, the order check catches mistakes, '
+  'and a change request is approved by the Bouygues back office and executed as a standard ESM change order.')
+
+d.add_heading('Personas and how to open each screen', 2)
+tp = d.add_table(rows=1, cols=4); tp.style = 'Table Grid'
+for i, h in enumerate(['Persona', 'Role', 'Played by / how to open', 'Where they work']):
+    c = tp.rows[0].cells[i]; c.text = ''; r = c.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(9); r.font.color.rgb = RGBColor(255, 255, 255); shade(c, '022C5F')
+for row in [
+    ['Thomas Martin', 'Bouygues seller', 'Admin login (Alex Morgan)', 'Enterprise Sales app · Agentforce panel → Bouygues Deal Agent'],
+    ['Claire Moreau', 'Bouygues deal desk', 'Admin login (approver of the deal desk approval process)', 'Enterprise Sales app · quote approval · Bouygues Deal Agent'],
+    ['Bouygues back office', 'Approves customer change requests', 'Admin login', 'Enterprise Sales app → Cases → "Bouygues – Change requests to approve" · Change request approval panel'],
+    ['Hélène Marchand', 'Groupe Altea – Responsable Télécoms (customer admin)', 'Contacts → Hélène Marchand → ▾ → Log in to Experience as User', 'Bouygues Pro portal · Assistant Bouygues Pro · chat'],
+    ['Julien Lefèvre', 'Groupe Altea – deputy admin (optional)', 'Contacts → Julien Lefèvre → Log in to Experience as User', 'Bouygues Pro portal'],
+    ['Sophie Durand', 'Groupe Horizon – Responsable Télécoms', 'Contacts → Sophie Durand → Log in to Experience as User', 'Bouygues Pro portal (Advisor tab, chat)'],
+    ['Marc Dubois', 'Groupe Horizon – deputy admin', 'Contacts → Marc Dubois → Log in to Experience as User', 'Bouygues Pro portal (orders, line changes)']]:
+    cells = tp.add_row().cells
+    for i, v in enumerate(row): cells[i].text = ''; r = cells[i].paragraphs[0].add_run(v); r.font.size = Pt(9)
+widths(tp, [3.0, 3.6, 5.2, 5.6]); d.add_paragraph()
+p('One admin login is enough: the Bouygues personas are played by the admin user; customer personas are opened with "Log in to Experience as User" (use a second browser window or tab for the portal; log out of the portal to come back to the admin).', size=9.5, color=MUTED)
+
+d.add_heading('Before the demo (10 minutes)', 2)
+bullets(['Groupe Altea starts clean: no opportunity, quote, contract, order or line (checked on 9 Dec). Sites: Lille (12 rue Nationale), Nantes (5 quai de la Fosse), Toulouse (40 allée Jean Jaurès); billing account Groupe Altea – Facturation.',
+         'Groupe Horizon: contract 00000106 active, about 1,510 active lines with 3 months of usage; change request 00001027 (Suspend – Lucie Legrand) is waiting for approval.',
+         'Open tabs: Enterprise Sales app (Opportunities), the Agentforce panel with Bouygues Deal Agent selected, and a second window for the portal.',
+         'Do not open the Groupe Horizon Account page during the demo (it shows a component that is not part of the story). Start from Opportunities.',
+         'Agent answers with a record (opportunity, quote) show a clickable card: click it to open the record.'])
+
+# ---------- Act 0 ----------
+d.add_page_break()
+d.add_heading('Act 0 – Design time: catalog, rules and templates (8 min)', 1)
+p('Talk track: "Everything the agents do is driven by the Bouygues catalog and its rules – one data model for sellers, customers and agents."', italic=True, color=MUTED)
+steps([
+ ['1', 'Admin · Product Designer / Vlocity Product Console', 'Open the Bouygues Telecom Pro catalog (Enterprise Catalog → Mobile, Fixe → Internet / Voix / Réseau Pro).', 'Mobile plans, plan + smartphone bundles, options and fixed offers.'],
+ ['2', 'Same', 'Open the bundle "Forfait Pro 5G 100 Go + Smartphone".', 'Structure: plan, SIM, services, options, smartphone choice. Attributes: calls, data, commitment; device make, model, colour, storage.'],
+ ['3', 'Same · Pricing', 'Open the B2B Pricelist entries for the bundle.', 'List prices and volume tiers (the price per line drops with the number of lines). Contract prices per profile sit on top.'],
+ ['4', 'Same · Relationships', 'Open the fixed offers (Internet sur Fibre Garantie, VPN MPLS, BSIP) → Relationships.', 'Rule: each fixed offer relies on the Accès of the same site. The agent links them automatically; the rules check verifies it.'],
+ ['5', 'Enterprise Sales → Sales Config Templates → list view "Templates – Bouygues Profiles"', 'Open "Profil Technicien" (quote template) and "Profil Technicien (commande)" (order template).', 'Category Mobile, tags (role, offer type, segment), the source Template Quote / Template Order with its lines. These are the profiles the seller and the customer use.'],
+ ['6', 'Same list', 'Show the customer templates "Groupe Horizon – Profil … (commande)".', 'Customer, framework contract and profile fields; tags "Groupe Horizon", "Contrat 00000106". Created automatically from the contract (Act 2 shows it live).'],
+ ['7', 'Talk track', '—', 'Bouygues rules on top of the catalog: deal desk above 7 % discount or margin below 30 %; profile seats from the framework contract; changes approved by the back office.']])
+
+# ---------- Act 1 ----------
+d.add_heading('Act 1 – New customer Groupe Altea: from email to approved deal (15 min)', 1)
+d.add_heading('Thomas, seller · Enterprise Sales → Opportunities · Agentforce panel: Bouygues Deal Agent', 3)
+steps([
+ ['1', 'Thomas · Opportunities tab', '» Create an opportunity for Groupe Altea from my meeting notes: Groupe Altea, logistics group, 110 employees to equip, 36-month framework contract. 10 directors who travel to the US and Asia; 50 sales people on the road, heavy data, Samsung; 30 field technicians on warehouses, moderate data; 20 office staff SIM only. Three sites to connect: Lille, Nantes and Toulouse (VPN, guaranteed fibre internet, IP telephony). Budget about 3,500 euros per month. Decision by 31 January 2027.',
+  'The opportunity "Groupe Altea – … 2027" is created (stage Qualification, close date, amount) and shown as a card. Click it.'],
+ ['2', 'Thomas · on the opportunity', '» Recommend the profiles for this opportunity and explain why.',
+  'Intelligence: the agent maps the people to profiles with a reason for each (travel outside Europe → Directeur/Monde, heavy data → Commercial), adds a Site Pro per site, the list price, the discount the budget implies and what to clarify.'],
+ ['3', 'Thomas', '» Yes, build the quote: Directeur 10 lines, Commercial 50, Technicien 30, Bureau 20, and Profil Site Pro on Lille, Nantes and Toulouse.',
+  'ESM quote with the sites, one quote group per profile with its slots, fixed offers on each site linked to the Accès, repriced. If the agent pauses: "Continue." Click the quote card.'],
+ ['4', 'Thomas · on the quote', '» Check this quote against the Bouygues rules.', '"No issue: the quote follows the Bouygues rules."'],
+ ['5', 'Thomas', '» Give me the KPIs, then apply a 12% discount on the Technicien profile.', 'Margin, ARPU, contract value per profile. With 12 % on Technicien: "deal desk approval required" (above 7 %).'],
+ ['6', 'Thomas', '» Submit it for deal desk approval: Altea has a competing offer on field technicians.', 'The quote goes to the deal desk (approval process).']])
+d.add_heading('Claire, deal desk · same quote · Bouygues Deal Agent', 3)
+steps([
+ ['7', 'Claire · on the quote', '» Review this deal for the deal desk: should I approve the 12% on Technicien?',
+  'Intelligence: margin per profile against the guardrails, the safe maximum discount per profile, a benchmark with accepted deals, and a recommendation – approve, counter, or keep the price with a longer commitment – explained in a few sentences.'],
+ ['8', 'Claire · quote → Approval History', 'Approve (comment "Approved – technician competitor price confirmed").', 'Quote approved.'],
+ ['9', 'Thomas', '» Generate the customer proposal.', 'Proposal PDF attached to the quote.']])
+
+# ---------- Act 2 ----------
+d.add_heading('Act 2 – Contract signed and activated; order templates appear by themselves (7 min)', 1)
+steps([
+ ['1', 'Thomas · on the quote', '» The customer has signed. Create the framework contract from this quote and activate it.',
+  'Framework contract created and activated: one contract group per profile (Directeur, Commercial, Technicien, Bureau, Site Pro) with the contracted lines, prices and discounts. Open the contract.'],
+ ['2', 'Admin · Contract → Contract Groups / Contract Line Items', 'Show the Technicien line (30 seats, contract price, 12 %).', 'The contract is the source of truth for the portal: seats per profile and contract price.'],
+ ['3', 'Enterprise Sales → Sales Config Templates (1–2 minutes after activation)', 'Filter on "Groupe Altea".', 'Four customer order templates "Groupe Altea – Profil … (commande)", Approved, tagged with the customer and "Contrat <n°>", linked to the contract lines. Built with standard ESM actions (Create Cart, Apply Template, Save Template).'],
+ ['4', 'Talk track', '—', 'If the contract changes later (amendment), the template is rebuilt and the old one becomes Obsolete – Act 4 shows it.']])
+
+# ---------- Act 3 ----------
+d.add_heading('Act 3 – Hélène orders in the Bouygues Pro portal (8 min)', 1)
+p('Open the portal as Hélène Marchand (Contacts → Hélène Marchand → Log in to Experience as User).', size=9.5, color=MUTED)
+steps([
+ ['1', 'Hélène · portal Overview / Profiles & prices', 'Show the profiles.', 'Her contract: profiles, benefits, contract price per line, seats used and left – straight from the framework contract.'],
+ ['2', 'Hélène · Profiles → Technicien → Order lines', 'Add two subscribers (e.g. Paul Garnier, Inès Roussel; optional number to port + RIO, then Check) → Place order.',
+  'One Enterprise Order with one sub-order per subscriber, at the contract price, built from the customer order template. Before placing, the order check runs (job title, existing line, duplicates, RIO).'],
+ ['3', 'Hélène · Orders tab', 'Follow the order.', 'Sub-orders submitted to Order Management automatically; lines active in about 8 minutes (show the Lines tab later).'],
+ ['4', 'Hélène · Assistant Bouygues Pro (bottom left) or chat (bottom right)', '» Order 1 Bureau line for Camille Henry.', 'Same order from the assistant, with a card.']])
+
+# ---------- Act 4 ----------
+d.add_heading('Act 4 – The customer asks for a contract amendment (8 min)', 1)
+d.add_heading('4a · More seats', 3)
+steps([
+ ['1', 'Hélène · chat', '» We need 40 more Technicien lines.', 'The agent sees that Technicien has fewer seats left and offers an amendment at the contract price, co-terminated with the contract. Answer "Yes, request the amendment".'],
+ ['2', 'Thomas · amendment quote "Groupe Altea – Avenant contrat … (+N Technicien)"', '» The customer has signed this amendment. Apply it to the framework contract.', 'Contract line quantity updated with the extra lines needed (e.g. Technicien 30 → 42 when 2 lines were already ordered); the portal shows the new seats.']])
+d.add_heading('4b · A better package for a whole profile (content change)', 3)
+steps([
+ ['3', 'Hélène · Profiles & prices → Technicien → Change package', 'Choose "Package Commercial" → Request the change (or chat: "Upgrade the Technicien package to Commercial").',
+  'The other approved packages with an indicative price at her contract discount. An amendment quote is created for all Technicien seats.'],
+ ['4', 'Thomas · the amendment quote', '» The customer has signed this amendment. Apply it to the framework contract.',
+  'On the contract: the Technicien 50 Go line is end-dated and kept for history; a new 100 Go + Samsung line is added in the same group (linked to the old one).'],
+ ['5', 'Sales Config Templates (1–2 minutes later)', 'Filter on "Groupe Altea – Profil Technicien".', 'The order template is rebuilt with the new bundle; the previous version is Obsolete. New portal orders get the new package.']])
+
+# ---------- Act 5 ----------
+d.add_page_break()
+d.add_heading('Act 5 – Run phase at Groupe Horizon: the agent advises (8 min)', 1)
+p('Open the portal as Sophie Durand.', size=9.5, color=MUTED)
+steps([
+ ['1', 'Sophie · portal → Advisor tab', 'Show the summary and the five recommendations.',
+  'Intelligence: 1,510 lines, €1,337/month out of bundle. Roaming outside Europe on Commercial → Directeur (about cost-neutral, 17 seats by amendment); 34 heavy Technicien users → Commercial (−€155/month, rather than +€3,023 for the whole package); 6 unused Directeur lines; rebalance 190 light Commercial seats at renewal; heavy Bureau users.'],
+ ['2', 'Sophie · chat', '» Are our profiles still right for us? Where are we wasting money?', 'The fleet review card; the agent explains the most valuable change in its own words.'],
+ ['3', 'Sophie · chat', '» Do the recommendation to move the heavy Technicien users to Commercial.', 'A change request is created for the 34 lines; it appears in Changes as "Awaiting Bouygues approval".'],
+ ['4', 'Sophie · chat', '» Order 1 Commercial line for Hugo Martin.', 'Intelligence – order check: Hugo Martin is "Technicien réseau terrain" in the company directory and already has a line. The agent asks: switch profile or place anyway? Answer "Use the Technicien profile instead".']])
+img(SH + 'portal_advisor_cards.png', 15, 'Portal – Fleet advisor')
+d.add_heading('Thomas prepares the account review', 3)
+steps([['5', 'Thomas · Enterprise Sales → Opportunities · Deal Agent', '» Prepare my account review for Groupe Horizon: where are the upsell and retention opportunities?',
+        'Same analysis with the Bouygues view: upsell (roaming users to Directeur), revenue at risk (unused and light lines), and what to lead with at renewal.']])
+
+# ---------- Act 6 ----------
+d.add_heading('Act 6 – Changes (MACD): the customer asks, the back office approves (6 min)', 1)
+steps([
+ ['1', 'Marc · portal → Lines', 'Search a subscriber → Actions → Suspend (or Reactivate, Disconnect, Replace device, Change profile) → Send request.', 'A change request "MACD – Suspend – <name>" with the lines concerned; status "Awaiting Bouygues approval" in Changes.'],
+ ['2', 'Back office · Enterprise Sales → Cases → "Bouygues – Change requests to approve"', 'Open 00001027 – MACD – Suspend – Lucie Legrand (prepared) or the request Marc just created.',
+  'Change request approval panel: customer, lines, checks (active contract, lines belong to the customer, line state, target-profile seats for a profile change, standard ESM change order).'],
+ ['3', 'Back office · same panel', 'Comment "Approved – line suspended during leave" → Approve change.', 'The standard ESM change order runs (Asset to Quote → Suspend → Create Final Orders → Order Management). After about a minute the line is Suspended and the portal shows the request as Done.'],
+ ['4', 'Back office (optional)', 'On another request: comment → Reject.', 'The customer sees "Rejected" and the reason in the portal; no change order is created.']])
+img(SH + 'backoffice_approval.png', 15, 'Enterprise Sales – Change request approval panel (back office)')
+
+# ---------- wrap-up ----------
+d.add_heading('Close (2 min)', 1)
+bullets(['One platform and one data model: catalog, profiles, quote, contract, order, fulfilment and changes – no separate custom application.',
+         'Agents that automate and agents that reason: the email to proposal, the deal desk counter-proposal, the fleet advisor and the order check show judgement; people decide.',
+         'Rules everywhere: catalog relationships, Bouygues pricing guardrails, contract seats and back-office approval apply to people and agents alike.',
+         'Standard ESM: quote and order templates, groups and slots, Create Final Orders, Order Management, Asset to Quote for changes – configured, not rebuilt.'])
+d.add_heading('30-minute cut', 2)
+p('Act 0 steps 1, 4, 5 (3 min) · Act 1 steps 1–3, 5, 7, 8 (10 min) · Act 2 steps 1 and 3 (3 min) · Act 3 step 2 (4 min) · Act 4b steps 3–4 (4 min) · Act 5 steps 1 and 4 (3 min) · Act 6 steps 2–3 (3 min).')
+d.add_heading('If something does not respond', 2)
+bullets(['Agent pauses in a multi-step task: type "Continue."',
+         'Portal order still "In progress" after 10 minutes: refresh the Orders tab; sub-orders are submitted one by one by the back office automatically.',
+         'Template not yet visible after the contract activation: wait one or two minutes and refresh the list view (it is built step by step in the background).',
+         'Agentforce panel does not show the agent: panel header ▾ → Bouygues Deal Agent → Select.'])
+d.add_heading('After the demo', 2)
+p('Groupe Altea can be reset (opportunity, quotes, contract, orders, assets, templates) to run the live flow again; Groupe Horizon keeps its contract and fleet. Ask MeshMesh for the reset.')
+d.save(OUT); print('saved', OUT)

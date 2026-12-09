@@ -1,27 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <agentAccesses>
-        <agentName>Bouygues_Deal_Agent</agentName>
-        <enabled>true</enabled>
-    </agentAccesses>
-    <classAccesses>
-        <apexClass>BYTP_CreateOpportunity</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
+    <label>BYTP Demo Access</label>
+    <description>Bouygues Telecom agentic demo: record types needed to build profile templates and enterprise orders.</description>
     <classAccesses>
         <apexClass>vlocity_cmt__B2BCmexApplyConfigInvocable</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
-        <apexClass>vlocity_cmt__B2BCmexGetErrForLineItemsInvocable</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
-    <classAccesses>
-        <apexClass>vlocity_cmt__B2BCmexGetErrForRootItemsInvocable</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
-    <classAccesses>
-        <apexClass>vlocity_cmt__B2BCmexGetRootItemsWithErrInvocable</apexClass>
+        <apexClass>vlocity_cmt__B2BCmexOfferConfigInvocable</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
@@ -29,11 +15,23 @@
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
-        <apexClass>vlocity_cmt__B2BCmexMacdAssetLocMatchInvocable</apexClass>
+        <apexClass>vlocity_cmt__B2BCmexGetRootItemsWithErrInvocable</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>vlocity_cmt__B2BCmexGetErrForRootItemsInvocable</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>vlocity_cmt__B2BCmexGetErrForLineItemsInvocable</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
         <apexClass>vlocity_cmt__B2BCmexMacdAssetMatchInvocable</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>vlocity_cmt__B2BCmexMacdAssetLocMatchInvocable</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
@@ -44,54 +42,9 @@
         <apexClass>vlocity_cmt__B2BCmexMacdAttrValidationInvocable</apexClass>
         <enabled>true</enabled>
     </classAccesses>
-    <classAccesses>
-        <apexClass>vlocity_cmt__B2BCmexOfferConfigInvocable</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
-    <description>Bouygues Telecom agentic demo: record types needed to build profile templates and enterprise orders.</description>
-    <fieldPermissions>
-        <editable>true</editable>
-        <field>Asset.BYTP_Avg_Data_GB__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
-        <field>Asset.BYTP_Last_Usage_Date__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
-        <field>Asset.BYTP_Months_Over_Allowance__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
-        <field>Asset.BYTP_Overage_EUR__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
-        <field>Asset.BYTP_Roaming_Days_World__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
-        <field>Quote.BYTP_Approval_Status__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
-        <field>Quote.BYTP_Contract_Value__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
         <field>Quote.BYTP_Deal_Margin__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
-        <field>Quote.BYTP_KPI_Summary__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -101,26 +54,28 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>vlocity_cmt__ContractLineItem__c.BYTP_Order_Template__c</field>
+        <field>Quote.BYTP_Contract_Value__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>vlocity_cmt__SalesConfigTemplate__c.BYTP_Account__c</field>
+        <field>Quote.BYTP_Approval_Status__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>vlocity_cmt__SalesConfigTemplate__c.BYTP_Contract__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
-        <field>vlocity_cmt__SalesConfigTemplate__c.BYTP_Profile__c</field>
+        <field>Quote.BYTP_KPI_Summary__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>BYTP Demo Access</label>
+    <recordTypeVisibilities>
+        <recordType>Quote.vlocity_cmt__TemplateQuote</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <recordType>Quote.vlocity_cmt__EnterpriseQuote</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
     <recordTypeVisibilities>
         <recordType>Order.vlocity_cmt__EnterpriseOrder</recordType>
         <visible>true</visible>
@@ -129,36 +84,4 @@
         <recordType>Order.vlocity_cmt__SubOrder</recordType>
         <visible>true</visible>
     </recordTypeVisibilities>
-    <recordTypeVisibilities>
-        <recordType>Quote.vlocity_cmt__EnterpriseQuote</recordType>
-        <visible>true</visible>
-    </recordTypeVisibilities>
-    <recordTypeVisibilities>
-        <recordType>Quote.vlocity_cmt__TemplateQuote</recordType>
-        <visible>true</visible>
-    </recordTypeVisibilities>
-    <tabSettings>
-        <tab>vlocity_cmt__OrderGroup__c</tab>
-        <visibility>Visible</visibility>
-    </tabSettings>
-    <tabSettings>
-        <tab>vlocity_cmt__OrderMember__c</tab>
-        <visibility>Visible</visibility>
-    </tabSettings>
-    <tabSettings>
-        <tab>vlocity_cmt__QuoteGroup__c</tab>
-        <visibility>Visible</visibility>
-    </tabSettings>
-    <tabSettings>
-        <tab>vlocity_cmt__QuoteMember__c</tab>
-        <visibility>Visible</visibility>
-    </tabSettings>
-    <tabSettings>
-        <tab>vlocity_cmt__SalesConfigTemplateTag__c</tab>
-        <visibility>Visible</visibility>
-    </tabSettings>
-    <tabSettings>
-        <tab>vlocity_cmt__SalesConfigTemplate__c</tab>
-        <visibility>Visible</visibility>
-    </tabSettings>
 </PermissionSet>

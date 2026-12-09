@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BYTP_Change_Requests_To_Approve</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <filterScope>Everything</filterScope>
+    <filters><field>CASES.SUBJECT</field><operation>startsWith</operation><value>MACD –</value></filters>
+    <filters><field>CASES.CLOSED</field><operation>equals</operation><value>0</value></filters>
+    <label>Bouygues – Change requests to approve</label>
+</ListView>

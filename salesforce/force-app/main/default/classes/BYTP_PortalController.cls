@@ -19,8 +19,11 @@ public without sharing class BYTP_PortalController {
     @AuraEnabled public static List<BYTP_Portal.OrderInfo> orders() { return BYTP_Portal.orders(acc(), 50); }
     @AuraEnabled public static List<Map<String, Object>> changes(Integer max) {
         List<Map<String, Object>> res = new List<Map<String, Object>>();
-        for (Case c : [SELECT CaseNumber, Subject, Status, Priority, CreatedDate, Description FROM Case WHERE AccountId = :acc() AND Subject LIKE 'MACD%' ORDER BY CreatedDate DESC LIMIT :(max == null ? 50 : max)])
-            res.add(new Map<String, Object>{ 'caseNumber' => c.CaseNumber, 'subject' => c.Subject.removeStart('MACD – '), 'status' => c.Status, 'priority' => c.Priority, 'created' => c.CreatedDate.format('yyyy-MM-dd HH:mm'), 'details' => c.Description });
+        for (Case c : [SELECT CaseNumber, Subject, Status, IsClosed, Priority, CreatedDate, Description FROM Case WHERE AccountId = :acc() AND Subject LIKE 'MACD%' ORDER BY CreatedDate DESC LIMIT :(max == null ? 50 : max)]) {
+            String d = BYTP_ChangeApproval.decisionOf(c);
+            String st = d == 'Rejected' ? 'Rejected' : d == 'Approved' ? (c.Description != null && c.Description.contains(BYTP_Macd.APPLIED_TAG) ? 'Done' : 'Approved') : 'Awaiting Bouygues approval';
+            res.add(new Map<String, Object>{ 'caseNumber' => c.CaseNumber, 'subject' => c.Subject.removeStart('MACD – '), 'status' => st, 'priority' => c.Priority, 'created' => c.CreatedDate.format('yyyy-MM-dd HH:mm'), 'details' => c.Description });
+        }
         for (Quote q : [SELECT QuoteNumber, Name, Status, CreatedDate FROM Quote WHERE Opportunity.AccountId = :acc() AND ContractId != null AND Name LIKE '%Avenant%' ORDER BY CreatedDate DESC LIMIT 5])
             res.add(new Map<String, Object>{ 'caseNumber' => 'Quote ' + q.QuoteNumber, 'subject' => q.Name, 'status' => q.Status, 'priority' => 'Amendment', 'created' => q.CreatedDate.format('yyyy-MM-dd HH:mm') });
         return res;

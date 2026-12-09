@@ -1,0 +1,35 @@
+<template>
+    <template lwc:if={show}>
+        <lightning-card title="Change request approval" icon-name="standard:approval">
+            <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh" onclick={load}></lightning-button-icon>
+            <div class="slds-p-horizontal_medium">
+                <div class="head">
+                    <div><div class="slds-text-title_caps">{r.account}</div><div class="slds-text-heading_small">{title}</div></div>
+                    <span class={decisionCls}>{r.decision}</span>
+                </div>
+                <p class="slds-m-vertical_x-small slds-text-body_small">{r.requestedFrom}</p>
+                <template lwc:if={r.why}><p class="slds-text-body_small"><b>Why:</b> {r.why}</p></template>
+                <h3 class="slds-text-title_bold slds-m-top_small">Checks</h3>
+                <ul class="slds-m-top_xx-small">
+                    <template for:each={checks} for:item="c"><li key={c.key} class="chk"><lightning-icon icon-name={c.icon} variant={c.variant} size="x-small"></lightning-icon><span>{c.text}</span></li></template>
+                </ul>
+                <h3 class="slds-text-title_bold slds-m-top_small">Lines</h3>
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-m-top_xx-small">
+                    <thead><tr><th>Subscriber</th><th>Profile</th><th>Offer</th><th>Status</th></tr></thead>
+                    <tbody><template for:each={rows} for:item="l"><tr key={l.key}><td>{l.subscriber}</td><td>{l.profile}</td><td>{l.offer}</td><td>{l.status}</td></tr></template></tbody>
+                </table>
+                <template lwc:if={more}><p class="slds-text-body_small slds-m-top_xx-small">{more}</p></template>
+                <template lwc:if={pending}>
+                    <lightning-textarea class="slds-m-top_small" label="Comment for the customer (required to reject)" value={comment} onchange={onComment}></lightning-textarea>
+                    <div class="slds-m-top_small slds-m-bottom_small btns">
+                        <lightning-button variant="brand" label="Approve change" icon-name="utility:check" onclick={doApprove} disabled={cannotDecide}></lightning-button>
+                        <lightning-button variant="destructive-text" label="Reject" icon-name="utility:close" onclick={doReject} disabled={busy}></lightning-button>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <p class="slds-m-vertical_small slds-text-body_small">{r.outcome}</p>
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+</template>

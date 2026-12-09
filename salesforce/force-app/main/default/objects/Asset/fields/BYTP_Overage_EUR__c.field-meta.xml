@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>BYTP_Overage_EUR__c</fullName>
+    <label>Out-of-bundle per month (EUR)</label>
     <description>Usage snapshot: average out-of-bundle charges per month (extra data, roaming outside the plan zone).</description>
     <inlineHelpText>Usage snapshot: average out-of-bundle charges per month (extra data, roaming outside the plan zone).</inlineHelpText>
-    <label>Out-of-bundle per month (EUR)</label>
-    <precision>8</precision>
-    <required>false</required>
-    <scale>2</scale>
-    <trackHistory>false</trackHistory>
-    <type>Currency</type>
+    <type>Currency</type><precision>8</precision><scale>2</scale><required>false</required>
 </CustomField>
