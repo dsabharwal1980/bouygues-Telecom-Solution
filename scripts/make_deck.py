@@ -83,7 +83,7 @@ text(sl, Inches(0.5), Inches(6.0), Inches(12.3), Inches(0.9), [('Orange = steps 
 # 3 Personas
 sl = prs.slides.add_slide(BL); header(sl, None, 'People and agents')
 ppl = [('Thomas Martin', 'Account Executive, Bouygues', 'Builds the deal with the Bouygues Deal Agent in the ESM screens'),
-       ('Claire Moreau', 'Sales Manager, Bouygues', 'Approves discounts with a clear profitability view'),
+       ('Claire Moreau', 'Sales Manager, Bouygues', 'Approves profile price adjustments with a clear profitability view'),
        ('Sophie Durand', 'Customer Admin, Groupe Horizon', 'Manages the fleet in the Bouygues Pro portal'),
        ('Marc Dubois', 'Deputy Customer Admin', 'Orders lines for new hires, directly in ESM'),
        ('Bouygues back office', 'Order Management', 'Fulfils sub-orders, activates lines, approves changes')]
@@ -95,7 +95,7 @@ for i, (n, r, j) in enumerate(ppl):
     o = rect(sl, x + cw / 2 - Inches(0.45), y + Inches(0.25), Inches(0.9), Inches(0.9), cols[i], MSO_SHAPE.OVAL)
     text(sl, x + cw / 2 - Inches(0.45), y + Inches(0.25), Inches(0.9), Inches(0.9), [(''.join(p[0] for p in n.split()[:2]).upper(), {'size': 22, 'bold': True, 'color': WHITE})], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     text(sl, x + Inches(0.1), y + Inches(1.3), cw - Inches(0.2), Inches(1.9), [(n, {'size': 16, 'bold': True}), (r, {'size': 12, 'color': RGBColor(1, 112, 211)}), (j, {'size': 12, 'color': MUTED})], align=PP_ALIGN.CENTER)
-for i, (a, d) in enumerate([('Bouygues Deal Agent (seller)', 'Employee agent in the Agentforce panel on ESM opportunity and quote pages: creates the opportunity from meeting notes, recommends profiles, builds and checks the quote, prices and discounts, submits for approval, proposal, contract and amendments.'),
+for i, (a, d) in enumerate([('Bouygues Deal Agent (seller)', 'Employee agent in the Agentforce panel on ESM opportunity and quote pages: creates the opportunity from meeting notes, recommends profiles, builds and checks the quote, prices and price adjustments, submits for approval, proposal, contract and amendments.'),
                             ('Assistant Bouygues Pro (customer)', 'Service agent in the Bouygues Pro portal (Enhanced Chat with rich cards, plus the in-portal assistant): profiles and seats, subscriber lines, number checks, orders, change requests and amendments – always within the contract.')]):
     x = Inches(0.5) + i * Inches(6.25)
     rect(sl, x, Inches(5.05), Inches(6.05), Inches(1.9), NAVY, MSO_SHAPE.ROUNDED_RECTANGLE)
@@ -125,7 +125,7 @@ uc('2', 'Rules that keep every quote and order valid', '61 product relationships
    [('h', 'What we show'), 'Relies On (21): internet service needs an Accès on the same site; 2nd SIM option needs the unlimited plan',
     'Modify Attributes (40): plan + smartphone forces a 24 or 36 month commitment', '40 configuration rules with conditions and actions, evaluated live in the cart',
     'Bouygues checks run by the Deal Agent on every quote: one fixed offer per site · 24/36 months in smartphone bundles · max 9 no-commitment lines',
-    'Deal desk: approval when a profile discount > 7 % or margin < 30 %', 'Contract rules in the portal: contracted profiles and prices only, seat limits, number checks, Bouygues approval of changes',
+    'Deal desk: approval when a profile price adjustment > 7 % or margin < 30 %', 'Contract rules in the portal: contracted profiles and prices only, seat limits, number checks, Bouygues approval of changes',
     ('h', 'Why it matters'), 'Agents and people follow exactly the same rules'],
    ['crop_rel_modify.png', 'crop_rel_relies.png'], ['Modify Attributes – commitment rule', 'Relies On – service needs the site access'])
 
@@ -133,7 +133,7 @@ uc('3', 'Seller: from meeting notes to profile quote', 'Bouygues Deal Agent in t
    [('h', 'Flow'), 'Paste the meeting notes → the agent creates the opportunity (stage, close date, amount, sites)',
     'Recommends profiles and line counts: Directeur 100 · Commercial 1,000 · Technicien 300 · Bureau 200 · Site Pro × 3 sites',
     'Builds the enterprise quote with standard ESM actions: sites as members, one quote group per profile with planned lines',
-    'Links fixed offers to the site Accès, reprices, runs the Bouygues checks', 'KPIs per profile, 12 % Technicien discount → flagged for deal desk approval → submitted',
+    'Links fixed offers to the site Accès, reprices, runs the Bouygues checks', 'KPIs per profile, 12 % Technicien price adjustment → flagged for deal desk approval → submitted',
     ('h', 'Why it matters'), 'Days of spreadsheet work become minutes, inside the rules'],
    ['raw_st_quote.png', '04_deal_agent_quote_panel.png'], ['Enterprise quote built by the agent from the profile templates', 'Deal Agent on the quote: KPIs and deal desk flag'])
 
@@ -206,11 +206,11 @@ table_slide('P', 'How to play each persona', 'One admin login – the portal per
 
 persona('P1', 'Thomas Martin – Account Executive', 'Seller · Bouygues Deal Agent in the ESM screens',
     'Salesforce (admin user) → Enterprise Sales → Opportunities → Agentforce panel → select "Bouygues Deal Agent"',
-    ['Paste the meeting notes: the agent creates the opportunity', 'Open it: "Recommend the profiles and number of lines"', 'Ask the agent to build the quote with the profiles and sites', 'Open the quote: "Check this quote against the Bouygues rules"', '"Give me the KPIs", then "Apply a 12% discount on Technicien"', 'Submit for deal desk approval, then generate the proposal'],
+    ['Paste the meeting notes: the agent creates the opportunity', 'Open it: "Recommend the profiles and number of lines"', 'Ask the agent to build the quote with the profiles and sites', 'Open the quote: "Check this quote against the Bouygues rules"', '"Give me the KPIs", then "Apply a 12% price adjustment on Technicien"', 'Submit for deal desk approval, then generate the proposal'],
     '14_seller_applies_amendment.png', 'Bouygues Deal Agent in the Agentforce panel on the ESM quote')
-persona('P2', 'Claire Moreau – Sales Manager', 'Deal desk · approves discounts with the profitability view',
+persona('P2', 'Claire Moreau – Sales Manager', 'Deal desk · approves profile price adjustments with the profitability view',
     'Same admin session → open the quote with "Approval required"',
-    ['Review KPIs per profile: price, discount, margin, contract value', 'Rule: discount > 7 % or margin < 30 % needs approval', 'Approve the 12 % Technicien discount with the justification', 'Seller then signs and activates the framework contract'],
+    ['Review KPIs per profile: price, price adjustment, margin, contract value', 'Rule: price adjustment > 7 % or margin < 30 % needs approval', 'Approve the 12 % Technicien price adjustment with the justification', 'Seller then signs and activates the framework contract'],
     '04_deal_agent_quote_panel.png', 'KPIs and the deal desk flag on the quote')
 persona('P3', 'Sophie Durand – Customer Admin', 'Groupe Horizon · Bouygues Pro portal',
     'Contacts → Sophie Durand → ▾ → Log in to Experience as User',
@@ -245,17 +245,17 @@ for i, (f, c) in enumerate([('raw_po_line_menu.png', '1 · Customer picks the ch
 
 # Content-change amendment
 uc('M3', 'Amendment: change the package of a profile', 'Customer request in the portal or assistant · framework contract amended · order template rebuilt',
-   [('h', 'Customer'), 'Profile card → Change package: the other approved packages with an indicative price at the current discount', 'Or ask the assistant: "Upgrade the Technicien package"',
+   [('h', 'Customer'), 'Profile card → Change package: the other approved packages with an indicative price at the current price adjustment', 'Or ask the assistant: "Upgrade the Technicien package"',
     ('h', 'Bouygues'), 'Amendment quote linked to the framework contract, the chosen package placed for all seats of the profile, repriced by ESM', 'Signed: the old contract line is end-dated and kept; a new line with the new bundle and price is added in the same group (Original Line Item = old line)',
     ('h', 'Automatically'), 'The customer order template is rebuilt from the package template; the previous version becomes Obsolete', 'Seats counted by profile; new orders use the new package'],
-   ['intel_portal_upgrade_menu.png'], ['Change the Technicien package – options priced at the contract discount'])
+   ['intel_portal_upgrade_menu.png'], ['Change the Technicien package – options priced at the contract price adjustment'])
 
 # Agent intelligence
 table_slide('I1', 'Agent intelligence – beyond automation', 'The agent interprets, compares options and recommends; people decide',
     ['Use case', 'Who', 'What the agent works out', 'Then'],
     [['Fleet right-sizing advisor', 'Sophie (portal, assistant, chat) · Thomas (account review)', '3 months of usage per line vs the contract: over-allowance, roaming outside Europe, unused and light users; compares moving some users with changing the whole package; checks seats left', 'Change request, seat amendment, package change or renewal rebalance'],
-     ['Email / tender → proposal', 'Thomas, Deal Agent', 'Reads the free text (roles, travel, data needs, sites, budget); maps it to profiles with the reason for each, list price, discount implied, what to clarify', 'Quote built from the plan'],
-     ['Deal desk counter-proposal', 'Claire, Deal Agent', 'Margin per profile vs guardrails, safe discount per profile, benchmark with accepted deals, effect of a longer commitment', 'Approve, counter or longer term'],
+     ['Email / tender → proposal', 'Thomas, Deal Agent', 'Reads the free text (roles, travel, data needs, sites, budget); maps it to profiles with the reason for each, list price, price adjustment implied, what to clarify', 'Quote built from the plan'],
+     ['Deal desk counter-proposal', 'Claire, Deal Agent', 'Margin per profile vs guardrails, safe price adjustment per profile, benchmark with accepted deals, effect of a longer commitment', 'Approve, counter or longer term'],
      ['Order check', 'Sophie / Marc, portal and assistant', 'Job title that fits another profile (from the directory), existing line, duplicates, RIO missing', 'Place anyway or switch profile']],
     [0.17, 0.2, 0.43, 0.2], note='Groupe Horizon: 1,510 lines, €1,337/month out of bundle → about €553/month saved now and €1,611/month at renewal, with seat checks across recommendations.', size=11.5)
 

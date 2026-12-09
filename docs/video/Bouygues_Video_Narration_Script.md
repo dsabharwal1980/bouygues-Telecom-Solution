@@ -12,7 +12,7 @@ We start with the product model and the rules that protect it. Then we meet the 
 Chapter one: the product model.
 
 ## p1 – Vlocity Product Console – one place for products, pricing and rules
-Everything starts in the Vlocity Product Console. From here the catalog team manages products, promotions and discounts, price lists and pricing plans, rules, and the attributes that describe every offer. The Bouygues Telecom Pro catalog holds the public enterprise offers: mobile plans from five gigabytes to unlimited, plans with a smartphone, options, and the fixed and fibre offers for sites.
+Everything starts in the Vlocity Product Console. From here the catalog team manages products, promotions and volume pricing, price lists and pricing plans, rules, and the attributes that describe every offer. The Bouygues Telecom Pro catalog holds the public enterprise offers: mobile plans from five gigabytes to unlimited, plans with a smartphone, options, and the fixed and fibre offers for sites.
 
 ## p2 – Product Designer – Forfait Pro 5G 100 Go + Smartphone bundle structure
 In the Product Designer, each commercial offer is a bundle. Forfait Pro 5G one hundred gigabytes plus smartphone contains the plan, with its SIM card, mobile services, phone number and roaming, an optional set of plan options, and a mandatory smartphone choice. The minimum, maximum and default quantities on every row decide what is mandatory and what is optional.
@@ -36,7 +36,7 @@ Finally, the profiles. Each profile, such as Directeur, Commercial, Technicien, 
 Chapter two, and an important one: the rules. They are what keep every quote, every order and every change valid, whoever or whatever builds it.
 
 ## r1 – Four layers of rules, all configured
-The Bouygues catalog is protected by four layers of rules. Sixty-one product relationships: twenty-one Relies On and forty Modify Attributes. Forty configuration rules, with their conditions and actions, evaluated live in the cart. Three Enterprise Sales Management validation checks that block submission. And two deal desk thresholds on discount and margin.
+The Bouygues catalog is protected by four layers of rules. Sixty-one product relationships: twenty-one Relies On and forty Modify Attributes. Forty configuration rules, with their conditions and actions, evaluated live in the cart. Three Enterprise Sales Management validation checks that block submission. And two deal desk thresholds on price adjustment and margin.
 
 ## r2 – Modify Attributes – plan + smartphone forces a 24 or 36 month commitment
 Here is a Modify Attributes relationship. When a seller picks the one hundred gigabyte plan with a smartphone, the rule sets the commitment on the plan to twenty-four or thirty-six months. The subsidised phone always comes with a commitment, automatically.
@@ -50,14 +50,14 @@ Relationships also protect the mobile offers. The second SIM plus fifteen gigaby
 ## r5 – Bouygues validation checks in ESM
 On top of the catalog, three Bouygues checks run inside the standard Enterprise Sales Management validation. The same fixed offer only once per site. A plan inside a smartphone bundle must be on twenty-four or thirty-six months. And no more than nine no-commitment lines per company. They show in the cart like any standard check and block submission until fixed.
 
-## r6 – Deal desk rule in action – the agent flags the 12 % Technicien discount
-Business rules apply to the agents too. When the seller asks for the quote KPIs, the Deal Agent computes margin and contract value per profile, and applies the deal desk rule: a profile discount above seven percent, or a margin below thirty percent, needs approval. Here, the twelve percent Technicien discount is flagged for Claire's approval.
+## r6 – Deal desk rule in action – the agent flags the 12 % Technicien price adjustment
+Business rules apply to the agents too. When the seller asks for the quote KPIs, the Deal Agent computes margin and contract value per profile, and applies the deal desk rule: a profile price adjustment above seven percent, or a margin below thirty percent, needs approval. Here, the twelve percent Technicien price adjustment is flagged for Claire's approval.
 
 ## r7 – Contract rules for the customer
 Finally, contract rules protect the customer relationship. In the portal, customers order only contracted profiles at the contract price, never beyond the seats in the contract. Numbers to port are checked first, and every change is approved by Bouygues before it runs. The agents follow exactly the same rules as the screens.
 
 ## c3 – The people involved
-Now the people. Thomas Martin is the account executive who builds the deal with the Bouygues Deal Agent. Claire Moreau, his sales manager, approves the discounts. On the customer side, Sophie Durand is the customer admin at Groupe Horizon, and Marc Dubois is her deputy. They manage the fleet in the Bouygues Pro portal, helped by the Assistant Bouygues Pro. And the Bouygues back office, through Order Management, fulfils the orders.
+Now the people. Thomas Martin is the account executive who builds the deal with the Bouygues Deal Agent. Claire Moreau, his sales manager, approves the profile price adjustments. On the customer side, Sophie Durand is the customer admin at Groupe Horizon, and Marc Dubois is her deputy. They manage the fleet in the Bouygues Pro portal, helped by the Assistant Bouygues Pro. And the Bouygues back office, through Order Management, fulfils the orders.
 
 ## c4 – The seller's story
 Chapter four: the seller's story.
