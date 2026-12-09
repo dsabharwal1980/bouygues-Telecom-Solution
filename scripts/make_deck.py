@@ -60,7 +60,7 @@ rect(sl, 0, 0, W, H, NAVY)
 c = rect(sl, Inches(9.9), Inches(-3.6), Inches(6.8), Inches(6.8), SKY, MSO_SHAPE.OVAL)
 text(sl, Inches(0.8), Inches(2.4), Inches(10), Inches(0.5), [('Bouygues Telecom Entreprises  |  Communications Cloud ESM + Agentforce', {'size': 16, 'color': SKY})])
 text(sl, Inches(0.8), Inches(2.9), Inches(9.0), Inches(1.6), [('Agentic quote-to-order for enterprise mobile', {'size': 40, 'bold': True, 'color': WHITE})], spacing=0.95)
-text(sl, Inches(0.8), Inches(4.65), Inches(9), Inches(1), [('Demo use cases – Groupe Horizon (fictional customer)', {'size': 20, 'color': WHITE}),
+text(sl, Inches(0.8), Inches(4.65), Inches(9), Inches(1), [('Demo use cases – Groupe Horizon, Groupe Altea and ten demo customers (fictional)', {'size': 20, 'color': WHITE}),
      ('From product model to active line, inside Salesforce', {'size': 16, 'color': SKY})])
 
 # 2 Why / journey
@@ -85,7 +85,7 @@ sl = prs.slides.add_slide(BL); header(sl, None, 'People and agents')
 ppl = [('Thomas Martin', 'Account Executive, Bouygues', 'Builds the deal with the Bouygues Deal Agent in the ESM screens'),
        ('Claire Moreau', 'Sales Manager, Bouygues', 'Approves profile price adjustments with a clear profitability view'),
        ('Sophie Durand', 'Customer Admin, Groupe Horizon', 'Manages the fleet in the Bouygues Pro portal'),
-       ('Marc Dubois', 'Deputy Customer Admin', 'Orders lines for new hires, directly in ESM'),
+       ('Marc Dubois', 'Deputy Customer Admin', 'Orders lines for new hires in the Bouygues Pro portal'),
        ('Bouygues back office', 'Order Management', 'Fulfils sub-orders, activates lines, approves changes')]
 cols = [RGBColor(1, 112, 211), RGBColor(6, 165, 154), ORANGE, RGBColor(218, 159, 1), MUTED]
 cw, x0 = Inches(2.35), Inches(0.5)
@@ -100,6 +100,23 @@ for i, (a, d) in enumerate([('Bouygues Deal Agent (seller)', 'Employee agent in 
     x = Inches(0.5) + i * Inches(6.25)
     rect(sl, x, Inches(5.05), Inches(6.05), Inches(1.9), NAVY, MSO_SHAPE.ROUNDED_RECTANGLE)
     text(sl, x + Inches(0.2), Inches(5.15), Inches(5.7), Inches(1.75), [(a, {'size': 15, 'bold': True, 'color': SKY}), (d, {'size': 12, 'color': WHITE})])
+
+def table_slide(num, title, sub, cols, rows, widths, note=None, size=12):
+    sl = prs.slides.add_slide(BL); header(sl, num, title, sub)
+    x0, y = Inches(0.5), Inches(1.5); tw = Inches(12.3)
+    t = sl.shapes.add_table(len(rows) + 1, len(cols), x0, y, tw, Inches(0.5) * (len(rows) + 1)).table
+    for i, w in enumerate(widths): t.columns[i].width = int(tw * w)
+    for j, c in enumerate(cols):
+        cell = t.cell(0, j); cell.text = c; cell.fill.solid(); cell.fill.fore_color.rgb = NAVY
+        p = cell.text_frame.paragraphs[0]; p.runs[0].font.size = Pt(size + 1); p.runs[0].font.bold = True; p.runs[0].font.color.rgb = WHITE
+    for i, r in enumerate(rows):
+        for j, v in enumerate(r):
+            cell = t.cell(i + 1, j); cell.text = v; cell.fill.solid(); cell.fill.fore_color.rgb = PANEL if i % 2 == 0 else WHITE
+            for p in cell.text_frame.paragraphs:
+                for run in p.runs: run.font.size = Pt(size); run.font.color.rgb = INK; run.font.bold = (j == 0)
+    if note: text(sl, Inches(0.5), Inches(6.55), Inches(12.3), Inches(0.5), [(note, {'size': 12, 'color': MUTED})])
+    return sl
+
 
 def uc(num, title, sub, items, shots, caps):
     sl = prs.slides.add_slide(BL); header(sl, num, title, sub)
@@ -116,7 +133,7 @@ def uc(num, title, sub, items, shots, caps):
 uc('1', 'Design time: product model and profile templates', 'Vlocity Product Console · Product Designer · Pricing Designer · ESM templates',
    [('h', 'What we show'), 'Catalogs: Mobile Offers (Plans, Plan with Device, Handsets) and Add On for mobile; Enterprise Catalog → Fixe (Internet Pro, Voix Pro, Réseau Pro) for fixed offers',
     'Bundle structure, e.g. Forfait Pro 5G 100 Go + Smartphone: plan, SIM, services, options, smartphone choice',
-    'Attributes: calls, data, SMS/MMS, commitment; device make, model, colour, storage', 'B2B price list (207 entries) – contract prices per profile on top',
+    'Attributes: calls, data, SMS/MMS, commitment; device make, model, colour, storage', 'Prices from pricing elements on the components: plan by commitment (e.g. 100 Go: 25 / 37 / 33 €), SIM card fee, handset, options; B2B price list with volume tiers; contract price per profile on top',
     'Profiles as ESM templates: 5 quote templates (source = Template Quote) and 4 order templates (source = Template Order), categories "Mobile / Fixe Grands Comptes", tags by role, offer type and segment',
     ('h', 'Why it matters'), 'One governed catalog; profiles are reusable templates, not spreadsheets'],
    ['raw_pd_structure2.png', 'raw_dt_tquote_details.png'], ['Product Designer – bundle structure', 'Quote template source: record type "Template Quote" on the B2B price list'])
@@ -125,9 +142,22 @@ uc('2', 'Rules that keep every quote and order valid', '61 product relationships
    [('h', 'What we show'), 'Relies On (21): internet service needs an Accès on the same site; 2nd SIM option needs the unlimited plan',
     'Modify Attributes (40): plan + smartphone forces a 24 or 36 month commitment', '40 configuration rules with conditions and actions, evaluated live in the cart',
     'Bouygues checks run by the Deal Agent on every quote: one fixed offer per site · 24/36 months in smartphone bundles · max 9 no-commitment lines',
-    'Deal desk: approval when a profile price adjustment > 7 % or margin < 30 %', 'Contract rules in the portal: contracted profiles and prices only, seat limits, number checks, Bouygues approval of changes',
+    'Deal desk: approval when any profile price adjustment is above 7 % (seller authority) or the overall deal margin is below 30 %', 'Contract rules in the portal: contracted profiles and prices only, seat limits, number checks, Bouygues approval of changes',
     ('h', 'Why it matters'), 'Agents and people follow exactly the same rules'],
    ['crop_rel_modify.png', 'crop_rel_relies.png'], ['Modify Attributes – commitment rule', 'Relies On – service needs the site access'])
+
+# Where to show it
+table_slide('W', 'Where to show it in Salesforce', 'List views built for the demo – all named "Bouygues – …"',
+    ['App → tab', 'List view', 'What it shows'],
+    [['Vlocity Product Designer → Catalogs', 'Bouygues – Catalogs', 'Mobile Offers (Plans, Plan with Device, Handsets), Add On, Enterprise Catalog → Fixe (Internet Pro, Voix Pro, Réseau Pro)'],
+     ['Vlocity Product Designer → Products', 'All products · Mobile plans, phones, options · Fixed offers', 'Bundle STRUCTURE, DETAILS (attributes), PRICING tabs'],
+     ['Vlocity Product Designer → Attributes / Attribute Categories', 'Bouygues – Attributes · Attribute categories', 'Plan, handset, access and service attributes and their groups'],
+     ['Vlocity Product Designer → Product Relationships', 'Site Accès rules · All product rules', 'Relies On and Modify Attributes rules'],
+     ['Vlocity Pricing Designer → Price Lists / Promotions', 'B2B price list · Promotions', 'Entries, volume tiers, promotions'],
+     ['Enterprise Sales → Sales Config Templates / Tags', 'Templates – Bouygues Profiles · Template tags', 'Quote and order profile templates, customer order templates'],
+     ['Enterprise Sales → Opportunities / Quotes / Orders / Cases', 'Demo opportunities · Demo quotes · Demo orders · Change requests to approve', 'The deals, orders and change requests of the demo customers'],
+     ['App Launcher → Accounts / Contacts / Contracts / Assets', 'Demo customers · Demo contacts · Framework contracts · Groupe Horizon lines', 'Customers, admins and directories, contracts, lines with usage']],
+    [0.27, 0.33, 0.40], size=10)
 
 uc('3', 'Seller: from meeting notes to profile quote', 'Bouygues Deal Agent in the Agentforce panel on the ESM screens',
    [('h', 'Flow'), 'Paste the meeting notes → the agent creates the opportunity (stage, close date, amount, sites)',
@@ -159,22 +189,6 @@ uc('6', 'Customer assistant and changes (MACD)', 'Assistant Bouygues Pro · ESM 
    ['16_chat_cards.png', 'raw_po_changes2.png'], ['Profiles card in Enhanced Chat', 'Change requests and amendments in the portal'])
 
 
-def table_slide(num, title, sub, cols, rows, widths, note=None, size=12):
-    sl = prs.slides.add_slide(BL); header(sl, num, title, sub)
-    x0, y = Inches(0.5), Inches(1.5); tw = Inches(12.3)
-    t = sl.shapes.add_table(len(rows) + 1, len(cols), x0, y, tw, Inches(0.5) * (len(rows) + 1)).table
-    for i, w in enumerate(widths): t.columns[i].width = int(tw * w)
-    for j, c in enumerate(cols):
-        cell = t.cell(0, j); cell.text = c; cell.fill.solid(); cell.fill.fore_color.rgb = NAVY
-        p = cell.text_frame.paragraphs[0]; p.runs[0].font.size = Pt(size + 1); p.runs[0].font.bold = True; p.runs[0].font.color.rgb = WHITE
-    for i, r in enumerate(rows):
-        for j, v in enumerate(r):
-            cell = t.cell(i + 1, j); cell.text = v; cell.fill.solid(); cell.fill.fore_color.rgb = PANEL if i % 2 == 0 else WHITE
-            for p in cell.text_frame.paragraphs:
-                for run in p.runs: run.font.size = Pt(size); run.font.color.rgb = INK; run.font.bold = (j == 0)
-    if note: text(sl, Inches(0.5), Inches(6.55), Inches(12.3), Inches(0.5), [(note, {'size': 12, 'color': MUTED})])
-    return sl
-
 def persona(num, name, role, login, steps, shot, cap):
     sl = prs.slides.add_slide(BL); header(sl, num, name, role)
     rect(sl, Inches(0.5), Inches(1.45), Inches(4.6), Inches(1.05), NAVY, MSO_SHAPE.ROUNDED_RECTANGLE)
@@ -197,24 +211,25 @@ table_slide('T', 'Order templates follow the framework contract', 'Customer-spec
 # Personas: how to log in
 table_slide('P', 'How to play each persona', 'One admin login – the portal personas are opened from their contact, no extra passwords',
     ['Persona', 'Plays as', 'How to open', 'Where they work'],
-    [['Thomas Martin – Account Executive', 'Admin user (Alex Morgan)', 'Salesforce login → Enterprise Sales app → Agentforce panel → Bouygues Deal Agent', 'Opportunities, Quotes (ESM screens)'],
-     ['Claire Moreau – Sales Manager (deal desk)', 'Admin user (Alex Morgan)', 'Same session – open the quote flagged "Approval required"', 'Quote, approval'],
+    [['Thomas Martin – Account Executive', 'Admin user (Alex Morgan)', 'Enterprise Sales → Opportunities → "Bouygues – Demo opportunities" → Agentforce panel → Bouygues Deal Agent', 'Opportunities, Quotes (ESM screens)'],
+     ['Claire Moreau – Sales Manager (deal desk)', 'Admin user (Alex Morgan)', 'Same session – the quote flagged "Approval required" (Quotes → "Bouygues – Demo quotes")', 'Deal Agent deal desk review · Approval History → Approve'],
      ['Sophie Durand – Customer Admin', 'Portal user (Partner Community)', 'Contacts → Sophie Durand → ▾ → Log in to Experience as User', 'Bouygues Pro portal + Assistant Bouygues Pro'],
      ['Marc Dubois – Deputy Customer Admin', 'Portal user (Partner Community)', 'Contacts → Marc Dubois → ▾ → Log in to Experience as User', 'Bouygues Pro portal'],
-     ['Bouygues back office', 'Admin user (Alex Morgan)', 'Cases → "MACD – …" case', 'Approve changes; Order Management runs automatically']],
-    [0.24, 0.17, 0.37, 0.22], note='Portal URL: https://esm264.my.site.com/bouyguespro/ – log out of the portal (top right) to return to the admin session.')
+     ['Hélène Marchand (Groupe Altea) and the demo customer admins', 'Portal users (Partner Community)', 'Contacts → "Bouygues – Demo contacts" → admin → ▾ → Log in to Experience as User', 'Bouygues Pro portal (after the contract is activated)'],
+     ['Bouygues back office', 'Admin user (Alex Morgan)', 'Enterprise Sales → Cases → "Bouygues – Change requests to approve"', 'Change request approval panel → Approve / Reject; Order Management runs automatically']],
+    [0.24, 0.17, 0.37, 0.22], note='Portal URL: https://esm264.my.site.com/bouyguespro/ – log out of the portal (top right) to return to the admin session.', size=10.5)
 
 persona('P1', 'Thomas Martin – Account Executive', 'Seller · Bouygues Deal Agent in the ESM screens',
     'Salesforce (admin user) → Enterprise Sales → Opportunities → Agentforce panel → select "Bouygues Deal Agent"',
     ['Paste the meeting notes: the agent creates the opportunity', 'Open it: "Recommend the profiles and number of lines"', 'Ask the agent to build the quote with the profiles and sites', 'Open the quote: "Check this quote against the Bouygues rules"', '"Give me the KPIs", then "Apply a 12% price adjustment on Technicien"', 'Submit for deal desk approval, then generate the proposal'],
     '14_seller_applies_amendment.png', 'Bouygues Deal Agent in the Agentforce panel on the ESM quote')
 persona('P2', 'Claire Moreau – Sales Manager', 'Deal desk · approves profile price adjustments with the profitability view',
-    'Same admin session → open the quote with "Approval required"',
-    ['Review KPIs per profile: price, price adjustment, margin, contract value', 'Rule: price adjustment > 7 % or margin < 30 % needs approval', 'Approve the 12 % Technicien price adjustment with the justification', 'Seller then signs and activates the framework contract'],
+    'Same admin session → Quotes → "Bouygues – Demo quotes" → the quote with "Approval required"',
+    ['Ask the Deal Agent: "Review this deal for the deal desk: should I approve the 12% price adjustment on Technicien?"', 'Rule: any profile price adjustment above 7 %, or an overall deal margin below 30 %, needs approval', 'The agent explains the risk, the highest safe price adjustment, the benchmark and the term trade', 'Approve in the quote Approval History; the seller then creates and activates the framework contract'],
     '04_deal_agent_quote_panel.png', 'KPIs and the deal desk flag on the quote')
 persona('P3', 'Sophie Durand – Customer Admin', 'Groupe Horizon · Bouygues Pro portal',
     'Contacts → Sophie Durand → ▾ → Log in to Experience as User',
-    ['Overview: active lines, spend, seats left, framework contract', 'Profiles & prices: what each profile includes, contract price', 'Lines → Actions on a line → request a change (suspend, device, profile…)', 'Ask the Assistant Bouygues Pro (rich cards in the chat)', 'Profile full? Ask the assistant for +20 Technicien seats (amendment)'],
+    ['Overview: active lines, spend, seats left, framework contract', 'Advisor tab: what to change and why (savings, roaming, unused lines)', 'Profiles & prices: contract price, Change package; Lines → Actions → request a change', 'Chat: "Are our profiles still right for us?" · "Order 1 Commercial line for Hugo Martin" (order check)', 'Profile full? Ask the assistant for more seats (amendment)'],
     'raw_po_home_sophie.png', 'Sophie\'s overview in the Bouygues Pro portal')
 persona('P4', 'Marc Dubois – Deputy Customer Admin', 'Groupe Horizon · orders lines for new hires',
     'Contacts → Marc Dubois → ▾ → Log in to Experience as User',
@@ -234,7 +249,7 @@ table_slide('M1', 'Changes (MACD) – the five use cases', 'Customer requests in
      ['Change profile', 'Lines → Actions → Change profile → new profile', 'New line ordered in the target profile (same number) + old line disconnected; refused if the target profile is full', 'Subscriber moves profile, seat counts update'],
      ['Disconnect', 'Lines → Actions → Disconnect', 'Action Disconnect (provisioning status Deleted)', 'Line Disconnected – frees a seat in the profile'],
      ['Amendment (+ seats)', 'Ask the assistant for more seats when a profile is full', 'Amendment quote at the contract price → Deal Agent applies it to the framework contract', 'Contract quantity updated (Technicien 300 → 320)']],
-    [0.13, 0.25, 0.40, 0.22], note='Approval rule in the demo: Bouygues approves a change by closing the "MACD – …" case; the change then runs automatically. Every change is checked against the contract (profiles and seats).', size=11.5)
+    [0.13, 0.25, 0.40, 0.22], note='Approval in the demo: the back office approves or rejects in the Change request approval panel (Enterprise Sales → Cases); an approved change then runs automatically. Every change is checked against the contract (profiles and seats).', size=11.5)
 
 sl = prs.slides.add_slide(BL); header(sl, 'M2', 'Change flow end to end', 'Example: suspend a line')
 for i, (f, c) in enumerate([('raw_po_line_menu.png', '1 · Customer picks the change on the line'), ('raw_po_change_dialog.png', '2 · Request a change (details, new profile…)'),
@@ -245,10 +260,10 @@ for i, (f, c) in enumerate([('raw_po_line_menu.png', '1 · Customer picks the ch
 
 # Content-change amendment
 uc('M3', 'Amendment: change the package of a profile', 'Customer request in the portal or assistant · framework contract amended · order template rebuilt',
-   [('h', 'Customer'), 'Profile card → Change package: the other approved packages with an indicative price at the current price adjustment', 'Or ask the assistant: "Upgrade the Technicien package"',
+   [('h', 'Customer'), 'Profile card → Change package: the other approved packages with an indicative price at the contract rate', 'Or ask the assistant: "Upgrade the Technicien package"',
     ('h', 'Bouygues'), 'Amendment quote linked to the framework contract, the chosen package placed for all seats of the profile, repriced by ESM', 'Signed: the old contract line is end-dated and kept; a new line with the new bundle and price is added in the same group (Original Line Item = old line)',
     ('h', 'Automatically'), 'The customer order template is rebuilt from the package template; the previous version becomes Obsolete', 'Seats counted by profile; new orders use the new package'],
-   ['intel_portal_upgrade_menu.png'], ['Change the Technicien package – options priced at the contract price adjustment'])
+   ['intel_portal_upgrade_menu.png'], ['Change the Technicien package – options priced at the contract rate'])
 
 # Agent intelligence
 table_slide('I1', 'Agent intelligence – beyond automation', 'The agent interprets, compares options and recommends; people decide',
@@ -268,7 +283,7 @@ uc('I2', 'Fleet advisor – what to change and why', 'Portal Advisor tab · Assi
 uc('I3', 'Order check and seller reasoning', 'Portal order check · Deal Agent: tender interpretation and deal desk review',
    [('h', 'Order check (portal / assistant)'), 'Hugo Martin is "Technicien réseau terrain" in the directory and already has a line: the order waits for confirmation',
     ('h', 'Deal Agent – customer email'), '"120 field engineers, 40 sales across Europe and sometimes the Middle East, board of 6, 3 offices, budget 7k" → Directeur 6, Commercial 55 (incl. 15 heavy data users), Technicien 105, Bureau 25, Site Pro × 3; asks how many travel outside Europe',
-    ('h', 'Deal Agent – deal desk'), 'Technicien 12 % (margin 22.3 %, safe max 14.5 %), deal margin 48.7 % vs accepted deals 54.4 %: approve, and ask 48 months to lift margin to 60.9 %'],
+    ('h', 'Deal Agent – deal desk'), 'Technicien price adjustment 12 % (margin 22.3 %, highest safe 14.5 %), deal margin 48.7 % vs accepted deals 54.4 %: approve, and ask 48 months to lift margin to 60.9 %'],
    ['intel_portal_order_review.png'], ['Order check before the order is placed'])
 
 # Live journey + demo customers

@@ -22,7 +22,7 @@ public with sharing class BYTP_RecommendProfiles {
         @InvocableVariable(label='Discount needed') public Decimal discountNeeded;
         @InvocableVariable(label='Approval likely') public Boolean approvalLikely;
     }
-    @InvocableMethod(label='BYTP Recommend Profiles' description='Recommends the profile mix, line counts and Site Pro per site from the customer needs, explains each choice, prices it at list, computes the discount the budget implies and lists what to clarify.')
+    @InvocableMethod(label='BYTP Recommend Profiles' description='Recommends the profile mix, line counts and Site Pro per site from the customer needs, explains each choice, prices it at list, computes the price adjustment the budget implies (percent below list) and lists what to clarify.')
     public static List<Output> run(List<Input> inputs) {
         List<Output> res = new List<Output>();
         for (Input i : inputs) res.add(recommend(i));

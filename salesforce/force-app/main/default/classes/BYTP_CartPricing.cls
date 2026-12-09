@@ -13,7 +13,7 @@ public with sharing class BYTP_CartPricing {
         @InvocableVariable public String message;
     }
 
-    @InvocableMethod(label='BYTP Reprice Cart' description='Re-prices a quote or order with the full ESM pricing (volume tiers and profile discounts).')
+    @InvocableMethod(label='BYTP Reprice Cart' description='Re-prices a quote or order with the full ESM pricing (volume tiers and profile price adjustments).')
     public static List<Output> reprice(List<Input> inputs) {
         List<Output> res = new List<Output>();
         for (Input i : inputs) res.add(repriceOne(i.cartId));

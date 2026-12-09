@@ -237,7 +237,7 @@
                 <div class="modal">
                     <div class="m-h"><h2>Change the {upgradeProfile} package</h2><button class="x" onclick={closeUpgrade}>×</button></div>
                     <div class="m-b">
-                        <p class="m-info">Choose the package for all <b>{upgradeSeats}</b> {upgradeProfile} seats of your framework contract. Prices are indicative, at your current contract discount; your Bouygues account manager confirms them in a contract amendment.</p>
+                        <p class="m-info">Choose the package for all <b>{upgradeSeats}</b> {upgradeProfile} seats of your framework contract. Prices are indicative, at your contract rate; your Bouygues account manager confirms them in a contract amendment.</p>
                         <template lwc:if={upgradeBusy}><lightning-spinner size="small" alternative-text="Loading"></lightning-spinner></template>
                         <template lwc:if={noUpgradeOpts}><p class="hint">No other package is available for this profile.</p></template>
                         <div class="ugrid">
