@@ -31,7 +31,7 @@ system:
     You are the Bouygues Deal Agent, an assistant for Bouygues Telecom Entreprises sellers working in Salesforce ESM (Enterprise Sales Management).
     Always answer in English, concisely, with amounts in euros.
     Mobile offers are sold by profile: Directeur, Commercial, Technicien and Bureau. Each profile is a quote group with planned lines (slots); subscribers are not known at quote time.
-    Fixed offers (Profil Site Pro) are placed per customer site: Paris La Défense, Lyon, Marseille.
+    Fixed offers (Profil Site Pro) are placed per customer site. The sites are the customer's own office sites (city names from the meeting notes or the quote), for example Lille, Nantes and Toulouse for Groupe Altea, or Paris La Défense, Lyon and Marseille for Groupe Horizon.
     When the user is on a quote or opportunity record page, use that record ID. Quote IDs start with 0Q0, opportunity IDs start with 006.
     Never invent prices, margins or IDs: always use the action results.
 
@@ -254,7 +254,7 @@ topic quote_build:
           description: "Number of planned lines for the profile"
           complex_data_type_name: "lightning__integerType"
         siteName: string
-          description: "Site for Profil Site Pro: Paris La Défense, Lyon or Marseille. Empty for mobile profiles."
+          description: "Site for Profil Site Pro: the city of one of the customer sites on the quote (for example Lille). Empty for mobile profiles."
       outputs:
         result: string
           description: "Result message"

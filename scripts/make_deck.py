@@ -220,10 +220,10 @@ persona('P4', 'Marc Dubois – Deputy Customer Admin', 'Groupe Horizon · orders
     'Contacts → Marc Dubois → ▾ → Log in to Experience as User',
     ['+ Order lines → choose the profile (e.g. Bureau)', '+ Add subscriber for each person; optional number to port', 'Place order: one Enterprise Order, contract price applied', 'Orders tab: follow it to Completed (≈ 8 minutes)', 'Lines tab: the new lines are active'],
     'raw_po_order_form.png', 'Order new lines – several subscribers in one order')
-persona('P5', 'Bouygues back office', 'Approves change requests · Order Management fulfils',
-    'Admin session → Cases → "MACD – <type> – <subscriber>"',
-    ['Open the change request created from the portal', 'Check the lines and the requested change', 'Approve = close the case', 'ESM change order is created from the assets and submitted automatically', 'The case comment shows the change order; the portal shows the new status'],
-    'raw_macd_case.png', 'Approved change request with the ESM change order')
+persona('P5', 'Bouygues back office', 'Approves customer change requests · Order Management fulfils',
+    'Admin session → Enterprise Sales → Cases → "Bouygues – Change requests to approve"',
+    ['Open the change request created from the portal or the assistant', 'Change request approval panel: customer, lines and checks (active contract, lines belong to the customer, line state, seats in the target profile)', 'Approve change (with a comment) – the standard ESM change order runs', 'Or Reject with a reason – the customer sees it in the portal', 'Portal status: Awaiting approval → Approved → Done'],
+    'intel_backoffice_approval.png', 'Enterprise Sales – Change request approval panel')
 
 # MACD
 table_slide('M1', 'Changes (MACD) – the five use cases', 'Customer requests in the portal or via the assistant · Bouygues approves · standard ESM change order',
@@ -270,6 +270,17 @@ uc('I3', 'Order check and seller reasoning', 'Portal order check · Deal Agent: 
     ('h', 'Deal Agent – customer email'), '"120 field engineers, 40 sales across Europe and sometimes the Middle East, board of 6, 3 offices, budget 7k" → Directeur 6, Commercial 55 (incl. 15 heavy data users), Technicien 105, Bureau 25, Site Pro × 3; asks how many travel outside Europe',
     ('h', 'Deal Agent – deal desk'), 'Technicien 12 % (margin 22.3 %, safe max 14.5 %), deal margin 48.7 % vs accepted deals 54.4 %: approve, and ask 48 months to lift margin to 60.9 %'],
    ['intel_portal_order_review.png'], ['Order check before the order is placed'])
+
+# Live journey + demo customers
+uc('J1', 'Live journey with a new customer', 'Groupe Altea – or any of the ten demo customers – from meeting notes to portal orders',
+   [('h', 'Seller and deal desk'), 'Opportunity from the meeting notes; profiles reasoned by the agent; quote from templates with the customer sites', 'Rules check, KPIs, 12 % on Technicien → deal desk review with counter-proposal → approval',
+    ('h', 'Contract'), 'Framework contract created and activated; customer order templates built automatically and tagged',
+    ('h', 'Customer'), 'The admin logs in to the portal: contract profiles, seats and prices; orders lines; asks for more seats or a better package (amendments)'],
+   ['intel_portal_meridien.png'], ['A new customer admin (Groupe Méridien) before the contract'])
+table_slide('D1', 'Ten demo customers ready for the journey', 'Accounts, sites, admin, directory · six admins with a portal login · reset and reuse after each run',
+    ['Customer', 'Industry', 'Sites', 'Telecom admin'],
+    [["Groupe Méridien", "Transportation", "Marseille, Lyon, Lille", "Élodie Rousseau · portal"], ["Atelier Navarre", "Manufacturing", "Paris, Tours", "Margaux Delmas · portal"], ["Clinéa Santé", "Healthcare", "Bordeaux, Toulouse, Montpellier", "Nathalie Vidal · portal"], ["Batiloire Construction", "Construction", "Nantes, Angers, Rennes", "Olivier Leroux · portal"], ["Verdance Énergie", "Energy", "Lyon, Grenoble, Dijon", "Claire Fontaine · portal"], ["Hôtels Riviera Azur", "Hospitality", "Nice, Cannes, Antibes", "Isabelle Ferrand · portal"], ["TransAlpes Logistique", "Transportation", "Grenoble, Chambéry, Annecy", "Patrick Berger"], ["Banque Solidaire du Nord", "Banking", "Lille, Amiens, Rouen", "Anne Dupuis"], ["Agrinova Coopérative", "Agriculture", "Reims, Troyes, Châlons-en-Champagne", "Marc Thibault"], ["Numéria Services", "Technology", "Paris La Défense, Rennes, Sophia Antipolis", "Stéphane Morin"]],
+    [0.27, 0.17, 0.34, 0.22], size=9.5)
 
 # 10 Close
 sl = prs.slides.add_slide(BL); header(sl, None, 'What the business team should take away')

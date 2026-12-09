@@ -88,7 +88,8 @@ widths(tp, [3.0, 3.6, 5.2, 5.6]); d.add_paragraph()
 p('One admin login is enough: the Bouygues personas are played by the admin user; customer personas are opened with "Log in to Experience as User" (use a second browser window or tab for the portal; log out of the portal to come back to the admin).', size=9.5, color=MUTED)
 
 d.add_heading('Before the demo (10 minutes)', 2)
-bullets(['Groupe Altea starts clean: no opportunity, quote, contract, order or line (checked on 9 Dec). Sites: Lille (12 rue Nationale), Nantes (5 quai de la Fosse), Toulouse (40 allée Jean Jaurès); billing account Groupe Altea – Facturation.',
+bullets(['Ten more customers are ready for the same journey (Appendix A): use one per demo run, or one per audience.',
+         'Groupe Altea starts clean: no opportunity, quote, contract, order or line (checked on 9 Dec). Sites: Lille (12 rue Nationale), Nantes (5 quai de la Fosse), Toulouse (40 allée Jean Jaurès); billing account Groupe Altea – Facturation.',
          'Groupe Horizon: contract 00000106 active, about 1,510 active lines with 3 months of usage; change request 00001027 (Suspend – Lucie Legrand) is waiting for approval.',
          'Open tabs: Enterprise Sales app (Opportunities), the Agentforce panel with Bouygues Deal Agent selected, and a second window for the portal.',
          'Do not open the Groupe Horizon Account page during the demo (it shows a component that is not part of the story). Start from Opportunities.',
@@ -199,5 +200,46 @@ bullets(['Agent pauses in a multi-step task: type "Continue."',
          'Template not yet visible after the contract activation: wait one or two minutes and refresh the list view (it is built step by step in the background).',
          'Agentforce panel does not show the agent: panel header ▾ → Bouygues Deal Agent → Select.'])
 d.add_heading('After the demo', 2)
-p('Groupe Altea can be reset (opportunity, quotes, contract, orders, assets, templates) to run the live flow again; Groupe Horizon keeps its contract and fleet. Ask MeshMesh for the reset.')
+p('Groupe Altea (and any customer of Appendix A) can be reset – opportunity, quotes, contract, orders, lines, change requests and customer templates – to run the live flow again; Groupe Horizon keeps its contract and fleet. Ask MeshMesh for the reset.')
+
+# ---------- appendix: demo customers ----------
+import json as _json
+CS = _json.load(open('/workspace/Atlas/build/docs/demo_customers.json'))
+d.add_page_break()
+d.add_heading('Appendix A – Ten more demo customers', 1)
+p('Each customer is ready for the full journey of Acts 1–4 (and Act 6 once it has lines): business account, billing account "<name> – Facturation", two or three office sites with addresses, '
+  'the telecom admin and a deputy, and an employee directory with job titles (used by the order check). No opportunity, quote or contract yet. '
+  'To run the journey with one of them, replace "Groupe Altea" by the customer name in the prompts of Acts 1–4 and paste its meeting notes below in step 1.', size=10)
+ta = d.add_table(rows=1, cols=5); ta.style = 'Table Grid'
+for i, h in enumerate(['Customer', 'Industry · people', 'Sites', 'Telecom admin (portal login)', 'Profiles the agent should find']):
+    c = ta.rows[0].cells[i]; c.text = ''; r = c.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(8.5); r.font.color.rgb = RGBColor(255, 255, 255); shade(c, '022C5F')
+for c in CS:
+    pr = c['profiles']; w, hv = c['world'], c['heavy']
+    exp = f"Directeur {pr['Directeur'] + w if w else pr['Directeur']}, Commercial ~{pr['Commercial'] + hv}, Technicien ~{pr['Technicien'] - hv if hv <= pr['Technicien'] else pr['Technicien']}, Bureau {pr['Bureau']}, Site Pro × {len(c['sites'])}"
+    login = f"{c['admin'][0]} {c['admin'][1]} – {'yes' if c['portal'] else 'not yet (see A.3)'}"
+    row = [c['name'], f"{c['industry']} · {c['employees']}", ', '.join(x[0] for x in c['sites']), login, exp]
+    cells = ta.add_row().cells
+    for i, v in enumerate(row): cells[i].text = ''; r = cells[i].paragraphs[0].add_run(v); r.font.size = Pt(8.5)
+widths(ta, [3.0, 2.6, 3.6, 3.6, 4.6]); d.add_paragraph()
+p('Expected profile counts are indicative: the agent keeps travelling directors on Directeur (worldwide), moves heavy data users (video, hotspot, drone images) to Commercial, and asks when the notes are unclear.', size=9, color=MUTED)
+d.add_heading('A.1 Meeting notes to paste (Act 1, step 1)', 2)
+for c in CS:
+    p(c['name'], bold_lead=None, size=10.5, color=NAVY, after=1).runs[0].bold = True
+    say(f"Create an opportunity for {c['name']} from my meeting notes: {c['notes']}")
+d.add_heading('A.2 Sample subscribers for portal orders (Act 3) and the order check', 2)
+p('Directory contacts per customer (name – job title). Ordering one of them on a profile that does not match the job title triggers the order check.', size=10)
+td = d.add_table(rows=1, cols=2); td.style = 'Table Grid'
+for i, h in enumerate(['Customer', 'Directory (name – job title)']):
+    c = td.rows[0].cells[i]; c.text = ''; r = c.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(8.5); r.font.color.rgb = RGBColor(255, 255, 255); shade(c, '022C5F')
+for c in CS:
+    cells = td.add_row().cells
+    for i, v in enumerate([c['name'], '; '.join(f"{a} {b} – {t}" for a, b, t in c['directory'])]): cells[i].text = ''; r = cells[i].paragraphs[0].add_run(v); r.font.size = Pt(8.5)
+widths(td, [3.6, 13.8]); d.add_paragraph()
+p('Example: as the Groupe Méridien admin, "Order 1 Bureau line for Lucas Fabre" – the agent notices he is a "Chauffeur livreur" (Technicien profile).', size=9.5, italic=True, color=MUTED)
+d.add_heading('A.3 Portal logins, licences and reset', 2)
+bullets(['Portal logins exist for the admins of Groupe Méridien, Atelier Navarre, Clinéa Santé, Batiloire Construction, Verdance Énergie and Hôtels Riviera Azur. Open them like Hélène: Contacts → <admin> → ▾ → Log in to Experience as User.',
+         'TransAlpes Logistique, Banque Solidaire du Nord, Agrinova Coopérative and Numéria Services are ready for the seller journey (Acts 1–2). The org has portal licences for 10 customer admins in total and they are all assigned; to give one of these customers a portal login, ask MeshMesh to reset a customer you have finished with and move its login.',
+         'Reset after a run (ask MeshMesh): the customer\'s opportunity, quotes, contract, orders, lines, change requests and customer templates are removed; sites, billing account, contacts and the portal login stay, so the customer can be used again.',
+         'Deputy admins (second contact of each customer) have no portal login; they are there for the story and for change requests in the back office.'])
+
 d.save(OUT); print('saved', OUT)

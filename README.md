@@ -4,7 +4,7 @@ End-to-end agentic quote-to-order demo for Bouygues Telecom Entreprises on Sales
 profile-based enterprise quote → deal desk approval → framework contract → contract-driven order templates → customer portal ordering → Order Management → assets → changes (MACD) and contract amendments,
 with two Agentforce agents (Agent Script) and four "agent intelligence" use cases.
 
-Demo org: `esm264` (shared trial org). Customer personas: Groupe Horizon (live fleet, contract 00000106) and Groupe Altea (new customer for the live contract flow).
+Demo org: `esm264` (shared trial org). Customer personas: Groupe Horizon (live fleet, contract 00000106), Groupe Altea (new customer for the live contract flow) and ten more demo customers ready for the same journey (`BYTP_DemoSetup` creates, enables the portal login of, and resets a demo customer).
 
 ## Contents
 
@@ -15,6 +15,7 @@ Demo org: `esm264` (shared trial org). Customer personas: Groupe Horizon (live f
 | `data/rules/` | Product relationships (Relies On / Requires / Excludes) |
 | `data/pricing/` | B2B price list, price list entries (incl. volume tiers), pricing elements, pricebook entries |
 | `data/templates/` | ESM Sales Config Templates (quote and order profile templates, customer order templates), tags, tag links, template quote lines and template order items |
+| `data/demo_customers/` | Ten demo customers (accounts, sites, admin, deputy, directory, meeting notes, expected profiles) created with `BYTP_DemoSetup` |
 | `data/contract/` | Groupe Horizon framework contract and its profile lines (current and end-dated) |
 | `docs/` | Combined demo script for all personas (docx/pdf), E2E demo story (docx/pdf), product model design and simple guide, use-case deck (pptx/pdf), business video and narration script, ESM agent recording script, screenshots |
 | `scripts/` | Data export script, deck and video generators, build and test scripts used during the build |

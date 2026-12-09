@@ -1,0 +1,717 @@
+[
+ {
+  "name": "Groupe Méridien",
+  "industry": "Transportation",
+  "employees": 650,
+  "phone": "+33 4 91 00 20 00",
+  "portal": true,
+  "sites": [
+   [
+    "Marseille",
+    "25 quai de la Joliette",
+    "13002"
+   ],
+   [
+    "Lyon",
+    "8 rue de la République",
+    "69002"
+   ],
+   [
+    "Lille",
+    "3 place du Théâtre",
+    "59000"
+   ]
+  ],
+  "admin": [
+   "Élodie",
+   "Rousseau",
+   "Responsable Télécoms"
+  ],
+  "deputy": [
+   "Karim",
+   "Haddad",
+   "Telecom admin (deputy)"
+  ],
+  "profiles": {
+   "Directeur": 8,
+   "Commercial": 40,
+   "Technicien": 60,
+   "Bureau": 25
+  },
+  "world": 0,
+  "heavy": 0,
+  "budget": 4500,
+  "term": 36,
+  "notes": "Logistics group, 650 employees, 36-month framework contract. 8 directors who travel to North Africa and Asia; 40 sales people across France and Europe; 60 drivers and warehouse technicians on the road, moderate data, sturdy phones; 25 office staff SIM only. Sites in Marseille (HQ), Lyon and Lille to connect (VPN), with guaranteed fibre and IP telephony. Budget about 4,500 euros per month. Decision by 28 February 2027.",
+  "directory": [
+   [
+    "Lucas",
+    "Fabre",
+    "Chauffeur livreur"
+   ],
+   [
+    "Inès",
+    "Morel",
+    "Responsable commerciale Sud"
+   ],
+   [
+    "Hugo",
+    "Perrin",
+    "Technicien entrepôt"
+   ],
+   [
+    "Chloé",
+    "Gauthier",
+    "Comptable"
+   ],
+   [
+    "Antoine",
+    "Lemoine",
+    "Directeur des opérations"
+   ]
+  ]
+ },
+ {
+  "name": "Atelier Navarre",
+  "industry": "Manufacturing",
+  "employees": 220,
+  "phone": "+33 1 44 00 30 00",
+  "portal": true,
+  "sites": [
+   [
+    "Paris",
+    "14 rue du Faubourg Saint-Honoré",
+    "75008"
+   ],
+   [
+    "Tours",
+    "2 rue Nationale",
+    "37000"
+   ]
+  ],
+  "admin": [
+   "Margaux",
+   "Delmas",
+   "Responsable des systèmes d'information"
+  ],
+  "deputy": [
+   "Thibault",
+   "Roy",
+   "Telecom admin (deputy)"
+  ],
+  "profiles": {
+   "Directeur": 12,
+   "Commercial": 30,
+   "Technicien": 15,
+   "Bureau": 40
+  },
+  "world": 0,
+  "heavy": 0,
+  "budget": 3600,
+  "term": 36,
+  "notes": "Luxury leather goods maker, 220 employees. 12 executives who travel worldwide (New York, Tokyo, Dubai) every month and want the latest iPhone; 30 sales and boutique managers in Europe; 15 workshop technicians; 40 office and design staff, mostly on Wi-Fi. Two sites: Paris (head office and boutique) and Tours (workshop). Budget around 3,600 euros per month, 36 months. Decision by 31 March 2027.",
+  "directory": [
+   [
+    "Camille",
+    "Bertrand",
+    "Directrice artistique"
+   ],
+   [
+    "Julie",
+    "Lambert",
+    "Responsable boutique"
+   ],
+   [
+    "Romain",
+    "Faure",
+    "Technicien atelier"
+   ],
+   [
+    "Léa",
+    "Bonnet",
+    "Assistante de direction"
+   ],
+   [
+    "Mathieu",
+    "Girard",
+    "Ingénieur maintenance"
+   ]
+  ]
+ },
+ {
+  "name": "Clinéa Santé",
+  "industry": "Healthcare",
+  "employees": 900,
+  "phone": "+33 5 56 00 40 00",
+  "portal": true,
+  "sites": [
+   [
+    "Bordeaux",
+    "40 cours de l'Intendance",
+    "33000"
+   ],
+   [
+    "Toulouse",
+    "12 allée Jean Jaurès",
+    "31000"
+   ],
+   [
+    "Montpellier",
+    "5 place de la Comédie",
+    "34000"
+   ]
+  ],
+  "admin": [
+   "Nathalie",
+   "Vidal",
+   "Directrice des systèmes d'information"
+  ],
+  "deputy": [
+   "Sébastien",
+   "Marty",
+   "Telecom admin (deputy)"
+  ],
+  "profiles": {
+   "Directeur": 10,
+   "Commercial": 15,
+   "Technicien": 80,
+   "Bureau": 120
+  },
+  "world": 0,
+  "heavy": 20,
+  "budget": 5200,
+  "term": 36,
+  "notes": "Group of private clinics, 900 employees. 10 directors; 15 business developers; 80 biomedical and maintenance technicians on the three clinics, some share video for remote diagnosis; 120 administrative and reception staff, SIM only. Three clinics to connect: Bordeaux, Toulouse and Montpellier, with guaranteed fibre, VPN and IP telephony. Budget about 5,200 euros per month. Decision by 15 March 2027.",
+  "directory": [
+   [
+    "Pauline",
+    "Carré",
+    "Infirmière coordinatrice"
+   ],
+   [
+    "Yannick",
+    "Roux",
+    "Technicien biomédical"
+   ],
+   [
+    "Sarah",
+    "Lopez",
+    "Chargée d'accueil"
+   ],
+   [
+    "David",
+    "Michel",
+    "Directeur de clinique"
+   ],
+   [
+    "Émilie",
+    "Simon",
+    "Responsable RH"
+   ]
+  ]
+ },
+ {
+  "name": "Batiloire Construction",
+  "industry": "Construction",
+  "employees": 480,
+  "phone": "+33 2 40 00 50 00",
+  "portal": true,
+  "sites": [
+   [
+    "Nantes",
+    "10 boulevard de la Prairie au Duc",
+    "44200"
+   ],
+   [
+    "Angers",
+    "6 place du Ralliement",
+    "49100"
+   ],
+   [
+    "Rennes",
+    "22 rue de Saint-Malo",
+    "35000"
+   ]
+  ],
+  "admin": [
+   "Olivier",
+   "Leroux",
+   "Responsable Télécoms"
+  ],
+  "deputy": [
+   "Aurélie",
+   "Bodin",
+   "Telecom admin (deputy)"
+  ],
+  "profiles": {
+   "Directeur": 6,
+   "Commercial": 25,
+   "Technicien": 150,
+   "Bureau": 30
+  },
+  "world": 0,
+  "heavy": 25,
+  "budget": 4800,
+  "term": 36,
+  "notes": "Construction company, 480 employees. 6 directors; 25 business engineers; 150 site managers and technicians on building sites, rugged phones, some send photos and videos all day; 30 office staff SIM only. Offices in Nantes (HQ), Angers and Rennes to connect. Budget around 4,800 euros per month. Decision by 31 January 2027.",
+  "directory": [
+   [
+    "Kevin",
+    "Guerin",
+    "Chef de chantier"
+   ],
+   [
+    "Manon",
+    "Robin",
+    "Ingénieure d'affaires"
+   ],
+   [
+    "Florian",
+    "Masson",
+    "Technicien conducteur de travaux"
+   ],
+   [
+    "Laura",
+    "Chevalier",
+    "Comptable"
+   ],
+   [
+    "Bruno",
+    "Garnier",
+    "Directeur général"
+   ]
+  ]
+ },
+ {
+  "name": "Verdance Énergie",
+  "industry": "Energy",
+  "employees": 350,
+  "phone": "+33 4 72 00 60 00",
+  "portal": true,
+  "sites": [
+   [
+    "Lyon",
+    "45 quai Perrache",
+    "69002"
+   ],
+   [
+    "Grenoble",
+    "3 avenue Alsace-Lorraine",
+    "38000"
+   ],
+   [
+    "Dijon",
+    "18 rue de la Liberté",
+    "21000"
+   ]
+  ],
+  "admin": [
+   "Claire",
+   "Fontaine",
+   "Responsable Télécoms"
+  ],
+  "deputy": [
+   "Damien",
+   "Picard",
+   "Telecom admin (deputy)"
+  ],
+  "profiles": {
+   "Directeur": 8,
+   "Commercial": 20,
+   "Technicien": 110,
+   "Bureau": 40
+  },
+  "world": 0,
+  "heavy": 30,
+  "budget": 4200,
+  "term": 48,
+  "notes": "Renewable energy operator (wind and solar), 350 employees. 8 directors, 2 of them travel to projects in Morocco and Brazil; 20 sales people; 110 field technicians on wind and solar farms, many use tablets and hotspot for drone images; 40 office staff. Sites in Lyon (HQ), Grenoble and Dijon. Budget about 4,200 euros per month, 48-month commitment possible. Decision by 30 April 2027.",
+  "directory": [
+   [
+    "Quentin",
+    "Brun",
+    "Technicien éolien"
+   ],
+   [
+    "Sophie",
+    "Arnaud",
+    "Chargée d'affaires"
+   ],
+   [
+    "Nicolas",
+    "Blanc",
+    "Ingénieur réseau"
+   ],
+   [
+    "Marine",
+    "Dumas",
+    "Assistante RH"
+   ],
+   [
+    "Jérôme",
+    "Caron",
+    "Directeur technique"
+   ]
+  ]
+ },
+ {
+  "name": "Hôtels Riviera Azur",
+  "industry": "Hospitality",
+  "employees": 300,
+  "phone": "+33 4 93 00 70 00",
+  "portal": true,
+  "sites": [
+   [
+    "Nice",
+    "35 promenade des Anglais",
+    "06000"
+   ],
+   [
+    "Cannes",
+    "50 boulevard de la Croisette",
+    "06400"
+   ],
+   [
+    "Antibes",
+    "9 boulevard d'Aguillon",
+    "06600"
+   ]
+  ],
+  "admin": [
+   "Isabelle",
+   "Ferrand",
+   "Directrice informatique"
+  ],
+  "deputy": [
+   "Maxime",
+   "Colin",
+   "Telecom admin (deputy)"
+  ],
+  "profiles": {
+   "Directeur": 5,
+   "Commercial": 15,
+   "Technicien": 25,
+   "Bureau": 90
+  },
+  "world": 0,
+  "heavy": 0,
+  "budget": 2600,
+  "term": 36,
+  "notes": "Group of three hotels, 300 employees. 5 managers; 15 sales and events staff in Europe; 25 maintenance technicians; 90 reception and service staff, calls only, keep their own phones. Hotels in Nice, Cannes and Antibes to connect with guaranteed fibre, VPN and IP telephony. Budget about 2,600 euros per month. Decision by 28 February 2027.",
+  "directory": [
+   [
+    "Alexandre",
+    "Noël",
+    "Chef de réception"
+   ],
+   [
+    "Charlotte",
+    "Meyer",
+    "Responsable événementiel"
+   ],
+   [
+    "Mehdi",
+    "Benali",
+    "Technicien maintenance"
+   ],
+   [
+    "Elsa",
+    "Moulin",
+    "Gouvernante"
+   ],
+   [
+    "François",
+    "Leclerc",
+    "Directeur d'hôtel"
+   ]
+  ]
+ },
+ {
+  "name": "TransAlpes Logistique",
+  "industry": "Transportation",
+  "employees": 520,
+  "phone": "+33 4 76 00 80 00",
+  "portal": false,
+  "sites": [
+   [
+    "Grenoble",
+    "7 rue Félix Poulat",
+    "38000"
+   ],
+   [
+    "Chambéry",
+    "15 rue de Boigne",
+    "73000"
+   ],
+   [
+    "Annecy",
+    "4 rue Royale",
+    "74000"
+   ]
+  ],
+  "admin": [
+   "Patrick",
+   "Berger",
+   "Responsable Télécoms"
+  ],
+  "deputy": [
+   "Sandrine",
+   "Mercier",
+   "Telecom admin (deputy)"
+  ],
+  "profiles": {
+   "Directeur": 6,
+   "Commercial": 20,
+   "Technicien": 180,
+   "Bureau": 30
+  },
+  "world": 0,
+  "heavy": 0,
+  "budget": 5000,
+  "term": 36,
+  "notes": "Road transport company between France and Italy, 520 employees. 6 directors; 20 sales; 180 drivers who cross into Italy and Switzerland every week, need Europe roaming, moderate data; 30 office staff. Depots in Grenoble, Chambéry and Annecy. Budget about 5,000 euros per month. Decision by 31 March 2027.",
+  "directory": [
+   [
+    "Thierry",
+    "Lucas",
+    "Chauffeur poids lourd"
+   ],
+   [
+    "Nadia",
+    "Haddad",
+    "Exploitante transport"
+   ],
+   [
+    "Cédric",
+    "Henry",
+    "Mécanicien"
+   ],
+   [
+    "Agnès",
+    "Perret",
+    "Comptable"
+   ],
+   [
+    "Vincent",
+    "Rey",
+    "Directeur d'exploitation"
+   ]
+  ]
+ },
+ {
+  "name": "Banque Solidaire du Nord",
+  "industry": "Banking",
+  "employees": 400,
+  "phone": "+33 3 20 00 90 00",
+  "portal": false,
+  "sites": [
+   [
+    "Lille",
+    "20 rue Esquermoise",
+    "59000"
+   ],
+   [
+    "Amiens",
+    "11 rue des Trois Cailloux",
+    "80000"
+   ],
+   [
+    "Rouen",
+    "6 rue du Gros-Horloge",
+    "76000"
+   ]
+  ],
+  "admin": [
+   "Anne",
+   "Dupuis",
+   "Responsable des moyens généraux"
+  ],
+  "deputy": [
+   "Guillaume",
+   "Leroy",
+   "Telecom admin (deputy)"
+  ],
+  "profiles": {
+   "Directeur": 15,
+   "Commercial": 120,
+   "Technicien": 10,
+   "Bureau": 150
+  },
+  "world": 0,
+  "heavy": 0,
+  "budget": 6500,
+  "term": 36,
+  "notes": "Regional cooperative bank, 400 employees. 15 directors; 120 advisers who visit customers and need a good smartphone; 10 IT technicians; 150 branch and back-office staff SIM only. Head offices in Lille, Amiens and Rouen to connect. Strong security requirements. Budget about 6,500 euros per month. Decision by 30 June 2027.",
+  "directory": [
+   [
+    "Hélène",
+    "Caron",
+    "Conseillère clientèle"
+   ],
+   [
+    "Benoît",
+    "Fournier",
+    "Technicien informatique"
+   ],
+   [
+    "Céline",
+    "André",
+    "Directrice d'agence"
+   ],
+   [
+    "Rémi",
+    "Gilbert",
+    "Analyste crédit"
+   ],
+   [
+    "Valérie",
+    "Renard",
+    "Assistante de direction"
+   ]
+  ]
+ },
+ {
+  "name": "Agrinova Coopérative",
+  "industry": "Agriculture",
+  "employees": 260,
+  "phone": "+33 3 26 00 10 00",
+  "portal": false,
+  "sites": [
+   [
+    "Reims",
+    "30 place Drouet d'Erlon",
+    "51100"
+   ],
+   [
+    "Troyes",
+    "5 rue Émile Zola",
+    "10000"
+   ],
+   [
+    "Châlons-en-Champagne",
+    "2 place Foch",
+    "51000"
+   ]
+  ],
+  "admin": [
+   "Marc",
+   "Thibault",
+   "Responsable informatique"
+  ],
+  "deputy": [
+   "Lucie",
+   "Barbier",
+   "Telecom admin (deputy)"
+  ],
+  "profiles": {
+   "Directeur": 5,
+   "Commercial": 45,
+   "Technicien": 60,
+   "Bureau": 35
+  },
+  "world": 0,
+  "heavy": 0,
+  "budget": 3000,
+  "term": 36,
+  "notes": "Agricultural cooperative, 260 employees. 5 directors; 45 field sales advisers visiting farms all day; 60 silo and machinery technicians in rural areas, rugged phones; 35 office staff. Sites in Reims (HQ), Troyes and Châlons-en-Champagne. Budget about 3,000 euros per month. Decision by 31 March 2027.",
+  "directory": [
+   [
+    "Arnaud",
+    "Collet",
+    "Conseiller agricole"
+   ],
+   [
+    "Mélanie",
+    "Huet",
+    "Technicienne silo"
+   ],
+   [
+    "Paul",
+    "Vasseur",
+    "Responsable logistique"
+   ],
+   [
+    "Justine",
+    "Legrand",
+    "Comptable"
+   ],
+   [
+    "Didier",
+    "Royer",
+    "Directeur de la coopérative"
+   ]
+  ]
+ },
+ {
+  "name": "Numéria Services",
+  "industry": "Technology",
+  "employees": 380,
+  "phone": "+33 1 46 00 20 00",
+  "portal": false,
+  "sites": [
+   [
+    "Paris La Défense",
+    "1 parvis de La Défense",
+    "92800"
+   ],
+   [
+    "Rennes",
+    "12 rue de Lorient",
+    "35000"
+   ],
+   [
+    "Sophia Antipolis",
+    "930 route des Colles",
+    "06410"
+   ]
+  ],
+  "admin": [
+   "Stéphane",
+   "Morin",
+   "Head of IT"
+  ],
+  "deputy": [
+   "Amandine",
+   "Faivre",
+   "Telecom admin (deputy)"
+  ],
+  "profiles": {
+   "Directeur": 10,
+   "Commercial": 60,
+   "Technicien": 90,
+   "Bureau": 40
+  },
+  "world": 0,
+  "heavy": 40,
+  "budget": 6000,
+  "term": 36,
+  "notes": "IT services company, 380 employees. 10 directors, 8 of them travel to the US and India every month; 60 sales and account managers in Europe; 90 consultants and support engineers at customer sites, heavy data and hotspot; 40 office staff. Sites in Paris La Défense (HQ), Rennes and Sophia Antipolis. Budget about 6,000 euros per month. Decision by 15 February 2027.",
+  "directory": [
+   [
+    "Julien",
+    "Marchal",
+    "Ingénieur support"
+   ],
+   [
+    "Laetitia",
+    "Bailly",
+    "Account manager"
+   ],
+   [
+    "Samuel",
+    "Benoît",
+    "Consultant"
+   ],
+   [
+    "Emma",
+    "Fleury",
+    "Office manager"
+   ],
+   [
+    "Pierre",
+    "Gaillard",
+    "Directeur commercial"
+   ]
+  ]
+ }
+]
