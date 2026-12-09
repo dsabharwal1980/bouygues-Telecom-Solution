@@ -12,6 +12,16 @@
         <response>Text STOP to opt out of further messages.</response>
         <type>HelpResponse</type>
     </automatedResponses>
+    <customParameters>
+        <actionParameterMappings>
+            <actionParameterName>BYTP_Contact_Id</actionParameterName>
+        </actionParameterMappings>
+        <externalParameterName>BYTP_Contact_Id</externalParameterName>
+        <masterLabel>BYTP Contact Id</masterLabel>
+        <maxLength>18</maxLength>
+        <name>BYTP_Contact_Id</name>
+        <parameterDataType>String</parameterDataType>
+    </customParameters>
     <masterLabel>Bouygues Pro Web Chat</masterLabel>
     <messagingChannelType>EmbeddedMessaging</messagingChannelType>
     <messagingKeywords>

@@ -273,7 +273,7 @@
                 </div>
             </div>
         </template>
-        <c-bytp-assistant onchanged={refresh}></c-bytp-assistant>
-        <footer class="foot">Bouygues Telecom Entreprises · Espace client démo · Données Groupe Horizon</footer>
+        <c-bytp-assistant first-name={firstName} onchanged={refresh}></c-bytp-assistant>
+        <footer class="foot">Bouygues Telecom Entreprises · Espace client démo · Données {data.company}</footer>
     </div>
 </template>

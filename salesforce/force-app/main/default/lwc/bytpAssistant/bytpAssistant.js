@@ -1,9 +1,10 @@
-import { LightningElement, track } from 'lwc';
+import { LightningElement, track, api } from 'lwc';
 import ask from '@salesforce/apex/BYTP_AssistantController.ask';
 
 const START = ['What are our profiles and prices?', 'Order 2 Commercial lines for Emma Petit and Hugo Martin', 'I need 20 more Technicien lines', 'Does Karim Benali have a line?', 'Show my orders'];
 
 export default class BytpAssistant extends LightningElement {
+    @api firstName;
     open = false;
     busy = false;
     text = '';
@@ -14,7 +15,7 @@ export default class BytpAssistant extends LightningElement {
 
     toggle() {
         this.open = !this.open;
-        if (this.open && !this.messages.length) this.push('bot', "Bonjour Sophie! I'm the Assistant Bouygues Pro. I can show your profiles and prices, order new lines, check a subscriber or a RIO code, follow your orders and request changes.");
+        if (this.open && !this.messages.length) this.push('bot', (this.firstName ? "Bonjour " + this.firstName + "!" : "Bonjour!") + " I'm the Assistant Bouygues Pro. I can show your profiles and prices, order new lines, check a subscriber or a RIO code, follow your orders and request changes.");
     }
     get panelCls() { return 'panel' + (this.open ? ' open' : ''); }
     get hasSuggestions() { return !this.busy && this.suggestions && this.suggestions.length > 0; }

@@ -33,7 +33,7 @@ public with sharing class BYTP_PA_OrderLines {
             }
             BYTP_Portal.OrderResult r = BYTP_Portal.orderLines(acc, i.profileName, subs);
             o.result = r.message; o.needAmendment = r.needAmendment; o.enterpriseOrderId = r.enterpriseOrderId;
-            o.card = BYTP_AgentCards.of(BYTP_PortalCards.card(r.needAmendment ? 'amend' : 'order', r.ok ? 'Order ' + r.orderNumber + ' placed' : (r.needAmendment ? 'Profile ' + i.profileName + ' is full' : 'Order not placed'), r.message, r));
+            o.card = BYTP_AgentCards.of(BYTP_PortalCards.card(r.needAmendment ? 'amend' : 'order', r.ok ? (String.isBlank(r.orderNumber) ? 'Order request received' : 'Order ' + r.orderNumber + ' placed') : (r.needAmendment ? 'Profile ' + i.profileName + ' is full' : 'Order not placed'), r.message, r));
             res.add(o);
         }
         return res;

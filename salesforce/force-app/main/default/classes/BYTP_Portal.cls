@@ -101,13 +101,34 @@ public without sharing class BYTP_Portal {
         for (String k : m.keySet()) n = n.replace(k, m.get(k));
         return n.replaceAll('[^a-z0-9]+', '-').replaceAll('^-|-$', '') + '.fr';
     }
-    public static OrderResult orderLines(Id acc, String profileName, List<Subscriber> subs) {
+    public static OrderResult orderLines(Id acc, String profileName, List<Subscriber> subs) { return orderLines(acc, profileName, subs, true); }
+    /** Same profile and same subscribers requested again within 2 minutes: the first request is kept, the repeat is ignored. */
+    @TestVisible static Boolean isRepeat(Id acc, String profileName, List<Subscriber> subs) {
+        List<String> names = new List<String>();
+        for (Subscriber x : subs) names.add((String.valueOf(x.firstName) + ' ' + String.valueOf(x.lastName)).toLowerCase().trim());
+        names.sort();
+        String key = (String.valueOf(profileName).toLowerCase() + ':' + String.join(names, ',')).left(200);
+        Account a = [SELECT BYTP_Last_Portal_Order__c FROM Account WHERE Id = :acc];
+        String last = a.BYTP_Last_Portal_Order__c;
+        if (last != null && last.contains('|') && last.substringBeforeLast('|') == key) {
+            Long at = Long.valueOf(last.substringAfterLast('|'));
+            if (System.currentTimeMillis() - at < 120000) return true;
+        }
+        update new Account(Id = acc, BYTP_Last_Portal_Order__c = key + '|' + System.currentTimeMillis());
+        return false;
+    }
+    public static OrderResult orderLines(Id acc, String profileName, List<Subscriber> subs, Boolean guardRepeat) {
         if (subs != null && acc != null) { String dom = emailDomain(acc); for (Subscriber x : subs) if (x.email != null && x.email.endsWith('@groupe-horizon.fr')) x.email = x.email.replace('@groupe-horizon.fr', '@' + dom); }
         OrderResult r = new OrderResult();
         Profile p = profile(acc, profileName);
         if (p == null || !MOBILE.contains(p.name)) { r.message = 'No mobile profile named "' + profileName + '" in your contract.'; return r; }
         r.left = p.left; r.price = p.price;
         if (subs == null || subs.isEmpty()) { r.message = 'Give at least one subscriber.'; return r; }
+        if (guardRepeat == true && isRepeat(acc, p.name, subs)) {
+            r.ok = true;
+            r.message = 'This order for ' + subs.size() + ' ' + p.name + ' line(s) was already received a moment ago; it was not placed a second time. It appears under Orders within a minute.';
+            return r;
+        }
         if (subs.size() > p.left) {
             r.needAmendment = true;
             r.message = 'Profile ' + p.name + ' has ' + p.left.intValue() + ' line(s) left out of ' + p.contracted.intValue() + ' in contract ' + p.contractNumber
@@ -524,7 +545,7 @@ public without sharing class BYTP_Portal {
     }
     public static void process(String action, String accountId, String profileName, String payload, Integer quantity, String requestedBy) {
         Id acc = Id.valueOf(accountId);
-        if (action == 'order') orderLines(acc, profileName, (List<Subscriber>) JSON.deserialize(payload, List<Subscriber>.class));
+        if (action == 'order') orderLines(acc, profileName, (List<Subscriber>) JSON.deserialize(payload, List<Subscriber>.class), false);
         else if (action == 'tplsync') { BYTP_TemplateSync.Step st = (BYTP_TemplateSync.Step) JSON.deserialize(payload, BYTP_TemplateSync.Step.class); if (Test.isRunningTest()) BYTP_TemplateSync.run(st); else System.enqueueJob(new BYTP_TemplateSync.Job(st)); }
         else if (action == 'submit') { if (!Test.isRunningTest()) System.enqueueJob(new SubmitJob(Id.valueOf(payload), quantity == null ? 0 : quantity)); }
         else if (action == 'amend') { if (Test.isRunningTest()) requestAmendment(acc, profileName, quantity, requestedBy); else System.enqueueJob(new AmendJob(acc, profileName, quantity, requestedBy)); }

@@ -10,9 +10,9 @@ public without sharing class BYTP_PortalController {
         Decimal lines = 0, monthly = 0, left = 0;
         for (BYTP_Portal.Profile p : ps) if (BYTP_Portal.MOBILE.contains(p.name)) { lines += p.active; monthly += p.active * p.price; left += p.left; }
         for (BYTP_Portal.Profile p : ps) if (!BYTP_Portal.MOBILE.contains(p.name)) monthly += p.price;
-        List<User> u = [SELECT Name, Contact.Title FROM User WHERE Id = :UserInfo.getUserId()];
+        List<User> u = [SELECT Name, ContactId, Contact.Title FROM User WHERE Id = :UserInfo.getUserId()];
         return new Map<String, Object>{ 'company' => ac.Name, 'contractNumber' => c == null ? null : c.ContractNumber, 'contractStart' => c == null ? null : c.StartDate,
-            'contractEnd' => c == null ? null : c.EndDate, 'profiles' => ps, 'activeLines' => lines, 'monthly' => monthly.setScale(2), 'linesLeft' => left,
+            'contractEnd' => c == null ? null : c.EndDate, 'contactId' => u[0].ContactId, 'profiles' => ps, 'activeLines' => lines, 'monthly' => monthly.setScale(2), 'linesLeft' => left,
             'orders' => BYTP_Portal.orders(a, 5), 'changes' => changes(5), 'userName' => u[0].Name == 'Alex Morgan' || u[0].Name == null ? 'Sophie Durand' : u[0].Name };
     }
     @AuraEnabled public static List<BYTP_Portal.Line> lines(String search, String profileName, Integer max) { return BYTP_Portal.lines(acc(), search, profileName, max == null ? 200 : max); }

@@ -54,12 +54,35 @@ export default class BytpPortal extends LightningElement {
     @track change = {};
     changeBusy = false;
 
-    connectedCallback() { this.refresh(); }
+    connectedCallback() {
+        this.refresh();
+        // keep lines, orders and changes current (orders placed from the chat are built in the background)
+        this._timer = setInterval(() => { if (!document.hidden && !this.showOrder && !this.showChange) this.refresh(true); }, 20000);
+    }
+    disconnectedCallback() { clearInterval(this._timer); clearInterval(this._chatTimer); }
 
-    async refresh() {
-        this.loading = true;
+    /** Tell the Assistant who is logged in: hidden pre-chat parameter read by the chat routing flow. */
+    linkChat(contactId) {
+        if (!contactId || this._chatLinked === contactId) return;
+        const apply = () => {
+            try {
+                const b = window.embeddedservice_bootstrap;
+                if (b && b.prechatAPI) { b.prechatAPI.setHiddenPrechatFields({ BYTP_Contact_Id: contactId }); this._chatLinked = contactId; clearInterval(this._chatTimer); return true; }
+            } catch (e) { /* chat not ready yet */ }
+            return false;
+        };
+        if (apply()) return;
+        window.addEventListener('onEmbeddedMessagingReady', apply);
+        let tries = 0;
+        clearInterval(this._chatTimer);
+        this._chatTimer = setInterval(() => { if (apply() || ++tries > 30) clearInterval(this._chatTimer); }, 1000);
+    }
+
+    async refresh(quiet) {
+        if (!quiet) this.loading = true;
         try {
             this.data = await home();
+            this.linkChat(this.data.contactId);
             const [l, o, c, s] = await Promise.all([getLines({ search: null, profileName: null, max: 300 }), getOrders(), getChanges({ max: 50 }), getSites()]);
             this.lines = l; this.orders = o; this.changes = c; this.sites = s;
             this.error = undefined;
@@ -70,7 +93,7 @@ export default class BytpPortal extends LightningElement {
 
     // ---------- header / nav ----------
     get tabs() { return TABS.map((t) => ({ ...t, cls: 'nav-item' + (t.id === this.tab ? ' active' : '') })); }
-    selectTab(e) { this.tab = e.currentTarget.dataset.id; if (this.tab === 'advisor' && !this.advisor) this.loadAdvisor(); }
+    selectTab(e) { this.tab = e.currentTarget.dataset.id; if (this.tab === 'advisor' && !this.advisor) this.loadAdvisor(); else this.refresh(true); }
     get isAdvisor() { return this.tab === 'advisor'; }
     // fleet advisor
     advisor; advisorBusy = false; actKey;

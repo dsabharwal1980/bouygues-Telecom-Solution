@@ -1,6 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
+        <name>Link_Portal_Contact</name>
+        <label>Link Portal Contact</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>BYTP_ChatIdentity</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Route_to_Assistant_Bouygues_Pro</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Route_to_Assistant_Bouygues_Pro</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>sessionId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>contactId</name>
+            <value>
+                <elementReference>BYTP_Contact_Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>BYTP_ChatIdentity</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
         <name>Route_to_Assistant_Bouygues_Pro</name>
         <label>BYTP Web Chat Inbound Routing</label>
         <locationX>0</locationX>
@@ -84,7 +113,9 @@
                 <elementReference>$Flow.FaultMessage</elementReference>
             </value>
         </assignmentItems>
-    <connector><targetReference>Log_Routing_Fault</targetReference></connector>
+        <connector>
+            <targetReference>Log_Routing_Fault</targetReference>
+        </connector>
     </assignments>
     <environments>Default</environments>
     <interviewLabel>BYTP Web Chat Inbound Routing {!$Flow.CurrentDateTime}</interviewLabel>
@@ -105,11 +136,26 @@
     <recordCreates>
         <name>Log_Routing_Fault</name>
         <label>Log Routing Fault</label>
-        <locationX>440</locationX>
-        <locationY>350</locationY>
-        <inputAssignments><field>Subject</field><value><stringValue>BYTP chat routing fault</stringValue></value></inputAssignments>
-        <inputAssignments><field>Description</field><value><elementReference>$Flow.FaultMessage</elementReference></value></inputAssignments>
-        <inputAssignments><field>Origin</field><value><stringValue>Web</stringValue></value></inputAssignments>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Web</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>BYTP chat routing fault</stringValue>
+            </value>
+        </inputAssignments>
         <object>Case</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
@@ -117,10 +163,17 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Route_to_Assistant_Bouygues_Pro</targetReference>
+            <targetReference>Link_Portal_Contact</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <variables>
+        <name>BYTP_Contact_Id</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>faultText</name>
         <dataType>String</dataType>
