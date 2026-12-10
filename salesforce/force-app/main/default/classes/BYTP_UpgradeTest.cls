@@ -123,6 +123,7 @@ private class BYTP_UpgradeTest {
         BYTP_Upgrade.Result r = BYTP_Upgrade.requestUpgrade(acc(), 'Technicien', 'Commercial', 'Sophie', 'NEW_LINES');
         System.assert(r.ok, r.message);
         System.assertEquals(BYTP_Upgrade.NEW_LINES, BYTP_Upgrade.scopeOf([SELECT Description FROM Quote WHERE Id = :q.Id].Description));
+        System.assert(BYTP_Upgrade.requestUpgrade(acc(), 'Technicien', 'Commercial', 'Sophie', 'NEW_LINES').message.contains('already requested'), 'a repeat is not created twice');
         Test.stopTest();
         signedLine(q);
         String res = BYTP_Upgrade.apply(q.Id);
@@ -153,5 +154,17 @@ private class BYTP_UpgradeTest {
         System.assert(BYTP_Macd.executable(c));
         BYTP_Macd.orderNewPlan(c);   // ESM order services are not available in tests: the case gets a comment either way
         System.assertEquals(1, [SELECT COUNT() FROM CaseComment WHERE ParentId = :c.Id]);
+    }
+    @IsTest static void portalUserHandsOffToBackOffice() {
+        lineInUse();
+        Quote q = amendQuote('NEW_LINES');
+        BYTP_Portal.forceUnlicensed = true;
+        Test.startTest();
+        BYTP_Upgrade.Result r = BYTP_Upgrade.requestUpgrade(acc(), 'Technicien', 'Commercial', 'Hélène', 'NEW_LINES');
+        System.assert(r.ok && r.message.contains('Bouygues prepares the amendment quote'), r.message);
+        BYTP_Portal.forceUnlicensed = false;
+        BYTP_Portal.process('upgrade', acc(), 'Technicien', '{"package":"Commercial","scope":"NEW_LINES"}', null, 'Hélène');
+        Test.stopTest();
+        System.assert(BYTP_Upgrade.isContentChange(q.Id));
     }
 }

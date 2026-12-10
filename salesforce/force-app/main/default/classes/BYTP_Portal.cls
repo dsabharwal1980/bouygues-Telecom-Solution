@@ -404,7 +404,7 @@ public without sharing class BYTP_Portal {
         Profile p = profile(acc, profileName);
         Contract c = activeContract(acc);
         if (p == null || c == null || !MOBILE.contains(p.name)) { r.message = 'No mobile profile named "' + profileName + '" in your contract.'; return r; }
-        if (!esmLicensed()) {
+        if (backOffice()) {
             EventBus.publish(new BYTP_Portal_Request__e(Action__c = 'amend', AccountId__c = acc, ProfileName__c = p.name, Quantity__c = extraLines, RequestedBy__c = requestedBy));
             r.ok = true;
             r.message = 'Amendment requested for ' + extraLines + ' extra ' + p.name + ' line(s) only, at your contracted price of €' + p.price.setScale(2)
@@ -429,6 +429,11 @@ public without sharing class BYTP_Portal {
             + '/month, co-terminated with contract ' + c.ContractNumber + '. Your Bouygues account manager will send it for signature; once signed, the ' + p.name
             + ' profile goes from ' + p.contracted.intValue() + ' to ' + (p.contracted.intValue() + extraLines) + ' lines.';
         return r;
+    }
+    public class UpgradeJob implements Queueable, Database.AllowsCallouts {
+        Id acc; String profileName; String pkg; String scope; String requestedBy;
+        public UpgradeJob(Id acc, String profileName, String pkg, String scope, String requestedBy) { this.acc = acc; this.profileName = profileName; this.pkg = pkg; this.scope = scope; this.requestedBy = requestedBy; }
+        public void execute(QueueableContext ctx) { BYTP_Upgrade.requestUpgrade(acc, profileName, pkg, requestedBy, scope); }
     }
     public class AmendJob implements Queueable, Database.AllowsCallouts {
         Id acc; String profileName; Integer extra; String requestedBy;
@@ -575,6 +580,8 @@ public without sharing class BYTP_Portal {
 
     // ---------- requests from unlicensed users (portal admin, service agent) ----------
     /** ESM services need a Communications Cloud package license: portal users and the agent user hand the work to the licensed integration user. */
+    /** True when the ESM quote and template services must run in the back office: portal users (and unlicensed users) cannot apply templates on a quote. */
+    public static Boolean backOffice() { return Test.isRunningTest() ? forceUnlicensed : (!UserInfo.isCurrentUserLicensed('vlocity_cmt') || UserInfo.getUserType() != 'Standard'); }
     public static Boolean esmLicensed() { return Test.isRunningTest() ? !forceUnlicensed : UserInfo.isCurrentUserLicensed('vlocity_cmt'); }
     @TestVisible static Boolean forceUnlicensed = false;
     public static void processEvents(List<BYTP_Portal_Request__e> events) {
@@ -588,7 +595,12 @@ public without sharing class BYTP_Portal {
         if (action == 'order') orderLines(acc, profileName, (List<Subscriber>) JSON.deserialize(payload, List<Subscriber>.class), false);
         else if (action == 'tplsync') { BYTP_TemplateSync.Step st = (BYTP_TemplateSync.Step) JSON.deserialize(payload, BYTP_TemplateSync.Step.class); if (Test.isRunningTest()) BYTP_TemplateSync.run(st); else System.enqueueJob(new BYTP_TemplateSync.Job(st)); }
         else if (action == 'submit') { if (!Test.isRunningTest()) System.enqueueJob(new SubmitJob(Id.valueOf(payload), quantity == null ? 0 : quantity)); }
-        else if (action == 'amend') { if (Test.isRunningTest()) requestAmendment(acc, profileName, quantity, requestedBy); else System.enqueueJob(new AmendJob(acc, profileName, quantity, requestedBy)); }
+        else if (action == 'upgrade') {
+            Map<String, Object> m = (Map<String, Object>) JSON.deserializeUntyped(payload);
+            if (Test.isRunningTest()) BYTP_Upgrade.requestUpgrade(acc, profileName, (String) m.get('package'), requestedBy, (String) m.get('scope'));
+            else System.enqueueJob(new UpgradeJob(acc, profileName, (String) m.get('package'), (String) m.get('scope'), requestedBy));
+        }
+                else if (action == 'amend') { if (Test.isRunningTest()) requestAmendment(acc, profileName, quantity, requestedBy); else System.enqueueJob(new AmendJob(acc, profileName, quantity, requestedBy)); }
     }
 
     // ---------- helpers ----------

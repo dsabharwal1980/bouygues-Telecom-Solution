@@ -80,6 +80,25 @@ public without sharing class BYTP_Upgrade {
         }
         if (sc == NEW_LINES && free <= 0) { r.message = 'The ' + p.name + ' profile has no free seat: choose to move all lines to the new package, or add seats first.'; return r; }
         Integer slots = sc == NEW_LINES ? free : seats;
+        // the same request sent twice (double click, chat and portal): keep the first one
+        String same = '%(' + p.name + ' → ' + chosen.packageName + ')%';
+        List<Quote> open = [SELECT Id, QuoteNumber FROM Quote WHERE ContractId = :c.Id AND Status = 'Draft' AND CreatedDate >= :Datetime.now().addMinutes(-10) AND Name LIKE :same ORDER BY CreatedDate DESC LIMIT 1];
+        if (!open.isEmpty()) {
+            r.ok = true; r.quoteId = open[0].Id; r.quoteNumber = open[0].QuoteNumber;
+            r.message = 'This package change was already requested a moment ago (amendment quote ' + open[0].QuoteNumber + '); no second request was created.';
+            return r;
+        }
+        // portal users cannot run the ESM quote services: Bouygues builds the amendment quote (back-office handoff, like seat amendments)
+        if (BYTP_Portal.backOffice()) {
+            EventBus.publish(new BYTP_Portal_Request__e(Action__c = 'upgrade', AccountId__c = acc, ProfileName__c = p.name, RequestedBy__c = requestedBy,
+                Payload__c = JSON.serialize(new Map<String, String>{ 'package' => chosen.packageName, 'scope' => sc })));
+            r.ok = true;
+            r.message = 'Package change requested: ' + p.name + ' → package ' + chosen.packageName + ' (' + chosen.productName + ') ' + (sc == NEW_LINES
+                ? 'for the ' + free + ' free seat(s); the ' + used + ' existing line(s) keep ' + p.productName
+                : 'for all ' + seats + ' seats; the ' + used + ' existing line(s) move to the new plan from the approval date and keep their phone')
+                + ', indicative €' + chosen.indicativePrice + '/line/month. Bouygues prepares the amendment quote now – it appears under Changes within a minute – and your account manager sends it for signature.';
+            return r;
+        }
         Account a = [SELECT Name FROM Account WHERE Id = :acc];
         String what = p.name + ': ' + p.productName + ' → ' + chosen.productName;
         String scopeText = sc == NEW_LINES
@@ -93,7 +112,7 @@ public without sharing class BYTP_Upgrade {
         BYTP_StartProfileQuote.Input si = new BYTP_StartProfileQuote.Input(); si.opportunityId = o.Id;
         si.quoteName = (a.Name + ' – Avenant contrat ' + c.ContractNumber + ' (' + p.name + ' → ' + chosen.packageName + ')').left(80);
         Id q = (Id) BYTP_StartProfileQuote.start(new List<BYTP_StartProfileQuote.Input>{ si })[0].quoteId;
-        update new Quote(Id = q, ContractId = c.Id, vlocity_cmt__FrameContractId__c = c.Id, Description = note.left(32000));
+        update new Quote(Id = q, Name = si.quoteName, ContractId = c.Id, vlocity_cmt__FrameContractId__c = c.Id, Description = note.left(32000));
         BYTP_PlaceProfileTemplate.Input pi = new BYTP_PlaceProfileTemplate.Input(); pi.quoteId = q; pi.templateName = chosen.templateName; pi.profileName = p.name; pi.slots = slots;
         BYTP_PlaceProfileTemplate.place(new List<BYTP_PlaceProfileTemplate.Input>{ pi });
         if (nz(p.discount) > 0) BYTP_Deal.setDiscount(q, p.name, p.discount);

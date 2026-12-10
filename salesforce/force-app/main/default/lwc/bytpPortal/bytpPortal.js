@@ -309,7 +309,7 @@ export default class BytpPortal extends LightningElement {
             benefitText: (o.benefits || '').split(': ').slice(1).join(': ') || o.benefits }));
     }
     get noUpgradeOpts() { return !this.upgradeBusy && (!this.upgradeOpts || this.upgradeOpts.length === 0); }
-    get upgradeDisabled() { return this.upgradeBusy || !this.upgradeChoice || (this.upgradeHasUsed && !this.upgradeScope); }
+    get upgradeDisabled() { return this.upgradeBusy || !this.upgradeChoice || (this.upgradeHasUsed && !this.upgradeScope) || (this.upgradeResult && this.upgradeResult.ok); }
     get upgradeP() { return (this.data.profiles || []).find((x) => x.name === this.upgradeProfile) || {}; }
     get upgradeSeats() { return num(this.upgradeP.contracted); }
     get upgradeUsed() { return num((this.upgradeP.active || 0) + (this.upgradeP.open || 0)); }
