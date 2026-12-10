@@ -196,6 +196,32 @@ d.add_heading('Thomas prepares the account review', 3)
 steps([['5', 'Thomas · Enterprise Sales → Opportunities · Deal Agent', '» Prepare my account review for Groupe Horizon: where are the upsell and retention opportunities?',
         'Same analysis with the Bouygues view: upsell (roaming users to Directeur), revenue at risk (unused and light lines), and what to lead with at renewal.']])
 
+d.add_heading('If asked: "Where does this intelligence come from?"', 2)
+p('The agent reasons over three things Bouygues already has – the customer\'s contract, their lines and each line\'s monthly usage. Rules price every option at the customer\'s own contract rates; the agent explains, prioritises and acts. It never makes up a number.', bold_lead='One-line answer:', size=10)
+def _src_tbl(rows):
+    t = d.add_table(rows=1, cols=4); t.style = 'Table Grid'
+    for i, h in enumerate(['Data', 'What the advisor uses', 'Where it is stored in the demo', 'Where it comes from in production']):
+        c = t.rows[0].cells[i]; c.text = ''; r = c.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(9); r.font.color.rgb = RGBColor(255, 255, 255); shade(c, '022C5F')
+    for row in rows:
+        cells = t.add_row().cells
+        for i, v in enumerate(row):
+            cells[i].text = ''; r = cells[i].paragraphs[0].add_run(v); r.font.size = Pt(9)
+    widths(t, [2.6, 4.6, 5.4, 4.8]); d.add_paragraph().paragraph_format.space_after = Pt(0)
+_src_tbl([
+ ['Contract', 'Profiles, seats, contract price per line, commitment and end dates', 'ESM framework contract 00000106 (Contract and its contract lines, one group per profile)', 'Same – created by the quote-to-contract flow in Acts 1–2'],
+ ['Fleet (lines)', 'Subscriber, profile, plan, phone, status of every line', 'Assets of Groupe Horizon (one asset per mobile line, with its plan and phone as child assets)', 'Same – created by Order Management when orders are fulfilled'],
+ ['Usage', 'Average data per month (GB), months over the allowance, out-of-bundle € per month, roaming days outside Europe, last usage date', 'Five usage fields on each line asset: "Avg data per month (GB)", "Months over allowance", "Out-of-bundle per month (EUR)", "Roaming days outside Europe", "Last usage date". Loaded as sample data for the demo (3-month snapshot)', 'Bouygues usage / billing systems (rated usage per line), loaded monthly – e.g. through MuleSoft or a scheduled load, or Data Cloud if Bouygues unifies usage there'],
+ ['Company directory', 'Job titles used by the order check (e.g. Hugo Martin = "Technicien réseau terrain")', 'Contacts of the customer account (title field)', 'The customer\'s HR directory or the portal admin\'s upload'],
+])
+p('How the advice is produced:', bold_lead='', size=10)
+bullets([
+ 'Rules do the maths (no guessing): each line\'s usage is compared with what its package includes and with the contract prices – heavy data users on a small plan → bigger profile; frequent roaming outside Europe → Directeur (Monde); no traffic for months → free or reassign the line; oversized at renewal → reduce. Every recommendation is priced at the customer\'s contract rates.',
+ 'The agent adds the judgement: it ranks the recommendations by value, explains them in plain language, answers follow-up questions ("why these 34 people?") and, on request, creates the change request – which the Bouygues back office approves as usual (Act 6).',
+ 'The same analysis serves both sides: Sophie (customer) sees savings and better-fitting profiles; Thomas (seller) sees upsell, revenue at risk and what to lead with at renewal.',
+])
+p('To show the data live (optional): App Launcher → Assets → list view "Bouygues – Groupe Horizon lines". The columns show the five usage fields for each line; sort by "Out-of-bundle per month (EUR)" or "Roaming days outside Europe" to see the lines behind the recommendations.', size=10)
+p('Be transparent: the usage figures are sample data loaded for the demo. In production only the source changes – the contract, the lines, the advisor rules and the agent stay the same.', size=10, italic=True, color=MUTED)
+
 # ---------- Act 6 ----------
 d.add_heading('Act 6 – Changes (MACD): the customer asks, the back office approves (6 min)', 1)
 steps([
