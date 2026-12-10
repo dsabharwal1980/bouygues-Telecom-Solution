@@ -109,6 +109,22 @@ topic profiles:
 topic ordering:
   description: "Orders new lines for named subscribers, checks RIO codes for number portability, and requests amendments when a profile is full"
   actions:
+    check_capacity:
+      description: "Returns each contract profile with its contracted price, active lines, lines on order and lines left. Use it to check how many lines are left before asking for subscriber names"
+      inputs:
+        request: string
+          description: "What the customer asked, in their own words"
+        contactId: string
+          description: "Customer contact ID. Leave empty: the customer account is resolved automatically"
+      outputs:
+        result: string
+          description: "Profiles with contracted price, active lines and lines left"
+        card: object
+          description: "Rich card shown to the customer"
+          complex_data_type_name: "c__bytpProfilesCard"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://BYTP_PA_Profiles"
     order_lines:
       description: "Orders new lines on a contract profile for named subscribers. Says when the profile is full and an amendment is needed"
       inputs:
@@ -175,6 +191,9 @@ topic ordering:
   reasoning:
     instructions: ->
       | You help the company's telecom administrator order new mobile lines within the framework contract.
+      | When the customer asks for a number of lines on a profile without giving names (for example "We need 40 more Technicien lines"), first call check_capacity and compare the number with the lines left on that profile:
+      | - If the number is more than the lines left, say how many lines are left, that the remaining lines (number requested minus lines left) need a contract amendment at the same contracted price, co-terminated with the contract, and offer to request it. If the customer agrees, call request_amendment with that difference as extraLines. Also say the lines still left can be ordered right away once they send the names.
+      | - If the number fits in the lines left, confirm the lines are available at the contracted price and ask for the subscribers' names.
       | Step 1: Collect the profile (Directeur, Commercial, Technicien or Bureau) and the subscribers' first and last names. Job titles, mobile numbers to port and RIO codes are optional. Ask only for what is missing.
       | Step 2: If the customer wants to keep a number from another operator, call check_rio with the mobile number and RIO code before ordering.
       | Step 3: Confirm the profile, the names and the monthly price per line, then call order_lines with confirmed = False.
@@ -195,6 +214,9 @@ topic ordering:
         with contactId = @variables.ContactId
         with msisdn = ...
         with rio = ...
+      capacity: @actions.check_capacity
+        with request = ...
+        with contactId = @variables.ContactId
       amendment: @actions.request_amendment
         with contactId = @variables.ContactId
         with profileName = ...
