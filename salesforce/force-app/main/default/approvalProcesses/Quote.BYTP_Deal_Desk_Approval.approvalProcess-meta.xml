@@ -14,11 +14,11 @@
     <description>Bouygues demo: deal desk approval when a profile discount is above 7 % or the deal margin is below 30 % (set by the Deal KPIs action).</description>
     <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
     <entryCriteria><criteriaItems><field>Quote.BYTP_Approval_Status__c</field><operation>equals</operation><value>Required</value></criteriaItems></entryCriteria>
-    <finalApprovalActions><action><name>BYTP_Approval_Approved</name><type>FieldUpdate</type></action></finalApprovalActions>
+    <finalApprovalActions><action><name>BYTP_Approval_Approved</name><type>FieldUpdate</type></action><action><name>BYTP_Quote_Status_Approved</name><type>FieldUpdate</type></action></finalApprovalActions>
     <finalApprovalRecordLock>false</finalApprovalRecordLock>
-    <finalRejectionActions><action><name>BYTP_Approval_Rejected</name><type>FieldUpdate</type></action></finalRejectionActions>
+    <finalRejectionActions><action><name>BYTP_Approval_Rejected</name><type>FieldUpdate</type></action><action><name>BYTP_Quote_Status_Rejected</name><type>FieldUpdate</type></action></finalRejectionActions>
     <finalRejectionRecordLock>false</finalRejectionRecordLock>
-    <initialSubmissionActions><action><name>BYTP_Approval_Pending</name><type>FieldUpdate</type></action></initialSubmissionActions>
+    <initialSubmissionActions><action><name>BYTP_Approval_Pending</name><type>FieldUpdate</type></action><action><name>BYTP_Quote_Status_In_Review</name><type>FieldUpdate</type></action></initialSubmissionActions>
     <label>BYTP Deal Desk Approval</label>
     <processOrder>1</processOrder>
     <recordEditability>AdminOrCurrentApprover</recordEditability>

@@ -396,6 +396,23 @@ topic pricing:
         result: string
           description: "Result message"
       target: "apex://BYTP_SubmitDealApproval"
+    record_decision:
+      description: "Records the deal desk decision on the pending Approval Request of the quote: approves or rejects it with a comment. Updates the approval history and the quote status"
+      inputs:
+        quoteId: string
+          description: "Quote ID"
+        decision: string
+          description: "Approve or Reject"
+        comment: string
+          description: "Comment recorded on the Approval Request (required to reject)"
+      outputs:
+        result: string
+          description: "Outcome of the decision, to repeat to the user"
+        success: boolean
+          description: "True when the Approval Request was approved or rejected"
+        quoteStatus: string
+          description: "Quote status after the decision"
+      target: "apex://BYTP_DealDecision"
   reasoning:
     instructions: ->
       if @variables.needs_reprice == True and @variables.quote_id != "":
@@ -422,6 +439,7 @@ topic pricing:
         | {!@variables.kpi_summary}
       if @variables.approval_required == True:
         | This deal needs deal desk approval. Offer to submit it and ask the seller for a short justification.
+      | When the user tells you to approve or reject the deal (for example "Approve (comment ...)" or "Reject it, margin too low"), call record_decision with the quote, the decision and the comment, then repeat its result. Never say that an approval or rejection was recorded unless record_decision returned success = True; if it did not succeed, say why.
       | When the deal desk (or the seller) asks whether to approve, what to counter, or for a deal desk review, call deal_desk_review and explain the recommendation in two or three sentences: which profile drives the risk, the highest safe profile price adjustment, how the deal compares with past deals, and the trade-off (price versus commitment). Do not just say approve or reject.
     actions:
       discount_profile: @actions.apply_discount
@@ -437,6 +455,10 @@ topic pricing:
       send_for_approval: @actions.submit_approval
         with quoteId = ...
         with justification = ...
+      decide: @actions.record_decision
+        with quoteId = ...
+        with decision = ...
+        with comment = ...
       desk_review: @actions.deal_desk_review
         with quoteId = ...
         with altTermMonths = ...

@@ -102,6 +102,25 @@ private class BYTP_DealTest {
         BYTP_CheckQuote.Input ci = new BYTP_CheckQuote.Input(); ci.quoteId = qid();
         System.assertNotEquals(null, BYTP_CheckQuote.check(new List<BYTP_CheckQuote.Input>{ ci })[0].issues);
     }
+    @IsTest static void dealDeskDecision() {
+        BYTP_DealDecision.Input i = new BYTP_DealDecision.Input(); i.quoteId = qid(); i.decision = 'maybe';
+        System.assert(!BYTP_DealDecision.run(new List<BYTP_DealDecision.Input>{ i })[0].success);
+        i.decision = 'Reject';
+        System.assert(BYTP_DealDecision.run(new List<BYTP_DealDecision.Input>{ i })[0].result.contains('comment'));
+        i.decision = 'Approve'; i.comment = 'Approved – competitor price confirmed';
+        BYTP_DealDecision.Output none = BYTP_DealDecision.run(new List<BYTP_DealDecision.Input>{ i })[0];
+        System.assert(!none.success && none.result.contains('no pending'), none.result);
+        // with a pending request (when the test data meets the approval process criteria)
+        update new Quote(Id = qid(), BYTP_Approval_Status__c = 'Required');
+        Approval.ProcessSubmitRequest sr = new Approval.ProcessSubmitRequest(); sr.setObjectId(qid()); sr.setSubmitterId(UserInfo.getUserId());
+        Boolean pending = false;
+        try { pending = Approval.process(sr).isSuccess(); } catch (Exception e) { pending = false; }
+        if (pending) {
+            BYTP_DealDecision.Output ok = BYTP_DealDecision.run(new List<BYTP_DealDecision.Input>{ i })[0];
+            System.assert(ok.success, ok.result);
+            System.assertEquals('Approved', [SELECT Status FROM Quote WHERE Id = :qid()].Status, 'the quote moves to Approved');
+        }
+    }
     @IsTest static void approvalSubmitHandlesMissingProcess() {
         BYTP_SubmitDealApproval.Input i = new BYTP_SubmitDealApproval.Input(); i.quoteId = qid(); i.justification = 'Volume';
         System.assertNotEquals(null, BYTP_SubmitDealApproval.submit(new List<BYTP_SubmitDealApproval.Input>{ i })[0].result);

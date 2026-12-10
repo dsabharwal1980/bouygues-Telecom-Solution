@@ -145,7 +145,7 @@ d.add_heading('Claire, deal desk · same quote · Bouygues Deal Agent', 3)
 steps([
  ['7', 'Claire · on the quote', '» Review this deal for the deal desk: should I approve the 12% price adjustment on Technicien?',
   'Intelligence: margin per profile against the guardrails, the highest safe price adjustment per profile, a benchmark with accepted deals, and a recommendation – approve, counter, or keep the price with a longer commitment – explained in a few sentences.'],
- ['8', 'Claire · quote → Approval History', 'Approve (comment "Approved – technician competitor price confirmed").', 'Quote approved.'],
+ ['8', 'Claire · Deal Agent on the quote (or quote → Approval History → Approve)', '» Approve the deal with the comment "Approved – technician competitor price confirmed".', 'The agent records the decision on the real Approval Request: the request shows Approved with the comment in the approval history, and the quote status moves to Approved (BYTP Approval Status: Approved). "Reject it, margin too low" works the same way (a comment is required).'],
  ['9', 'Thomas', '» Generate the customer proposal.', 'Proposal PDF attached to the quote.']])
 
 # ---------- Act 2 ----------
