@@ -246,9 +246,12 @@ d.add_heading('If something does not respond', 2)
 bullets(['Agent pauses in a multi-step task: type "Continue."',
          'Portal order still "In progress" after 10 minutes: refresh the Orders tab; sub-orders are submitted one by one by the back office automatically.',
          'Template not yet visible after the contract activation: wait one or two minutes and refresh the list view (it is built step by step in the background).',
-         'Agentforce panel does not show the agent: panel header ▾ → Bouygues Deal Agent → Select.'])
+         'Agentforce panel does not show the agent: panel header ▾ → Bouygues Deal Agent → Select.',
+         'Portal chat reopens an earlier conversation (or one from another customer tested in the same browser): ⋮ → End chat → New Conversation. Use a new conversation after any change to the assistant.',
+         'Portal chat says it cannot identify your company: reload the portal page and open the chat again (the logged-in customer is passed to the chat when the page loads).',
+         'Advisor still shows a recommendation you just requested: click Refresh on the Advisor tab – requests in progress are listed separately and not recommended again.'])
 d.add_heading('After the demo', 2)
-p('Groupe Altea (and any customer of Appendix A) can be reset – opportunity, quotes, contract, orders, lines, change requests and customer templates – to run the live flow again; Groupe Horizon keeps its contract and fleet. Ask MeshMesh for the reset.')
+p('Groupe Altea (and any customer of Appendix A) can be reset – opportunity, quotes, contract, orders, lines, change requests and customer templates – to run the live flow again. Groupe Horizon keeps its contract, fleet, usage data and the prepared request 00001027; only what a run created is removed (change requests, change orders, new lines, change quotes), so Act 5 and Act 6 show the same figures again. Ask MeshMesh for the reset.')
 
 # ---------- appendix: demo customers ----------
 import json as _json
