@@ -27,6 +27,23 @@ private class BYTP_PortalTest {
         insert new OrderItem(OrderId = o.Id, PricebookEntryId = pbes[0].Id, Product2Id = ps[0].Id, Quantity = 1, UnitPrice = 1, vlocity_cmt__AssetReferenceId__c = 'O1', vlocity_cmt__ServiceAccountId__c = sa.Id);
     }
     static Id acc() { return [SELECT Id FROM Account WHERE Name = 'Groupe Horizon'].Id; }
+    @IsTest static void chatAgentNeverFallsBack() {
+        BYTP_Portal.forceChatAgent = true;
+        try { BYTP_Portal.accountId(null, null); System.assert(false, 'expected exception'); }
+        catch (BYTP_Portal.NoCustomerException e) { System.assert(e.getMessage().contains('could not identify')); }
+    }
+    @IsTest static void capacity() {
+        BYTP_PA_Capacity.Output fits = BYTP_PA_Capacity.check(acc(), 'Technicien', 1);
+        System.assertEquals(0, fits.extraLines, fits.result);
+        BYTP_PA_Capacity.Output over = BYTP_PA_Capacity.check(acc(), 'Technicien', 40);
+        System.assertEquals(39, over.extraLines, over.result);
+        BYTP_PA_Profiles.Input pi = new BYTP_PA_Profiles.Input(); pi.accountId = acc(); pi.request = 'We need 40 more Technicien lines.';
+        BYTP_PA_Profiles.Output po = BYTP_PA_Profiles.run(new List<BYTP_PA_Profiles.Input>{ pi })[0];
+        System.assertEquals(39, po.extraLines, po.result);
+        System.assertEquals(null, BYTP_PA_Profiles.requestedLines('What are our profiles?'));
+        System.assertEquals(10, (Integer) BYTP_PA_Profiles.requestedLines('Bureau: 10 more lines please')[0]);
+        System.assert(over.result.contains('amendment'), over.result);
+    }
     @IsTest static void profilesLinesChecks() {
         BYTP_PA_Profiles.Input i = new BYTP_PA_Profiles.Input();
         BYTP_PA_Profiles.Output o = BYTP_PA_Profiles.run(new List<BYTP_PA_Profiles.Input>{ i })[0];

@@ -33,8 +33,13 @@ public without sharing class BYTP_Portal {
         }
         List<User> u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() AND ContactId != null LIMIT 1];
         if (!u.isEmpty() && u[0].Contact.AccountId != null) return u[0].Contact.AccountId;
+        // the portal chat assistant must never answer with another company's data
+        if (isChatAgentUser()) throw new NoCustomerException('I could not identify your company in this chat. Please reload the portal page and open the chat again.');
         return [SELECT Id FROM Account WHERE Name = :DEMO_ACCOUNT LIMIT 1].Id;
     }
+    public class NoCustomerException extends Exception {}
+    @TestVisible static Boolean forceChatAgent = false;
+    public static Boolean isChatAgentUser() { return forceChatAgent || UserInfo.getUserName().startsWithIgnoreCase('bouygues.assistant.agent@'); }
     public static Contract activeContract(Id acc) {
         List<Contract> c = [SELECT Id, ContractNumber, StartDate, EndDate, Status FROM Contract WHERE AccountId = :acc AND Status IN :(Test.isRunningTest() ? new Set<String>{ 'Draft', 'Activated' } : new Set<String>{ 'Activated' }) ORDER BY ActivatedDate DESC NULLS LAST, CreatedDate DESC LIMIT 1];
         return c.isEmpty() ? null : c[0];
@@ -476,6 +481,7 @@ public without sharing class BYTP_Portal {
             OrderInfo i = byEo.get((Id) s.vlocity_cmt__ParentOrderId__r.vlocity_cmt__EnterpriseOrderId__c);
             i.subOrders++; if (s.Status == 'Activated') i.activated++;
         }
+        for (OrderInfo i : res) { if (i.subOrders > i.lines) i.lines = i.subOrders; }
         for (OrderInfo i : res) i.status = i.subOrders == 0 ? 'Creating final orders' : (i.activated == i.subOrders ? 'Completed' : 'In progress (' + i.activated + '/' + i.subOrders + ' lines active)');
         return res;
     }

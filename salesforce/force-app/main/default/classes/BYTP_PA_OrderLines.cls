@@ -11,6 +11,7 @@ public with sharing class BYTP_PA_OrderLines {
         @InvocableVariable(label='Result') public String result;
         @InvocableVariable(label='Card') public BYTP_AgentCards.Card card;
         @InvocableVariable(label='Needs amendment') public Boolean needAmendment;
+        @InvocableVariable(label='Extra lines needing an amendment') public Integer extraLines;
         @InvocableVariable(label='Enterprise order ID') public String enterpriseOrderId;
         @InvocableVariable(label='Needs confirmation' description='True when the order review found points to check: nothing was ordered yet') public Boolean needsConfirmation;
     }
@@ -33,6 +34,7 @@ public with sharing class BYTP_PA_OrderLines {
             }
             BYTP_Portal.OrderResult r = BYTP_Portal.orderLines(acc, i.profileName, subs);
             o.result = r.message; o.needAmendment = r.needAmendment; o.enterpriseOrderId = r.enterpriseOrderId;
+            o.extraLines = r.needAmendment == true && r.left != null ? subs.size() - r.left.intValue() : 0;
             o.card = BYTP_AgentCards.of(BYTP_PortalCards.card(r.needAmendment ? 'amend' : 'order', r.ok ? (String.isBlank(r.orderNumber) ? 'Order request received' : 'Order ' + r.orderNumber + ' placed') : (r.needAmendment ? 'Profile ' + i.profileName + ' is full' : 'Order not placed'), r.message, r));
             res.add(o);
         }

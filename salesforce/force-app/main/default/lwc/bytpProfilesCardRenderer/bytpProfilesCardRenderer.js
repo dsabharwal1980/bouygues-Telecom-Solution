@@ -58,6 +58,8 @@ export default class BytpProfilesCardRenderer extends LightningElement {
         if (d.orderNumber) f.push({ k: 'Order', v: d.orderNumber });
         if (d.price) f.push({ k: 'Contract price', v: eur(d.price) + ' / line / month' });
         if (d.left !== undefined && d.left !== null && this.kind === 'amend') f.push({ k: 'Lines left', v: num(d.left) });
+        if (d.requested) f.push({ k: 'Lines requested', v: num(d.requested) });
+        if (d.extra) f.push({ k: 'Extra lines by amendment', v: num(d.extra) });
         if (d.quoteNumber) f.push({ k: 'Amendment quote', v: d.quoteNumber });
         if (d.caseNumber) f.push({ k: 'Request', v: d.caseNumber });
         if (d.linesAffected) f.push({ k: 'Lines', v: num(d.linesAffected) });

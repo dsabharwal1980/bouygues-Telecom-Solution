@@ -60,7 +60,11 @@ export default class BytpPortal extends LightningElement {
         // keep lines, orders and changes current (orders placed from the chat are built in the background)
         this._timer = setInterval(() => { if (!document.hidden && !this.showOrder && !this.showChange) this.refresh(true); }, 20000);
     }
-    disconnectedCallback() { clearInterval(this._timer); if (this._onChatReady) window.removeEventListener('onEmbeddedMessagingReady', this._onChatReady); }
+    disconnectedCallback() {
+        clearInterval(this._timer);
+        if (this._onChatReady) window.removeEventListener('onEmbeddedMessagingReady', this._onChatReady);
+        if (this._onChatReset) ['onEmbeddedMessagingConversationClosed', 'onEmbeddedMessagingButtonClicked', 'onEmbeddedMessagingSessionStatusUpdate'].forEach((ev) => window.removeEventListener(ev, this._onChatReset));
+    }
 
     /** Tell the Assistant who is logged in: hidden pre-chat parameter read by the chat routing flow.
      *  Salesforce requires setHiddenPrechatFields to be called only after the onEmbeddedMessagingReady event. */
@@ -69,7 +73,11 @@ export default class BytpPortal extends LightningElement {
         if (!this._chatListening) {
             this._chatListening = true;
             this._onChatReady = () => { this._chatReady = true; this.applyChatContact(); };
+            // a new conversation (chat button, or "New Conversation" after one ends) must carry the contact again
+            this._onChatReset = () => { this._chatLinked = null; this.applyChatContact(); };
             window.addEventListener('onEmbeddedMessagingReady', this._onChatReady);
+            ['onEmbeddedMessagingConversationClosed', 'onEmbeddedMessagingButtonClicked', 'onEmbeddedMessagingSessionStatusUpdate']
+                .forEach((ev) => window.addEventListener(ev, this._onChatReset));
         }
         this.applyChatContact();
     }
