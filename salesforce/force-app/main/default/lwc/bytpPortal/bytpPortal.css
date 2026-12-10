@@ -78,3 +78,13 @@
 .review { background: #fff8e6; border: 1px solid #f3d38a; border-radius: 10px; padding: 10px 14px; margin: 0 20px 12px; font-size: 14px; }
 .rv-h { display: flex; gap: 6px; align-items: center; }
 .review ul { margin: 6px 0 0 18px; list-style: disc; }
+
+.scope { margin-top: 14px; border-top: 1px solid #e5e8ef; padding-top: 12px; }
+.scope-t { font-weight: 600; margin: 0 0 8px; color: #0b2a5b; }
+.sopt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid #dfe3ea; border-radius: 10px; margin-bottom: 8px; cursor: pointer; font-size: 14px; line-height: 1.4; }
+.sopt.sel { border-color: #0b6bcb; background: #f0f6ff; }
+.sopt input { margin-top: 3px; }
+
+.adv-prog { margin: 12px 0 4px; padding: 12px 14px; border: 1px solid #dfe3ea; border-radius: 10px; background: #f8fafc; }
+.prog-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 14px; }
+.prog-row .st { margin-left: auto; font-size: 12px; padding: 2px 10px; border-radius: 12px; background: #fff4e0; color: #8a5a00; }

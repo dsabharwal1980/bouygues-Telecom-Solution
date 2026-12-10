@@ -171,14 +171,16 @@ steps([
 d.add_heading('Act 4 – The customer asks for a contract amendment (8 min)', 1)
 d.add_heading('4a · More seats', 3)
 steps([
- ['1', 'Hélène · chat', '» We need 40 more Technicien lines.', 'The agent sees that Technicien has fewer seats left and offers an amendment at the contract price, co-terminated with the contract. Answer "Yes, request the amendment".'],
- ['2', 'Thomas · amendment quote "Groupe Altea – Avenant contrat … (+N Technicien)"', '» The customer has signed this amendment. Apply it to the framework contract.', 'Contract line quantity updated with the extra lines needed (e.g. Technicien 30 → 42 when 2 lines were already ordered); the portal shows the new seats.']])
+ ['1', 'Hélène · chat (new conversation)', '» We need 40 more Technicien lines.', 'The agent checks the seats left and answers with the exact figures, e.g. "You have 28 Technicien line(s) left in contract … at €23.76/line/month. For 40 lines, 12 extra line(s) need a contract amendment at the same price, co-terminated with your contract … Shall I request the amendment for 12 line(s)?" Answer "Yes, please request it". (The numbers depend on the lines Hélène ordered in Act 3.)'],
+ ['2', 'Thomas · amendment quote "Groupe Altea – Avenant contrat … (+N Technicien)"', '» The customer has signed this amendment. Apply it to the framework contract.', 'Contract line quantity updated with the extra lines (e.g. Technicien 30 → 42); the portal shows the new seats.']])
 d.add_heading('4b · A better package for a whole profile (content change)', 3)
 steps([
- ['3', 'Hélène · Profiles & prices → Technicien → Change package', 'Choose "Package Commercial" → Request the change (or chat: "Upgrade the Technicien package to Commercial").',
-  'The other approved packages with an indicative price at her contract rate. An amendment quote is created for all Technicien seats.'],
+ ['3', 'Hélène · Profiles & prices → Technicien → Change package', 'Choose "Package Commercial", then what happens to the existing lines: "Keep their current package" (only the free seats get the new one) or "Move them to the new package" (from the date Bouygues approves; they keep their phone) → Request the change. Chat alternative: "Upgrade the Technicien package to Commercial" – the agent asks the same question.',
+  'The dialog shows the seats in use and free and the indicative price at her contract rate. An amendment quote is created for the free seats (keep) or for all seats (move).'],
  ['4', 'Thomas · the amendment quote', '» The customer has signed this amendment. Apply it to the framework contract.',
-  'On the contract: the Technicien 50 Go line is end-dated and kept for history; a new 100 Go + Samsung line is added in the same group (linked to the old one).'],
+  'Keep: the 50 Go contract line keeps the seats in use, a new 100 Go + Samsung line takes the free seats (same group, same end date); the profile still counts all seats. Move: the 50 Go line is end-dated on the switch date (history: who was on which package and until when), the new line takes all seats, and a change request "MACD – Change package – N lines Technicien" is created for the existing lines.'],
+ ['4b', 'Back office · Cases → "Bouygues – Change requests to approve" (move only)', 'Open the "Change package" request → Approve change.',
+  'Each existing line gets a SIM-only 100 Go plan line from the approval date (same subscriber and number, phone kept), and the old 50 Go line is disconnected – the asset history shows the old plan until that date and the new one from it.'],
  ['5', 'Sales Config Templates (1–2 minutes later)', 'Filter on "Groupe Altea – Profil Technicien".', 'The order template is rebuilt with the new bundle; the previous version is Obsolete. New portal orders get the new package.']])
 
 # ---------- Act 5 ----------
@@ -187,9 +189,9 @@ d.add_heading('Act 5 – Run phase at Groupe Horizon: the agent advises (8 min)'
 p('Open the portal as Sophie Durand.', size=9.5, color=MUTED)
 steps([
  ['1', 'Sophie · portal → Advisor tab', 'Show the summary and the five recommendations.',
-  'Intelligence: 1,510 lines, €1,337/month out of bundle. Roaming outside Europe on Commercial → Directeur (about cost-neutral, 17 seats by amendment); 34 heavy Technicien users → Commercial (−€155/month, rather than +€3,023 for the whole package); 6 unused Directeur lines; rebalance 190 light Commercial seats at renewal; heavy Bureau users.'],
+  'Intelligence: 1,509 lines analysed (Lucie Legrand\'s line is left out: her suspension, prepared for Act 6, is shown under "In progress"), €1,337/month out of bundle. Roaming outside Europe on Commercial → Directeur (about cost-neutral, 17 seats by amendment); 34 heavy Technicien users → Commercial (−€155/month, rather than +€3,023 for the whole package); 6 unused Directeur lines; rebalance 190 light Commercial seats at renewal; heavy Bureau users.'],
  ['2', 'Sophie · chat', '» Are our profiles still right for us? Where are we wasting money?', 'The fleet review; the agent explains in its own words: about €553/month can be saved now (move only the heavy users to the right profile, suspend unused lines – not whole profiles), and €1,611/month more at renewal by moving 190 light Commercial users to Technicien.'],
- ['3', 'Sophie · chat', '» Do the recommendation to move the heavy Technicien users to Commercial.', 'One change request "MACD – Change profile – 34 lines Technicien → Commercial (fleet advisor)" – only the 34 heavy users, not the 303 Technicien lines. It appears in Changes as "Awaiting Bouygues approval" and in the back-office list (Act 6).'],
+ ['3', 'Sophie · chat', '» Do the recommendation to move the heavy Technicien users to Commercial.', 'One change request "MACD – Change profile – 34 lines Technicien → Commercial (fleet advisor)" – only the 34 heavy users, not the 303 Technicien lines. It appears in Changes as "Awaiting Bouygues approval" and in the back-office list (Act 6). Open the Advisor tab again: the request is listed under "In progress" and the recommendation is no longer offered (its 34 lines are not counted twice).'],
  ['4', 'Sophie · chat', '» Order 1 Commercial line for Hugo Martin.', 'Intelligence – order check: Hugo Martin is "Technicien réseau terrain" in the company directory and already has a line. The agent asks: switch profile or place anyway? Answer "Use the Technicien profile instead".']])
 img(SH + 'portal_advisor_cards.png', 15, 'Portal – Fleet advisor')
 d.add_heading('Thomas prepares the account review', 3)

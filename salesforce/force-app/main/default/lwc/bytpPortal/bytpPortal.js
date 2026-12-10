@@ -104,7 +104,8 @@ export default class BytpPortal extends LightningElement {
 
     // ---------- header / nav ----------
     get tabs() { return TABS.map((t) => ({ ...t, cls: 'nav-item' + (t.id === this.tab ? ' active' : '') })); }
-    selectTab(e) { this.tab = e.currentTarget.dataset.id; if (this.tab === 'advisor' && !this.advisor) this.loadAdvisor(); else this.refresh(true); }
+    selectTab(e) { this.tab = e.currentTarget.dataset.id; if (this.tab === 'advisor') this.loadAdvisor(); else this.refresh(true); }
+    get hasInProgress() { return this.advisor && this.advisor.inProgress && this.advisor.inProgress.length > 0; }
     get isAdvisor() { return this.tab === 'advisor'; }
     // fleet advisor
     advisor; advisorBusy = false; actKey;
@@ -129,7 +130,7 @@ export default class BytpPortal extends LightningElement {
         try {
             const r = await actOnInsight({ key });
             this.flash(r.message, r.ok ? 'ok' : 'err');
-            if (r.ok) { this.advisor = { ...this.advisor, insights: this.advisor.insights.map((x) => (x.key === key ? { ...x, doneMessage: r.message } : x)) }; this.refresh(); }
+            if (r.ok) { this.flash(r.message, 'ok'); this.refresh(true); this.loadAdvisor(); }
         } catch (err) { this.flash(this.msg(err), 'err'); }
         this.actKey = undefined;
     }
@@ -297,9 +298,9 @@ export default class BytpPortal extends LightningElement {
     get amendmentSent() { return this.orderResult && this.orderResult.amendmentSent; }
 
     // upgrade menu (content-change amendment of a profile)
-    showUpgrade = false; upgradeProfile; upgradeBusy = false; upgradeChoice; upgradeResult; @track upgradeOpts = [];
+    showUpgrade = false; upgradeProfile; upgradeBusy = false; upgradeChoice; upgradeResult; upgradeScope; @track upgradeOpts = [];
     async openUpgrade(e) {
-        this.upgradeProfile = e.currentTarget.dataset.profile; this.upgradeChoice = undefined; this.upgradeResult = undefined; this.upgradeOpts = []; this.showUpgrade = true; this.upgradeBusy = true;
+        this.upgradeProfile = e.currentTarget.dataset.profile; this.upgradeChoice = undefined; this.upgradeResult = undefined; this.upgradeScope = undefined; this.upgradeOpts = []; this.showUpgrade = true; this.upgradeBusy = true;
         try { this.upgradeOpts = await upgradeOptions({ profileName: this.upgradeProfile }); } catch (err) { this.flash(err.body ? err.body.message : 'Could not load the options', 'err'); }
         this.upgradeBusy = false;
     }
@@ -308,13 +309,23 @@ export default class BytpPortal extends LightningElement {
             benefitText: (o.benefits || '').split(': ').slice(1).join(': ') || o.benefits }));
     }
     get noUpgradeOpts() { return !this.upgradeBusy && (!this.upgradeOpts || this.upgradeOpts.length === 0); }
-    get upgradeDisabled() { return this.upgradeBusy || !this.upgradeChoice; }
-    get upgradeSeats() { const p = (this.data.profiles || []).find((x) => x.name === this.upgradeProfile); return p ? num(p.contracted) : ''; }
+    get upgradeDisabled() { return this.upgradeBusy || !this.upgradeChoice || (this.upgradeHasUsed && !this.upgradeScope); }
+    get upgradeP() { return (this.data.profiles || []).find((x) => x.name === this.upgradeProfile) || {}; }
+    get upgradeSeats() { return num(this.upgradeP.contracted); }
+    get upgradeUsed() { return num((this.upgradeP.active || 0) + (this.upgradeP.open || 0)); }
+    get upgradeFree() { return num(this.upgradeP.left); }
+    get upgradeCurrent() { return this.upgradeP.productName || 'current package'; }
+    get upgradeHasUsed() { return ((this.upgradeP.active || 0) + (this.upgradeP.open || 0)) > 0; }
+    get scopeIsNew() { return this.upgradeScope === 'NEW_LINES'; }
+    get scopeIsAll() { return this.upgradeScope === 'ALL_LINES'; }
+    get scopeNewCls() { return 'sopt' + (this.scopeIsNew ? ' sel' : ''); }
+    get scopeAllCls() { return 'sopt' + (this.scopeIsAll ? ' sel' : ''); }
+    pickScope(e) { this.upgradeScope = e.target.value; }
     pickUpgrade(e) { this.upgradeChoice = e.currentTarget.dataset.pkg; }
     async submitUpgrade() {
         this.upgradeBusy = true;
         try {
-            const r = await requestUpgrade({ profileName: this.upgradeProfile, packageName: this.upgradeChoice });
+            const r = await requestUpgrade({ profileName: this.upgradeProfile, packageName: this.upgradeChoice, scope: this.upgradeScope || null });
             this.upgradeResult = r;
             if (r.ok) { this.flash(r.message, 'ok'); this.refresh(); }
         } catch (err) { this.flash(err.body ? err.body.message : 'The request failed', 'err'); }

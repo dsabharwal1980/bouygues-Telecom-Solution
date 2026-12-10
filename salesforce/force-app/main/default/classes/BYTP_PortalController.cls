@@ -53,8 +53,8 @@ public without sharing class BYTP_PortalController {
         return BYTP_OrderReview.review(acc(), profileName, BYTP_PortalCards.parseSubscribers(subscribersJson));
     }
     @AuraEnabled public static List<BYTP_Upgrade.Option> upgradeOptions(String profileName) { return BYTP_Upgrade.options(acc(), profileName); }
-    @AuraEnabled public static BYTP_Upgrade.Result requestUpgrade(String profileName, String packageName) {
-        return BYTP_Upgrade.requestUpgrade(acc(), profileName, packageName, [SELECT Name FROM User WHERE Id = :UserInfo.getUserId()].Name);
+    @AuraEnabled public static BYTP_Upgrade.Result requestUpgrade(String profileName, String packageName, String scope) {
+        return BYTP_Upgrade.requestUpgrade(acc(), profileName, packageName, [SELECT Name FROM User WHERE Id = :UserInfo.getUserId()].Name, scope);
     }
     @AuraEnabled public static BYTP_Portal.ChangeResult requestChange(String assetId, String profileName, String changeType, String newProfile, String details) {
         return BYTP_Portal.requestChange(acc(), assetId, profileName, changeType, newProfile, details);

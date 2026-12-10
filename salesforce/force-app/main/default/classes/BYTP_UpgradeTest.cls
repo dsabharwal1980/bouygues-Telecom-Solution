@@ -90,6 +90,68 @@ private class BYTP_UpgradeTest {
         Test.stopTest();
         r = BYTP_AssistantController.ask('Upgrade Technicien to Commercial', '');
         System.assertNotEquals(null, r.text);
-        System.assertNotEquals(null, BYTP_PortalController.requestUpgrade('Technicien', 'Commercial'));
+        System.assertNotEquals(null, BYTP_PortalController.requestUpgrade('Technicien', 'Commercial', 'ALL_LINES'));
+    }
+    /** One Technicien line in use: the customer must choose what happens to it. */
+    static Id lineInUse() {
+        Id a = acc();
+        Account sa = new Account(Name = 'Inès Roussel', ParentId = a); insert sa;
+        Product2 tech = [SELECT Id FROM Product2 WHERE ProductCode = 'BYTP_MOB_BNDL_50GO'];
+        Asset x = new Asset(Name = 'Forfait 50 Go', AccountId = a, Product2Id = tech.Id, Status = 'Installed', vlocity_cmt__ServiceAccountId__c = sa.Id,
+            vlocity_cmt__AssetReferenceId__c = 'UPG1', InstallDate = Date.today(), SerialNumber = '0639981000');
+        insert x; return x.Id;
+    }
+    static Quote amendQuote(String scope) {
+        Opportunity op = [SELECT Id FROM Opportunity LIMIT 1];
+        Quote q = new Quote(Name = 'Amend', OpportunityId = op.Id, Pricebook2Id = Test.getStandardPricebookId()); insert q;
+        BYTP_Ootb.mocks = new Map<String, Map<String, Object>>{ 'B2BCmexCreateQuoteInvocable' => new Map<String, Object>{ 'quoteId' => (String) q.Id },
+            'B2BCmexCreateGroupInvocable' => new Map<String, Object>(), 'SalesConfigTemplateApplyInvocable' => new Map<String, Object>(), 'B2BCmexCreateQuoteMembersInvocable' => new Map<String, Object>() };
+        return q;
+    }
+    static void signedLine(Quote q) {
+        vlocity_cmt__QuoteGroup__c g = new vlocity_cmt__QuoteGroup__c(Name = 'Technicien', vlocity_cmt__QuoteId__c = q.Id); insert g;
+        PricebookEntry e = [SELECT Id, Product2Id FROM PricebookEntry WHERE Product2.ProductCode = 'BYTP_MOB_BNDL_100GO' LIMIT 1];
+        insert new QuoteLineItem(QuoteId = q.Id, PricebookEntryId = e.Id, Product2Id = e.Product2Id, Quantity = 1, UnitPrice = 10, vlocity_cmt__QuoteGroupId__c = g.Id,
+            vlocity_cmt__RecurringTotal__c = 33.3, vlocity_cmt__AssetReferenceId__c = 'R1', vlocity_cmt__RootItemId__c = 'R1');
+    }
+    @IsTest static void keepExistingLines() {
+        lineInUse();
+        Quote q = amendQuote('NEW_LINES');
+        Test.startTest();
+        BYTP_Upgrade.Result ask = BYTP_Upgrade.requestUpgrade(acc(), 'Technicien', 'Commercial', 'Sophie');
+        System.assert(!ask.ok && ask.message.contains('Choose:'), ask.message);
+        BYTP_Upgrade.Result r = BYTP_Upgrade.requestUpgrade(acc(), 'Technicien', 'Commercial', 'Sophie', 'NEW_LINES');
+        System.assert(r.ok, r.message);
+        System.assertEquals(BYTP_Upgrade.NEW_LINES, BYTP_Upgrade.scopeOf([SELECT Description FROM Quote WHERE Id = :q.Id].Description));
+        Test.stopTest();
+        signedLine(q);
+        String res = BYTP_Upgrade.apply(q.Id);
+        System.assert(res.contains('stay on'), res);
+        List<vlocity_cmt__ContractLineItem__c> ls = [SELECT vlocity_cmt__LineStatus__c, vlocity_cmt__Quantity__c FROM vlocity_cmt__ContractLineItem__c ORDER BY CreatedDate, Id];
+        System.assertEquals('Active', ls[0].vlocity_cmt__LineStatus__c, 'the package of the line in use is kept');
+        System.assertEquals(1, ls[0].vlocity_cmt__Quantity__c);
+        System.assertEquals(9, ls[1].vlocity_cmt__Quantity__c);
+        BYTP_Portal.Profile p = BYTP_Portal.profile(acc(), 'Technicien');
+        System.assertEquals(10, p.contracted, 'seats are counted across both packages');
+        System.assert(p.otherPackages.contains('1 seat(s) stay on'), p.otherPackages);
+    }
+    @IsTest static void moveEveryone() {
+        Id asset = lineInUse();
+        Quote q = amendQuote('ALL_LINES');
+        Test.startTest();
+        BYTP_Upgrade.Result r = BYTP_Upgrade.requestUpgrade(acc(), 'Technicien', 'Commercial', 'Sophie', 'ALL_LINES');
+        System.assert(r.ok, r.message);
+        Test.stopTest();
+        signedLine(q);
+        String res = BYTP_Upgrade.apply(q.Id);
+        System.assert(res.contains('Change request'), res);
+        Case c = [SELECT Id, Subject, Description, AccountId FROM Case WHERE Subject LIKE 'MACD – Change package%' LIMIT 1];
+        System.assertEquals('Technicien', BYTP_Macd.packageProfile(c));
+        BYTP_FleetAdvisor.Report rep = new BYTP_FleetAdvisor.Report();
+        System.assert(BYTP_FleetAdvisor.pendingAssets(acc(), rep).contains(asset), 'lines of an open change request are not recommended again');
+        System.assertEquals(1, rep.inProgress.size());
+        System.assert(BYTP_Macd.executable(c));
+        BYTP_Macd.orderNewPlan(c);   // ESM order services are not available in tests: the case gets a comment either way
+        System.assertEquals(1, [SELECT COUNT() FROM CaseComment WHERE ParentId = :c.Id]);
     }
 }

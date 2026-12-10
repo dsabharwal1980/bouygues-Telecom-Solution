@@ -79,6 +79,14 @@
                     <template lwc:if={advisor}>
                         <p class="m-info">{advisor.summary}</p>
                         <div class="adv-kpis"><div><span>Out-of-bundle charges</span><b>{advisorOutOfBundle} / month</b></div><div><span>Saving available now</span><b>{advisorSaving} / month</b></div><div><span>Lines analysed</span><b>{advisor.lines}</b></div></div>
+                        <template lwc:if={hasInProgress}>
+                            <div class="adv-prog">
+                                <p class="scope-t">In progress</p>
+                                <template for:each={advisor.inProgress} for:item="pd">
+                                    <div key={pd.caseNumber} class="prog-row"><lightning-icon icon-name="utility:clock" size="x-small"></lightning-icon><span><b>{pd.caseNumber}</b> · {pd.title} · {pd.lines} line(s)</span><span class="st run">{pd.status}</span></div>
+                                </template>
+                            </div>
+                        </template>
                         <template for:each={advisorCards} for:item="x">
                             <div key={x.key} class="adv">
                                 <div class="adv-h"><lightning-icon icon-name={x.kindIcon} size="small"></lightning-icon><span class="ins-n">{x.n}</span><h3>{x.title}</h3><span class={x.impactCls}>{x.impact}</span></div>
@@ -237,7 +245,7 @@
                 <div class="modal">
                     <div class="m-h"><h2>Change the {upgradeProfile} package</h2><button class="x" onclick={closeUpgrade}>×</button></div>
                     <div class="m-b">
-                        <p class="m-info">Choose the package for all <b>{upgradeSeats}</b> {upgradeProfile} seats of your framework contract. Prices are indicative, at your contract rate; your Bouygues account manager confirms them in a contract amendment.</p>
+                        <p class="m-info">Choose the new package for the {upgradeProfile} profile (<b>{upgradeSeats}</b> seats: {upgradeUsed} in use, {upgradeFree} free). Prices are indicative, at your contract rate; your Bouygues account manager confirms them in a contract amendment.</p>
                         <template lwc:if={upgradeBusy}><lightning-spinner size="small" alternative-text="Loading"></lightning-spinner></template>
                         <template lwc:if={noUpgradeOpts}><p class="hint">No other package is available for this profile.</p></template>
                         <div class="ugrid">
@@ -250,8 +258,15 @@
                                 </div>
                             </template>
                         </div>
+                        <template lwc:if={upgradeHasUsed}>
+                            <div class="scope">
+                                <p class="scope-t">Your {upgradeUsed} existing line(s)</p>
+                                <label class={scopeNewCls}><input type="radio" name="uscope" value="NEW_LINES" checked={scopeIsNew} onchange={pickScope}/> <span><b>Keep their current package</b> ({upgradeCurrent}). Only the {upgradeFree} free seat(s) get the new package.</span></label>
+                                <label class={scopeAllCls}><input type="radio" name="uscope" value="ALL_LINES" checked={scopeIsAll} onchange={pickScope}/> <span><b>Move them to the new package</b> from the date Bouygues approves. They keep their phone; the change is dated so you can see who was on which package and when.</span></label>
+                            </div>
+                        </template>
                         <template lwc:if={upgradeResult}><div class="success"><lightning-icon icon-name="utility:success" size="small"></lightning-icon><p>{upgradeResult.message}</p></div></template>
-                        <p class="hint">Existing lines keep their current package until the amendment is signed; then the contract line is end-dated, the new package line is added, and new orders use it.</p>
+                        <p class="hint">After signature the contract is updated (previous lines kept for history) and new orders use the new package.</p>
                     </div>
                     <div class="m-f"><button class="btn ghost" onclick={closeUpgrade}>Close</button><button class="btn primary" onclick={submitUpgrade} disabled={upgradeDisabled}>Request the change</button></div>
                 </div>

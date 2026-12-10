@@ -1,0 +1,35 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "contactId" : {
+      "title" : "Contact Id",
+      "description" : "Customer contact ID. Leave empty: the customer account is resolved automatically",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "packageName" : {
+      "title" : "Package Name",
+      "description" : "Chosen package (Directeur, Commercial, Technicien or Bureau). Empty to list the options",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "profileName" : {
+      "title" : "Profile Name",
+      "description" : "Profile to change: Directeur, Commercial, Technicien or Bureau",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "scope" : {
+      "title" : "Scope",
+      "description" : "What happens to the lines already in use: NEW_LINES (they keep their current package, only the free seats get the new one) or ALL_LINES (they move to the new package plan from the approval date and keep their phone). Empty until the customer has chosen",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

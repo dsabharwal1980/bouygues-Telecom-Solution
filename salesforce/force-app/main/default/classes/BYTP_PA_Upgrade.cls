@@ -6,6 +6,7 @@ public with sharing class BYTP_PA_Upgrade {
         @InvocableVariable(label='Profile name' description='Contract profile to change: Directeur, Commercial, Technicien or Bureau' required=true) public String profileName;
         @InvocableVariable(label='Package name' description='Chosen package (Directeur, Commercial, Technicien, Bureau) or its product name. Leave empty to list the upgrade options.') public String packageName;
         @InvocableVariable(label='Requested by') public String requestedBy;
+        @InvocableVariable(label='Existing lines' description='What happens to the lines already in use: NEW_LINES = they keep their current package and only the free seats get the new one; ALL_LINES = they move to the new package plan from the approval date and keep their phone. Leave empty until the customer has chosen.') public String scope;
     }
     public class Output {
         @InvocableVariable(label='Result') public String result;
@@ -22,12 +23,16 @@ public with sharing class BYTP_PA_Upgrade {
                 List<BYTP_Upgrade.Option> opts = BYTP_Upgrade.options(acc, i.profileName);
                 List<String> t = new List<String>();
                 for (BYTP_Upgrade.Option x : opts) t.add('Package ' + x.packageName + ' (' + x.productName + ', about €' + x.indicativePrice + '/line/month)');
-                o.result = opts.isEmpty() ? 'No other package is available for the ' + i.profileName + ' profile.' : 'The ' + i.profileName + ' profile can move to: ' + String.join(t, '; ') + '. The change applies to all seats of the profile through a contract amendment.';
+                BYTP_Portal.Profile pr = BYTP_Portal.profile(acc, i.profileName);
+                String seats = pr == null ? '' : ' The profile has ' + pr.contracted.intValue() + ' seats: ' + (pr.active + pr.open).intValue() + ' in use and ' + pr.left.intValue() + ' free.';
+                o.result = opts.isEmpty() ? 'No other package is available for the ' + i.profileName + ' profile.' : 'The ' + i.profileName + ' profile can move to: ' + String.join(t, '; ') + '.' + seats
+                    + ' The existing lines can either keep their current package (only the free seats get the new one) or move to the new package plan from the approval date, keeping their phone.';
                 o.card = BYTP_AgentCards.of(BYTP_PortalCards.card('upgrades', 'Upgrade options – ' + i.profileName, 'Indicative prices at your contract rate; confirmed by your account manager.', opts));
             } else {
-                BYTP_Upgrade.Result r = BYTP_Upgrade.requestUpgrade(acc, i.profileName, i.packageName, i.requestedBy);
+                BYTP_Upgrade.Result r = BYTP_Upgrade.requestUpgrade(acc, i.profileName, i.packageName, i.requestedBy, i.scope);
                 o.result = r.message; o.quoteId = r.quoteId;
-                o.card = BYTP_AgentCards.of(BYTP_PortalCards.card('amendSent', r.ok ? 'Package change requested' : 'Change not created', r.message, r));
+                Boolean ask = !r.ok && r.message != null && r.message.contains('Choose:');
+                o.card = BYTP_AgentCards.of(BYTP_PortalCards.card(ask ? 'amend' : 'amendSent', r.ok ? 'Package change requested' : (ask ? 'What about the existing lines?' : 'Change not created'), r.message, r));
             }
             res.add(o);
         }

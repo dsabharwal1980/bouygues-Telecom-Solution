@@ -38,6 +38,37 @@ public without sharing class BYTP_FleetAdvisor {
         @AuraEnabled public Decimal potentialSaving = 0;
         @AuraEnabled public List<Insight> insights = new List<Insight>();
         @AuraEnabled public String summary;
+        @AuraEnabled public List<Pending> inProgress = new List<Pending>();
+    }
+    /** A change request already raised (by the advisor or the customer) and not completed: its lines are not recommended again. */
+    public class Pending {
+        @AuraEnabled public String caseNumber; @AuraEnabled public String title; @AuraEnabled public Integer lines = 0; @AuraEnabled public String status;
+    }
+    /** Lines covered by change requests that are awaiting approval or approved but not yet completed (last 30 days). */
+    @TestVisible static Set<Id> pendingAssets(Id acc, Report rep) {
+        Set<Id> res = new Set<Id>();
+        Map<Case, List<Id>> idsByCase = new Map<Case, List<Id>>();
+        Set<Id> all = new Set<Id>();
+        for (Case c : [SELECT Id, CaseNumber, Subject, Description, IsClosed FROM Case WHERE AccountId = :acc AND Subject LIKE 'MACD – %' AND CreatedDate = LAST_N_DAYS:30 ORDER BY CreatedDate DESC]) {
+            if (c.Description != null && c.Description.contains('rejected by')) continue;
+            List<Id> ids = BYTP_Macd.assetIds(c);
+            if (ids.isEmpty()) continue;
+            idsByCase.put(c, ids); all.addAll(ids);
+        }
+        Set<Id> stillActive = new Set<Id>();
+        for (Asset a : [SELECT Id FROM Asset WHERE Id IN :all AND (vlocity_cmt__ProvisioningStatus__c = null OR vlocity_cmt__ProvisioningStatus__c NOT IN ('Disconnected', 'Deleted'))]) stillActive.add(a.Id);
+        for (Case c : idsByCase.keySet()) {
+            String type = BYTP_Macd.changeType(c);
+            Boolean ends = type == 'Change profile' || type == 'Change package' || type == 'Disconnect';
+            List<Id> open = new List<Id>();
+            for (Id x : idsByCase.get(c)) if (!c.IsClosed || (ends && stillActive.contains(x))) open.add(x);
+            if (open.isEmpty()) continue;
+            res.addAll(open);
+            Pending pd = new Pending(); pd.caseNumber = c.CaseNumber; pd.title = c.Subject.removeStart('MACD – '); pd.lines = open.size();
+            pd.status = c.IsClosed ? 'Approved – being applied' : 'Awaiting Bouygues approval';
+            rep.inProgress.add(pd);
+        }
+        return res;
     }
     class U { Id id; String who; Decimal gb; Decimal over; Decimal eur; Decimal world; Date last; }
 
@@ -49,10 +80,12 @@ public without sharing class BYTP_FleetAdvisor {
         for (BYTP_Portal.Profile p : BYTP_Portal.profiles(acc)) if (BYTP_Portal.MOBILE.contains(p.name)) { byName.put(p.name, p); for (Id x : p.products) profileByProduct.put(x, p.name); }
         Map<String, List<U>> users = new Map<String, List<U>>();
         for (String n : byName.keySet()) users.put(n, new List<U>());
+        Set<Id> pending = pendingAssets(acc, rep);
         for (Asset a : [SELECT Id, Product2Id, vlocity_cmt__ServiceAccountId__r.Name, BYTP_Avg_Data_GB__c, BYTP_Months_Over_Allowance__c, BYTP_Overage_EUR__c,
                 BYTP_Roaming_Days_World__c, BYTP_Last_Usage_Date__c, vlocity_cmt__ProvisioningStatus__c FROM Asset WHERE AccountId = :acc AND vlocity_cmt__ParentItemId__c = null
                 AND Product2Id IN :profileByProduct.keySet() AND Status NOT IN ('Obsolete', 'Registered') AND BYTP_Avg_Data_GB__c != null ORDER BY BYTP_Overage_EUR__c DESC NULLS LAST, Id LIMIT 5000]) {
             if (a.vlocity_cmt__ProvisioningStatus__c == 'Suspended' || a.vlocity_cmt__ProvisioningStatus__c == 'Disconnected' || a.vlocity_cmt__ProvisioningStatus__c == 'Deleted') continue;
+            if (pending.contains(a.Id)) continue;   // already covered by a change request in progress
             U u = new U(); u.id = a.Id; u.who = a.vlocity_cmt__ServiceAccountId__r == null ? 'Line' : a.vlocity_cmt__ServiceAccountId__r.Name;
             u.gb = nz(a.BYTP_Avg_Data_GB__c); u.over = nz(a.BYTP_Months_Over_Allowance__c); u.eur = nz(a.BYTP_Overage_EUR__c); u.world = nz(a.BYTP_Roaming_Days_World__c); u.last = a.BYTP_Last_Usage_Date__c;
             users.get(profileByProduct.get(a.Product2Id)).add(u);
@@ -93,6 +126,10 @@ public without sharing class BYTP_FleetAdvisor {
         rep.outOfBundle = rep.outOfBundle.setScale(2); rep.potentialSaving = rep.potentialSaving.setScale(2);
         rep.summary = rep.lines + ' active lines analysed over the last 3 months: €' + fmt(rep.outOfBundle) + '/month of out-of-bundle charges. '
             + ranked.size() + ' recommendation(s): about €' + fmt(rep.potentialSaving) + '/month saved now' + (renewal > 0 ? ' and €' + fmt(renewal.setScale(2)) + '/month more by rebalancing the contract at renewal' : '') + '.';
+        if (!rep.inProgress.isEmpty()) {
+            Integer pl = 0; for (Pending pd : rep.inProgress) pl += pd.lines;
+            rep.summary += ' ' + rep.inProgress.size() + ' change request(s) in progress cover ' + pl + ' line(s); they are not counted again.';
+        }
         return rep;
     }
     static Decimal score(Insight i) { return i.kind == 'downsize' ? -i.monthlyImpact / 10 : i.removedCharges - i.monthlyImpact; }
@@ -226,6 +263,7 @@ public without sharing class BYTP_FleetAdvisor {
     static String signed(Decimal d) { return (d < 0 ? '−€' + fmt(-d) : '+€' + fmt(d)); }
     public static String text(Report r, Boolean seller) {
         List<String> t = new List<String>{ r.summary };
+        for (Pending pd : r.inProgress) t.add('In progress (do not recommend again): change request ' + pd.caseNumber + ' – ' + pd.title + ' – ' + pd.lines + ' line(s), ' + pd.status + '.');
         Integer n = 1;
         for (Insight i : r.insights) t.add((n++) + '. [key ' + i.key + '] ' + i.title + ': ' + i.finding + ' ' + (seller ? 'Bouygues view: ' + i.sellerView + ' Customer view: ' : '') + i.recommendation);
         return String.join(t, '\n');

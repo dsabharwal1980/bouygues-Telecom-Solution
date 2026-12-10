@@ -409,6 +409,8 @@ topic advisor:
           description: "Profile to change: Directeur, Commercial, Technicien or Bureau"
         packageName: string
           description: "Chosen package (Directeur, Commercial, Technicien or Bureau). Empty to list the options"
+        scope: string
+          description: "What happens to the lines already in use: NEW_LINES (they keep their current package, only the free seats get the new one) or ALL_LINES (they move to the new package plan from the approval date and keep their phone). Empty until the customer has chosen"
       outputs:
         result: string
           description: "Result for the conversation"
@@ -424,7 +426,9 @@ topic advisor:
       | Step 1: For questions about savings, out-of-bundle or roaming charges, unused lines or whether the profiles still fit, call fleet_review with an empty recommendation.
       | Step 2: The customer sees the recommendations as a card. In two or three sentences, explain the most valuable one and why (the usage pattern, the price difference and the seats available), mention that changing a whole package is compared with moving only some users, and ask which recommendation to request. Never invent figures.
       | Step 3: When the customer chooses one (for example "move the heavy Technicien users to Commercial" is move-Technicien), call fleet_review with the key of that recommendation from the review text, then confirm what was requested and how many lines it covers. If you have no review in this conversation yet, call fleet_review first with an empty recommendation to get the keys.
-      | For a better package for all users of a profile, call profile_upgrade without a package to show the options, then with the chosen package once the customer confirms.
+      | For a better package for a whole profile, call profile_upgrade without a package to show the options and the seats in use and free.
+      | When the customer has chosen the package and the profile has lines in use, ask in one or two sentences what should happen to the existing lines: keep their current package (only the free seats get the new one) or move them to the new package plan from the approval date (they keep their phone, and the change is dated so the history shows who was on which package and when).
+      | Then call profile_upgrade with the package and scope = NEW_LINES (keep) or ALL_LINES (move). If profile_upgrade answers with "Choose:", ask that question and call it again with the customer's choice.
     actions:
       review: @actions.fleet_review
         with contactId = @variables.ContactId
@@ -433,5 +437,6 @@ topic advisor:
         with contactId = @variables.ContactId
         with profileName = ...
         with packageName = ...
+        with scope = ...
       go_changes: @utils.transition to @topic.changes
         description: "Customer wants a change on a specific line"

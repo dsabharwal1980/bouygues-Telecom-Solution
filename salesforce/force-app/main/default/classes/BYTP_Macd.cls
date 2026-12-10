@@ -5,10 +5,12 @@
  * Approval = Bouygues closes the "MACD – ..." case. Suspend / reactivate / disconnect change the line itself;
  * a device swap replaces the handset (Change + Replace on the device line); a profile change disconnects the old line
  * and orders a new line in the target profile for the same subscriber, keeping the mobile number.
+ * A package change (whole profile moved to a new package) orders a SIM-only line on the new plan for the same subscriber and number
+ * (the subscriber keeps their phone), then disconnects the old line: the assets show the old plan until the approval date, the new one from it.
  */
 public without sharing class BYTP_Macd {
     public static final Map<String, String> ACTION_BY_TYPE = new Map<String, String>{ 'Suspend' => 'Suspend', 'Reactivate' => 'Resume', 'Disconnect' => 'Disconnect',
-        'Replace device' => 'Change', 'Change profile' => 'Disconnect' };
+        'Replace device' => 'Change', 'Change profile' => 'Disconnect', 'Change package' => 'Disconnect' };
     public static final String ASSET_TAG = 'Assets: ';
     public static final String APPLIED_TAG = 'Change order: ';
 
@@ -38,6 +40,7 @@ public without sharing class BYTP_Macd {
     public static void onApproved(List<Case> cases) {
         for (Case c : cases) if (executable(c)) {
             if (changeType(c) == 'Change profile' && !orderInNewProfile(c)) continue;   // target profile full: keep the old line
+            if (changeType(c) == 'Change package' && !orderNewPlan(c)) continue;
             if (Test.isRunningTest()) new Step1(c.Id).execute(null); else System.enqueueJob(new Step1(c.Id));
         }
     }
@@ -116,6 +119,28 @@ public without sharing class BYTP_Macd {
         insert new CaseComment(ParentId = c.Id, IsPublished = true, CommentBody = r.ok
             ? 'Profile change: new ' + target + ' line ordered for the same subscriber and number. ' + r.message
             : 'Profile change not applied: ' + r.message);
+        return r.ok;
+    }
+    /** Profile of a package change ("Move to the new Technicien package plan ..."). */
+    public static String packageProfile(Case c) {
+        Matcher m = Pattern.compile('new (\\w+) package').matcher(c.Description == null ? '' : c.Description);
+        return m.find() ? m.group(1) : null;
+    }
+    /** Package change, part 1: SIM-only line on the profile's new plan for each subscriber, same number, phone kept (part 2 disconnects the old lines). */
+    public static Boolean orderNewPlan(Case c) {
+        String prof = packageProfile(c);
+        if (prof == null) { note(c, 'The profile of the package change is unknown.'); return false; }
+        List<BYTP_Portal.Subscriber> subs = new List<BYTP_Portal.Subscriber>();
+        for (Asset a : [SELECT SerialNumber, vlocity_cmt__ServiceAccountId__r.Name FROM Asset WHERE Id IN :assetIds(c)]) {
+            String n = a.vlocity_cmt__ServiceAccountId__r == null ? 'Subscriber' : a.vlocity_cmt__ServiceAccountId__r.Name;
+            BYTP_Portal.Subscriber s = new BYTP_Portal.Subscriber();
+            s.firstName = n.substringBefore(' '); s.lastName = n.contains(' ') ? n.substringAfter(' ') : n; s.msisdn = a.SerialNumber;
+            subs.add(s);
+        }
+        BYTP_Portal.OrderResult r = BYTP_Portal.orderLines(c.AccountId, prof, subs, false, true);
+        insert new CaseComment(ParentId = c.Id, IsPublished = true, CommentBody = r.ok
+            ? 'Package change: ' + subs.size() + ' line(s) moved to the new ' + prof + ' plan from ' + Date.today().format() + ' (same subscriber and number, phone kept). The previous plan lines are disconnected and kept in the asset history. ' + r.message
+            : 'Package change not applied: ' + r.message);
         return r.ok;
     }
     static void note(Case c, String msg) { insert new CaseComment(ParentId = c.Id, CommentBody = 'Change not applied automatically: ' + msg + ' The back office will apply it manually.', IsPublished = false); }

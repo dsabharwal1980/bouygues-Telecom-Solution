@@ -65,8 +65,9 @@ private class BYTP_IntelTest {
         i.accountId = 'No Such Company'; System.assert(BYTP_PA_FleetReview.run(new List<BYTP_PA_FleetReview.Input>{ i })[0].result.startsWith('No customer'));
         i.accountId = null; i.recommendation = 'release-Directeur';
         System.assert(BYTP_PA_FleetReview.run(new List<BYTP_PA_FleetReview.Input>{ i })[0].result.contains('created'));
-        System.assert(BYTP_PortalController.fleetReview().insights.size() > 0);
-        System.assert(BYTP_PortalController.actOnInsight('release-Directeur').ok);
+        BYTP_FleetAdvisor.Report after = BYTP_PortalController.fleetReview();
+        System.assert(after.inProgress.size() > 0, 'the request just made is shown as in progress');
+        System.assert(!BYTP_PortalController.actOnInsight('release-Directeur').ok, 'a recommendation already requested is not offered again');
         BYTP_OrderReview.Review rv = BYTP_PortalController.reviewOrder('Commercial', '[{"firstName":"Hugo","lastName":"Martin"},{"firstName":"Hugo","lastName":"Martin"},{"firstName":"Karim","lastName":"Benali","msisdn":"0612345678"}]');
         Set<String> kinds = new Set<String>();
         for (BYTP_OrderReview.Warning w : rv.warnings) kinds.add(w.kind);

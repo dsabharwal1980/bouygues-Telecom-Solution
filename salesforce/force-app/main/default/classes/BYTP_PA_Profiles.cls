@@ -10,6 +10,7 @@ public with sharing class BYTP_PA_Profiles {
         @InvocableVariable(label='Result') public String result;
         @InvocableVariable(label='Card') public ProfileCard card;
         @InvocableVariable(label='Extra lines needing an amendment') public Integer extraLines;
+        @InvocableVariable(label='Lines requested') public Integer requestedLines;
         @InvocableVariable(label='Capacity answer' description='Exact answer when the customer asked for a number of new lines; empty otherwise') public String capacityAnswer;
 
     }
@@ -26,12 +27,12 @@ public with sharing class BYTP_PA_Profiles {
         for (Input i : inputs) {
             Output o = new Output();
             Id acc = BYTP_Portal.accountId(i.accountId, i.contactId);
-            o.extraLines = 0; o.capacityAnswer = '';
+            o.extraLines = 0; o.capacityAnswer = ''; o.requestedLines = 0;
             // "We need 40 more Technicien lines": answer with the lines left and the amendment needed, not the whole list
             Object[] ask = requestedLines(i.request);
             if (ask != null) {
                 BYTP_PA_Capacity.Output cap = BYTP_PA_Capacity.check(acc, (String) ask[1], (Integer) ask[0]);
-                o.result = cap.result; o.capacityAnswer = cap.result; o.extraLines = cap.extraLines == null ? 0 : cap.extraLines;
+                o.result = cap.result; o.capacityAnswer = cap.result; o.requestedLines = cap.requested == null ? 0 : cap.requested; o.extraLines = cap.extraLines == null ? 0 : cap.extraLines;
                 if (cap.card != null) { ProfileCard pc = new ProfileCard(); pc.cardKind = cap.card.cardKind; pc.headline = cap.card.headline; pc.caption = cap.card.caption; pc.payloadJson = cap.card.payloadJson; o.card = pc; }
                 res.add(o); continue;
             }

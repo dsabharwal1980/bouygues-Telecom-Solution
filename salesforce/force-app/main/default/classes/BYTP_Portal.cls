@@ -50,6 +50,9 @@ public without sharing class BYTP_Portal {
         @AuraEnabled public String name; @AuraEnabled public String benefits; @AuraEnabled public Decimal contracted = 0; @AuraEnabled public Decimal active = 0; @AuraEnabled public Decimal open = 0; @AuraEnabled public Decimal left = 0;
         @AuraEnabled public Decimal price = 0; @AuraEnabled public Decimal discount = 0; @AuraEnabled public String productId; @AuraEnabled public String productCode; @AuraEnabled public String productName; @AuraEnabled public String contractNumber;
         public Set<Id> products = new Set<Id>();   // every bundle this profile has had (current + end-dated contract lines)
+        @AuraEnabled public String otherPackages;   // seats kept on a previous package (package change for new lines only)
+        public Map<Id, Decimal> seatsByProduct = new Map<Id, Decimal>();
+        public Id planProductId;                     // plan of the current package (SIM-only line when a customer keeps their phone)
     }
     public static List<Profile> profiles(Id acc) {
         List<Profile> res = new List<Profile>();
@@ -66,12 +69,25 @@ public without sharing class BYTP_Portal {
             if (l.vlocity_cmt__LineStatus__c == 'Inactive') continue;   // end-dated by a content amendment: kept for history and seat counting
             if (MOBILE.contains(g)) {
                 if (PACKAGE_BENEFITS.containsKey(l.vlocity_cmt__Product2Id__r.ProductCode)) p.benefits = PACKAGE_BENEFITS.get(l.vlocity_cmt__Product2Id__r.ProductCode);
-                p.contracted = nz(l.vlocity_cmt__Quantity__c); p.price = nz(l.vlocity_cmt__RecurringCharge__c); p.discount = nz(l.vlocity_cmt__RecurringManualDiscount__c);
+                if (p.productId != null && p.productId != l.vlocity_cmt__Product2Id__c)   // a second active package in the profile: seats kept on the previous one
+                    p.otherPackages = (p.otherPackages == null ? '' : p.otherPackages + '; ') + nz(p.seatsByProduct.get((Id) p.productId)).intValue() + ' seat(s) stay on ' + p.productName;
+                p.seatsByProduct.put(l.vlocity_cmt__Product2Id__c, nz(p.seatsByProduct.get(l.vlocity_cmt__Product2Id__c)) + nz(l.vlocity_cmt__Quantity__c));
+                p.contracted += nz(l.vlocity_cmt__Quantity__c); p.price = nz(l.vlocity_cmt__RecurringCharge__c); p.discount = nz(l.vlocity_cmt__RecurringManualDiscount__c);
                 p.productId = l.vlocity_cmt__Product2Id__c; p.productCode = l.vlocity_cmt__Product2Id__r.ProductCode; p.productName = l.vlocity_cmt__Product2Id__r.Name;
             } else {
                 if (l.vlocity_cmt__Product2Id__r.ProductCode == 'BYTP_FIX_ACCESS') p.contracted += 1;
                 p.price += nz(l.vlocity_cmt__RecurringCharge__c);
             }
+        }
+        // plan of each package: a line moved to a new package keeping its phone is a SIM-only plan line, counted in the same profile
+        Set<Id> bundles = new Set<Id>();
+        for (Profile p : res) if (p.productId != null) bundles.addAll(p.products);
+        Map<Id, Id> planOf = new Map<Id, Id>();
+        for (vlocity_cmt__ProductChildItem__c ci : [SELECT vlocity_cmt__ParentProductId__c, vlocity_cmt__ChildProductId__c FROM vlocity_cmt__ProductChildItem__c
+                WHERE vlocity_cmt__ParentProductId__c IN :bundles AND vlocity_cmt__ChildProductId__r.ProductCode LIKE 'BYTP_MOB_PLAN_%']) planOf.put(ci.vlocity_cmt__ParentProductId__c, ci.vlocity_cmt__ChildProductId__c);
+        for (Profile p : res) if (p.productId != null) {
+            for (Id b : new List<Id>(p.products)) if (planOf.containsKey(b)) p.products.add(planOf.get(b));
+            p.planProductId = planOf.containsKey((Id) p.productId) ? planOf.get((Id) p.productId) : (Id) p.productId;
         }
         Set<Id> prods = new Set<Id>();
         for (Profile p : res) if (p.productId != null) prods.addAll(p.products);
@@ -122,7 +138,9 @@ public without sharing class BYTP_Portal {
         update new Account(Id = acc, BYTP_Last_Portal_Order__c = key + '|' + System.currentTimeMillis());
         return false;
     }
-    public static OrderResult orderLines(Id acc, String profileName, List<Subscriber> subs, Boolean guardRepeat) {
+    public static OrderResult orderLines(Id acc, String profileName, List<Subscriber> subs, Boolean guardRepeat) { return orderLines(acc, profileName, subs, guardRepeat, false); }
+    /** planOnly: SIM-only line on the plan of the profile's current package (the subscriber keeps their phone); no seat check (the line replaces an existing one). */
+    public static OrderResult orderLines(Id acc, String profileName, List<Subscriber> subs, Boolean guardRepeat, Boolean planOnly) {
         if (subs != null && acc != null) { String dom = emailDomain(acc); for (Subscriber x : subs) if (x.email != null && x.email.endsWith('@groupe-horizon.fr')) x.email = x.email.replace('@groupe-horizon.fr', '@' + dom); }
         OrderResult r = new OrderResult();
         Profile p = profile(acc, profileName);
@@ -134,14 +152,14 @@ public without sharing class BYTP_Portal {
             r.message = 'This order for ' + subs.size() + ' ' + p.name + ' line(s) was already received a moment ago; it was not placed a second time. It appears under Orders within a minute.';
             return r;
         }
-        if (subs.size() > p.left) {
+        if (planOnly != true && subs.size() > p.left) {
             r.needAmendment = true;
             r.message = 'Profile ' + p.name + ' has ' + p.left.intValue() + ' line(s) left out of ' + p.contracted.intValue() + ' in contract ' + p.contractNumber
                 + '. ' + subs.size() + ' requested: an amendment for ' + (subs.size() - p.left.intValue()) + ' extra line(s) is needed.';
             return r;
         }
         // the order template must build what the contract sells for this profile (customer template from the contract, else generic)
-        String bad = BYTP_TemplateSync.mismatch(p, BYTP_TemplateSync.orderTemplateId(acc, p.name));
+        String bad = planOnly == true ? null : BYTP_TemplateSync.mismatch(p, BYTP_TemplateSync.orderTemplateId(acc, p.name));
         if (bad != null) {
             insert new Case(AccountId = acc, Subject = ('Order template out of date – ' + p.name + ' – contract ' + p.contractNumber).left(255), Origin = 'Web',
                 Description = bad + ' Requested: ' + subs.size() + ' line(s). Run the order template sync for this contract, then reorder.');
@@ -159,6 +177,7 @@ public without sharing class BYTP_Portal {
                 if (String.isNotBlank(oid) && oid != 'null') eo = (Id) oid;
             } catch (Exception e) { System.debug(LoggingLevel.WARN, 'Direct ESM order failed: ' + e.getMessage()); }
         }
+        if (eo == null && planOnly == true) { r.message = 'The plan change order could not be created; Bouygues will apply it manually.'; return r; }
         if (eo == null) {
             EventBus.publish(new BYTP_Portal_Request__e(Action__c = 'order', AccountId__c = acc, ProfileName__c = p.name, Payload__c = JSON.serialize(subs), RequestedBy__c = UserInfo.getName()));
             r.ok = true;
@@ -166,8 +185,9 @@ public without sharing class BYTP_Portal {
                 + 'Bouygues creates the enterprise order now (one final order per subscriber); it appears under Orders within a minute.';
             return r;
         }
-        if (!Test.isRunningTest()) System.enqueueJob(new Fulfilment(eo, 0, p.name, subs));
-        else { buildStep(eo, 0, p.name, subs); buildStep(eo, 1, p.name, subs); buildStep(eo, 2, p.name, subs); }
+        Id plan = planOnly == true ? p.planProductId : null;
+        if (!Test.isRunningTest()) System.enqueueJob(new Fulfilment(eo, 0, p.name, subs, plan));
+        else { buildStep(eo, 0, p.name, subs, plan); buildStep(eo, 1, p.name, subs, plan); buildStep(eo, 2, p.name, subs, plan); }
         r.ok = true; r.enterpriseOrderId = eo; r.orderNumber = [SELECT OrderNumber FROM Order WHERE Id = :eo].OrderNumber;
         r.message = 'Enterprise order ' + r.orderNumber + ' created for ' + subs.size() + ' ' + p.name + ' line(s) at the contract price of €' + p.price.setScale(2) + '/month each. '
             + 'Final orders (one per subscriber) are being created and submitted.';
@@ -189,14 +209,15 @@ public without sharing class BYTP_Portal {
     /** Async steps (full ESM pricing needs a callout, and a callout must come before any DML in a transaction):
      *  1) price the enterprise order, then set the deal discount that gives the contract price; 2) reprice, Create Final Orders; 3) submit. */
     public class Fulfilment implements Queueable, Database.AllowsCallouts {
-        Id eo; Integer stage; String profileName; List<Subscriber> subs;
-        public Fulfilment(Id eo) { this(eo, 3, null, null); }
-        public Fulfilment(Id eo, Integer stage) { this(eo, stage, null, null); }
-        public Fulfilment(Id eo, Integer stage, String profileName, List<Subscriber> subs) { this.eo = eo; this.stage = stage; this.profileName = profileName; this.subs = subs; }
+        Id eo; Integer stage; String profileName; List<Subscriber> subs; Id plan;
+        public Fulfilment(Id eo) { this(eo, 3, null, null, null); }
+        public Fulfilment(Id eo, Integer stage) { this(eo, stage, null, null, null); }
+        public Fulfilment(Id eo, Integer stage, String profileName, List<Subscriber> subs) { this(eo, stage, profileName, subs, null); }
+        public Fulfilment(Id eo, Integer stage, String profileName, List<Subscriber> subs, Id plan) { this.eo = eo; this.stage = stage; this.profileName = profileName; this.subs = subs; this.plan = plan; }
         public void execute(QueueableContext ctx) {
             if (stage < 3) {
-                if (stage == 0) { buildStep(eo, 0, profileName, subs); buildStep(eo, 1, profileName, subs); } else buildStep(eo, 2, profileName, subs);
-                if (!Test.isRunningTest()) System.enqueueJob(new Fulfilment(eo, stage == 0 ? 2 : 3, profileName, subs));
+                if (stage == 0) { buildStep(eo, 0, profileName, subs, plan); buildStep(eo, 1, profileName, subs, plan); } else buildStep(eo, 2, profileName, subs, plan);
+                if (!Test.isRunningTest()) System.enqueueJob(new Fulfilment(eo, stage == 0 ? 2 : 3, profileName, subs, plan));
             } else if (stage == 3) {
                 BYTP_CartPricing.reprice(new List<BYTP_CartPricing.Input>{ input(eo) });
                 applyContractPrice(eo);
@@ -206,9 +227,14 @@ public without sharing class BYTP_Portal {
     }
     /** Enterprise order build steps (one transaction each: the ESM services are query-heavy).
      *  0 apply the profile Order template, 1 upload subscribers and create the profile group, 2 put the offer on the group and assign the members. */
-    public static void buildStep(Id eo, Integer stage, String profileName, List<Subscriber> subs) {
+    public static void buildStep(Id eo, Integer stage, String profileName, List<Subscriber> subs) { buildStep(eo, stage, profileName, subs, null); }
+    public static void buildStep(Id eo, Integer stage, String profileName, List<Subscriber> subs, Id plan) {
         Id acc = [SELECT AccountId FROM Order WHERE Id = :eo].AccountId;
-        if (stage == 0) {
+        if (stage == 0 && plan != null) {   // SIM-only plan line: the subscriber keeps their phone
+            Id pb = [SELECT Pricebook2Id FROM Order WHERE Id = :eo].Pricebook2Id;
+            List<PricebookEntry> e = [SELECT Id FROM PricebookEntry WHERE Pricebook2Id = :pb AND Product2Id = :plan AND IsActive = true LIMIT 1];
+            if (!e.isEmpty()) BYTP_Ootb.call('CpqCartAddProductInvocable', new Map<String, Object>{ 'cartId' => String.valueOf(eo), 'itemId' => String.valueOf(e[0].Id), 'quantity' => 1, 'price' => false, 'validate' => false });
+        } else if (stage == 0) {
             BYTP_Ootb.call('SalesConfigTemplateApplyInvocable', new Map<String, Object>{ 'cartId' => String.valueOf(eo),
                 'templateId' => String.valueOf(BYTP_TemplateSync.orderTemplateId(acc, profileName)) });
         } else if (stage == 1) {
@@ -229,7 +255,11 @@ public without sharing class BYTP_Portal {
     public static void applyContractPrice(Id eo) {
         Order o = [SELECT AccountId FROM Order WHERE Id = :eo];
         Map<Id, Decimal> priceByProduct = new Map<Id, Decimal>();
-        for (Profile p : profiles(o.AccountId)) if (p.productId != null) priceByProduct.put(p.productId, p.price);
+        Map<Id, Decimal> planRate = new Map<Id, Decimal>();   // SIM-only plan lines: the profile's contract rate (same % below list)
+        for (Profile p : profiles(o.AccountId)) if (p.productId != null) {
+            priceByProduct.put(p.productId, p.price);
+            if (p.planProductId != null && p.planProductId != (Id) p.productId) planRate.put(p.planProductId, nz(p.discount));
+        }
         List<OrderItem> items = [SELECT Id, Product2Id, vlocity_cmt__AssetReferenceId__c, vlocity_cmt__RootItemId__c, vlocity_cmt__ParentItemId__c, vlocity_cmt__RecurringCharge__c FROM OrderItem WHERE OrderId = :eo];
         Map<String, Decimal> targetByRoot = new Map<String, Decimal>();
         for (OrderItem i : items) if (i.vlocity_cmt__ParentItemId__c == null && priceByProduct.containsKey(i.Product2Id)) targetByRoot.put(i.vlocity_cmt__AssetReferenceId__c, priceByProduct.get(i.Product2Id));
@@ -252,6 +282,8 @@ public without sharing class BYTP_Portal {
             Decimal listAmt = nz(m.vlocity_cmt__RecurringCharge__c), target = targetByRoot.get(root) - nz(othersByRoot.get(root));
             upd.add(new OrderItem(Id = m.Id, vlocity_cmt__RecurringManualDiscount__c = target < listAmt ? ((1 - target / listAmt) * 100).setScale(4) : 0));
         }
+        for (OrderItem i : items) if (i.vlocity_cmt__ParentItemId__c == null && planRate.containsKey(i.Product2Id) && planRate.get(i.Product2Id) > 0)
+            upd.add(new OrderItem(Id = i.Id, vlocity_cmt__RecurringManualDiscount__c = planRate.get(i.Product2Id)));
         update upd;
     }
     public static Id fulfil(Id eo, Boolean reprice) {

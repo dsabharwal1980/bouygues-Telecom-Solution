@@ -11,6 +11,7 @@ public with sharing class BYTP_PA_Capacity {
         @InvocableVariable(label='Card') public BYTP_AgentCards.Card card;
         @InvocableVariable(label='Lines left') public Integer left;
         @InvocableVariable(label='Extra lines needing an amendment') public Integer extraLines;
+        @InvocableVariable(label='Lines requested') public Integer requested;
     }
     public class Data {
         @AuraEnabled public Decimal price; @AuraEnabled public Decimal left; @AuraEnabled public Integer requested; @AuraEnabled public Integer extra; @AuraEnabled public String contractNumber;
@@ -28,7 +29,7 @@ public with sharing class BYTP_PA_Capacity {
         Integer n = requested == null || requested < 1 ? 1 : requested;
         Integer left = p.left == null ? 0 : p.left.intValue();
         Data d = new Data(); d.price = p.price.setScale(2); d.left = left; d.requested = n; d.contractNumber = p.contractNumber;
-        o.left = left;
+        o.left = left; o.requested = n;
         String price = '€' + p.price.setScale(2) + '/line/month';
         if (n <= left) {
             o.extraLines = 0; d.extra = 0;

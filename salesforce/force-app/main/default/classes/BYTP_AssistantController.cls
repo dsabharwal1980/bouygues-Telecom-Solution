@@ -99,7 +99,16 @@ public without sharing class BYTP_AssistantController {
                 return;
             }
             state.remove('pendingUpgradeProfile');
-            BYTP_Upgrade.Result u = BYTP_Upgrade.requestUpgrade(acc, source, target, UserInfo.getName());
+            String low = msg.toLowerCase();
+            String scope = low.contains('new lines') || low.contains('free seat') || low.contains('keep') ? BYTP_Upgrade.NEW_LINES
+                : (low.contains('all lines') || low.contains('everyone') || low.contains('move them') || low.contains('existing lines too') ? BYTP_Upgrade.ALL_LINES : (String) state.get('pendingUpgradeScope'));
+            BYTP_Upgrade.Result u = BYTP_Upgrade.requestUpgrade(acc, source, target, UserInfo.getName(), scope);
+            if (!u.ok && u.message != null && u.message.startsWith('The ' + source + ' profile has')) {   // the customer must choose what happens to the existing lines
+                state.put('pendingUpgradeProfile', source);
+                r.text = u.message;
+                r.suggestions = new List<String>{ 'Package ' + target + ' for new lines only, keep existing', 'Package ' + target + ' for all lines' };
+                return;
+            }
             r.text = u.ok ? 'Done. I have asked Bouygues to move your ' + source + ' profile to the ' + target + ' package.' : u.message;
             r.card = BYTP_PortalCards.card('amendSent', u.ok ? 'Package change requested' : 'Change not created', u.message, u);
             r.suggestions = new List<String>{ 'Show my profiles', 'Show my orders' };
