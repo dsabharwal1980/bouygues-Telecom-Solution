@@ -1,0 +1,49 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "changeType" : {
+      "title" : "Change Type",
+      "description" : "Suspend, Reactivate, Disconnect, Change profile or Replace device",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "contactId" : {
+      "title" : "Contact Id",
+      "description" : "Customer contact ID. Leave empty: the customer account is resolved automatically",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "details" : {
+      "title" : "Details",
+      "description" : "Extra details from the customer",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "newProfile" : {
+      "title" : "New Profile",
+      "description" : "Target profile for a profile change",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "profileName" : {
+      "title" : "Profile Name",
+      "description" : "Profile for a change on all its lines",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "subscriber" : {
+      "title" : "Subscriber",
+      "description" : "Subscriber name or mobile number, empty for a whole profile",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

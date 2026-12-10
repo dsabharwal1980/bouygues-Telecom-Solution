@@ -22,6 +22,8 @@ variables:
     description: "Latest profiles summary returned by get_profiles"
   needs_amendment: mutable boolean = False
     description: "True when the last order did not fit in the profile"
+  capacity_text: mutable string = ""
+    description: "Exact capacity answer from this turn, repeated word for word"
   amend_lines: mutable number = 0
     description: "Extra lines that need a contract amendment, from check_capacity or order_lines"
 
@@ -95,9 +97,16 @@ topic profiles:
           filter_from_agent: False
         extraLines: number
           description: "Extra lines that need a contract amendment when the customer asked for more lines than are left"
+        capacityAnswer: string
+          description: "Exact answer when the customer asked for a number of new lines; empty otherwise"
       target: "apex://BYTP_PA_Profiles"
+  before_reasoning:
+    set @variables.capacity_text = ""
+
   reasoning:
     instructions: ->
+      if @variables.capacity_text != "":
+        | Reply to the customer with exactly this message, word for word, without changing, shortening or dropping any number, and add nothing else: {!@variables.capacity_text}
       | You help the company's telecom administrator with their contract profiles.
       | If the customer wants or needs a number of new or extra lines (for example "We need 40 more Technicien lines"), do not call get_profiles: transition to ordering.
       | Step 1: Call get_profiles with the customer's request in their own words.
@@ -111,6 +120,7 @@ topic profiles:
         with contactId = @variables.ContactId
         set @variables.profiles_summary = @outputs.result
         set @variables.amend_lines = @outputs.extraLines
+        set @variables.capacity_text = @outputs.capacityAnswer
       go_ordering_from_profiles: @utils.transition to @topic.ordering
         description: "Customer wants or needs a number of new or extra lines"
       go_ordering: @utils.transition to @topic.ordering
@@ -207,8 +217,13 @@ topic ordering:
           is_displayable: True
           filter_from_agent: False
       target: "apex://BYTP_PA_Amendment"
+  before_reasoning:
+    set @variables.capacity_text = ""
+
   reasoning:
     instructions: ->
+      if @variables.capacity_text != "":
+        | Reply to the customer with exactly this message, word for word, without changing, shortening or dropping any number, and add nothing else: {!@variables.capacity_text}
       | You help the company's telecom administrator order new mobile lines within the framework contract.
       | When the customer asks for a number of lines on a profile without giving names (for example "We need 40 more Technicien lines"), call check_capacity with the profile and the number of lines. Reply with its result: always state the lines left, the contracted price per line and, when extraLines is above 0, that this many extra lines need a contract amendment at the same price, co-terminated with the contract, then ask whether to request it. Do not show the profiles list for this question.
       | Never request an amendment before check_capacity (or order_lines) has shown that extra lines are needed, and never in the same reply as the check: first explain and ask, then wait for the customer's yes. If extraLines is 0, ask for the subscribers' names.
@@ -240,6 +255,7 @@ topic ordering:
         with profileName = ...
         with requested = ...
         set @variables.amend_lines = @outputs.extraLines
+        set @variables.capacity_text = @outputs.result
       amendment: @actions.request_amendment
         available when @variables.amend_lines > 0
         with contactId = @variables.ContactId
