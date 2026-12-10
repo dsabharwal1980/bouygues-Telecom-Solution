@@ -292,7 +292,7 @@ public without sharing class BYTP_Portal {
         Map<String, Object> r = ip('ESM_CreateSalesOrder', new Map<String, Object>{ 'Source' => new Map<String, Object>{ 'Id' => eo, 'ObjectType' => 'Order', 'AccountId' => o.AccountId } });
         Id master = (Id) String.valueOf(r.get('MasterOrderId'));
         Integer expected = [SELECT COUNT() FROM vlocity_cmt__OrderMember__c WHERE vlocity_cmt__OrderId__c = :eo];
-        if (!Test.isRunningTest() && master != null) System.enqueueJob(new SubmitJob(master), 2);   // ESM creates the sub-orders by platform events: submit 2 minutes later
+        if (!Test.isRunningTest() && master != null) System.enqueueJob(new SubmitJob(master));   // submit as soon as ESM has created the sub-orders (the job re-checks within seconds)
         return master;
     }
     /** ESM creates the sub-orders asynchronously (platform events): wait for all of them, then submit. */
@@ -321,9 +321,11 @@ public without sharing class BYTP_Portal {
             // Order Management decomposes one sub-order per transaction: submit one, then come back for the next
             List<Order> drafts = [SELECT Id FROM Order WHERE vlocity_cmt__ParentOrderId__c = :master AND Status = 'Draft' ORDER BY OrderNumber LIMIT 2];
             if (!drafts.isEmpty()) submit(drafts[0].Id);
-            if (drafts.size() > 1 && tries < 12)   // next sub-order in a new transaction (back-office handoff event)
+            if (drafts.size() > 1 && tries < 400)   // next sub-order in a new transaction (back-office handoff event)
                 EventBus.publish(new BYTP_Portal_Request__e(Action__c = 'submit', AccountId__c = mo.AccountId, Payload__c = master, Quantity__c = tries + 1, RequestedBy__c = 'Order Management'));
-            else if (n < expected && ctx != null && tries < 12) scheduleSubmit(master, expected, tries + 1);   // sub-orders still being created by ESM
+            else if (n < expected && ctx != null && tries < 20)   // sub-orders still being created by ESM: check again in a few seconds
+                EventBus.publish(new BYTP_Portal_Request__e(Action__c = 'submit', AccountId__c = mo.AccountId, Payload__c = master, Quantity__c = tries + 1, RequestedBy__c = 'Order Management'));
+            else if (n < expected && ctx != null && tries < 32) scheduleSubmit(master, expected, tries + 1);   // still not there: slower fallback
         }
     }
     /** Runs about a minute later, outside the queueable chain (trial orgs allow 5 chained jobs). */

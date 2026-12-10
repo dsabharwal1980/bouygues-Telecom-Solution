@@ -58,7 +58,7 @@ export default class BytpPortal extends LightningElement {
         this.linkChat(null);   // listen for the chat ready event before it fires
         this.refresh();
         // keep lines, orders and changes current (orders placed from the chat are built in the background)
-        this._timer = setInterval(() => { if (!document.hidden && !this.showOrder && !this.showChange) this.refresh(true); }, 20000);
+        this._timer = setInterval(() => { if (!document.hidden && !this.showOrder && !this.showChange) this.refresh(true); }, 10000);
     }
     disconnectedCallback() {
         clearInterval(this._timer);

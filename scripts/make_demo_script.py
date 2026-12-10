@@ -244,7 +244,7 @@ d.add_heading('30-minute cut', 2)
 p('Act 0 steps 1, 2, 5, 6 (4 min) · Act 1 steps 1–3, 5, 7, 8 (10 min) · Act 2 steps 1 and 3 (3 min) · Act 3 step 2 (4 min) · Act 4b steps 3–4 (4 min) · Act 5 steps 1 and 4 (3 min) · Act 6 steps 2–3 (3 min).')
 d.add_heading('If something does not respond', 2)
 bullets(['Agent pauses in a multi-step task: type "Continue."',
-         'Portal order still "In progress" after 10 minutes: refresh the Orders tab; sub-orders are submitted one by one by the back office automatically.',
+         'New lines are usually active about 40 seconds after the order (plus a few seconds per extra line) and the portal refreshes itself every 10 seconds; if an order still shows "In progress" after a few minutes, refresh the Orders tab.',
          'Template not yet visible after the contract activation: wait one or two minutes and refresh the list view (it is built step by step in the background).',
          'Agentforce panel does not show the agent: panel header ▾ → Bouygues Deal Agent → Select.',
          'Portal chat reopens an earlier conversation (or one from another customer tested in the same browser): ⋮ → End chat → New Conversation. Use a new conversation after any change to the assistant.',
