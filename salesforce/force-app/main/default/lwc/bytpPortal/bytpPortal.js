@@ -55,27 +55,30 @@ export default class BytpPortal extends LightningElement {
     changeBusy = false;
 
     connectedCallback() {
+        this.linkChat(null);   // listen for the chat ready event before it fires
         this.refresh();
         // keep lines, orders and changes current (orders placed from the chat are built in the background)
         this._timer = setInterval(() => { if (!document.hidden && !this.showOrder && !this.showChange) this.refresh(true); }, 20000);
     }
-    disconnectedCallback() { clearInterval(this._timer); clearInterval(this._chatTimer); }
+    disconnectedCallback() { clearInterval(this._timer); if (this._onChatReady) window.removeEventListener('onEmbeddedMessagingReady', this._onChatReady); }
 
-    /** Tell the Assistant who is logged in: hidden pre-chat parameter read by the chat routing flow. */
+    /** Tell the Assistant who is logged in: hidden pre-chat parameter read by the chat routing flow.
+     *  Salesforce requires setHiddenPrechatFields to be called only after the onEmbeddedMessagingReady event. */
     linkChat(contactId) {
-        if (!contactId || this._chatLinked === contactId) return;
-        const apply = () => {
-            try {
-                const b = window.embeddedservice_bootstrap;
-                if (b && b.prechatAPI) { b.prechatAPI.setHiddenPrechatFields({ BYTP_Contact_Id: contactId }); this._chatLinked = contactId; clearInterval(this._chatTimer); return true; }
-            } catch (e) { /* chat not ready yet */ }
-            return false;
-        };
-        if (apply()) return;
-        window.addEventListener('onEmbeddedMessagingReady', apply);
-        let tries = 0;
-        clearInterval(this._chatTimer);
-        this._chatTimer = setInterval(() => { if (apply() || ++tries > 30) clearInterval(this._chatTimer); }, 1000);
+        if (contactId) this._chatContact = contactId;
+        if (!this._chatListening) {
+            this._chatListening = true;
+            this._onChatReady = () => { this._chatReady = true; this.applyChatContact(); };
+            window.addEventListener('onEmbeddedMessagingReady', this._onChatReady);
+        }
+        this.applyChatContact();
+    }
+    applyChatContact() {
+        if (!this._chatReady || !this._chatContact || this._chatLinked === this._chatContact) return;
+        try {
+            window.embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({ BYTP_Contact_Id: this._chatContact });
+            this._chatLinked = this._chatContact;
+        } catch (e) { /* chat not available */ }
     }
 
     async refresh(quiet) {

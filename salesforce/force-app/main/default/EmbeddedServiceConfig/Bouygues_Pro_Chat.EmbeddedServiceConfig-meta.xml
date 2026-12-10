@@ -2,6 +2,7 @@
 <EmbeddedServiceConfig xmlns="http://soap.sforce.com/2006/04/metadata">
     <areGuestUsersAllowed>true</areGuestUsersAllowed>
     <branding>EmbeddedServiceConfig_BrandingSet_1a24bc7d335</branding>
+    <clientVersion>WebV2</clientVersion>
     <deploymentFeature>EmbeddedMessaging</deploymentFeature>
     <deploymentType>Web</deploymentType>
     <embeddedServiceForms>
@@ -17,12 +18,17 @@
         <isActive>true</isActive>
     </embeddedServiceForms>
     <embeddedServiceMessagingChannel>
+        <isChatInvitationCustomizable>false</isChatInvitationCustomizable>
         <isEnabled>true</isEnabled>
+        <isInvitationEnabled>false</isInvitationEnabled>
+        <isSendInvtAllowedAfterAccept>false</isSendInvtAllowedAfterAccept>
+        <isSendInvtAllowedAfterReject>false</isSendInvtAllowedAfterReject>
         <messagingChannel>BYTP_Web_Chat</messagingChannel>
+        <shouldShowAgentforceTagline>true</shouldShowAgentforceTagline>
         <shouldShowDeliveryReceipts>false</shouldShowDeliveryReceipts>
         <shouldShowEmojiSelection>false</shouldShowEmojiSelection>
         <shouldShowReadReceipts>false</shouldShowReadReceipts>
-        <shouldShowTypingIndicators>false</shouldShowTypingIndicators>
+        <shouldShowTypingIndicators>true</shouldShowTypingIndicators>
         <shouldStartNewLineOnEnter>false</shouldStartNewLineOnEnter>
     </embeddedServiceMessagingChannel>
     <isEnabled>true</isEnabled>
