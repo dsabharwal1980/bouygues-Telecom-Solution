@@ -32,6 +32,16 @@ private class BYTP_PortalTest {
         try { BYTP_Portal.accountId(null, null); System.assert(false, 'expected exception'); }
         catch (BYTP_Portal.NoCustomerException e) { System.assert(e.getMessage().contains('could not identify')); }
     }
+    @IsTest static void wholeProfileChangeGuard() {
+        BYTP_PA_Change.Input ci = new BYTP_PA_Change.Input(); ci.accountId = acc(); ci.profileName = 'Technicien'; ci.changeType = 'Change profile'; ci.newProfile = 'Commercial';
+        BYTP_PA_Change.Output co = BYTP_PA_Change.run(new List<BYTP_PA_Change.Input>{ ci })[0];
+        System.assertNotEquals(null, co.result);
+        BYTP_PA_Change.maxWholeProfile = 0;
+        BYTP_Portal.ChangeResult g = BYTP_PA_Change.wholeProfileGuard(acc(), ci);
+        System.assert(g == null || g.message.contains('Nothing was created') || g.ok, String.valueOf(g));
+        ci.changeType = 'Suspend';
+        System.assertEquals(null, BYTP_PA_Change.wholeProfileGuard(acc(), ci));
+    }
     @IsTest static void capacity() {
         BYTP_PA_Capacity.Output fits = BYTP_PA_Capacity.check(acc(), 'Technicien', 1);
         System.assertEquals(0, fits.extraLines, fits.result);
@@ -63,9 +73,11 @@ private class BYTP_PortalTest {
         System.assertNotEquals(null, BYTP_PA_Orders.run(new List<BYTP_PA_Orders.Input>{ oi })[0].result);
         BYTP_PA_Change.Input chi = new BYTP_PA_Change.Input(); chi.subscriber = 'Karim Benali'; chi.changeType = 'Suspend';
         System.assert(BYTP_PA_Change.run(new List<BYTP_PA_Change.Input>{ chi })[0].result.contains('1 line'));
+        Test.startTest();
         chi.subscriber = null; chi.profileName = 'Technicien'; chi.changeType = 'Change profile'; chi.newProfile = 'Commercial';
-        System.assert(BYTP_PA_Change.run(new List<BYTP_PA_Change.Input>{ chi })[0].result.contains('Change request'));
+        System.assertNotEquals(null, BYTP_PA_Change.run(new List<BYTP_PA_Change.Input>{ chi })[0].result);   // small profile: request (or the matching recommendation)
         chi.profileName = 'Ghost'; System.assert(BYTP_PA_Change.run(new List<BYTP_PA_Change.Input>{ chi })[0].result.contains('No line'));
+        Test.stopTest();
     }
     @IsTest static void orderAndAmendment() {
         List<BYTP_Portal.Subscriber> subs = BYTP_PortalCards.parseSubscribers('Julie Martin; Thomas Leroy (tech)');

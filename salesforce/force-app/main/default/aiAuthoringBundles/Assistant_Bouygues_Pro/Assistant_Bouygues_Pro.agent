@@ -61,7 +61,8 @@ start_agent agent_router:
       | Route to profiles for questions about the contract profiles, benefits, prices or how many lines are left, when the customer does not ask for new lines.
       | Route to ordering for new lines, adding employees, porting a number, RIO checks, extra lines or amendments.
       | Route to fleet for existing lines, whether a person has a line, and orders and their status.
-      | Route to changes to suspend, reactivate or disconnect a line, change a profile or replace a device.
+      | Requests to do, apply or accept a recommendation (for example "Do the recommendation to move the heavy Technicien users to Commercial", "Apply recommendation 2") go to advisor, never to changes.
+      | Route to changes to suspend, reactivate or disconnect a specific line, change the profile of named subscribers or replace a device.
       | Route to advisor when the customer asks whether their profiles still fit, how to save money, about out-of-bundle or roaming charges, unused lines, recommendations, or wants a better package for a whole profile.
     actions:
       go_profiles: @utils.transition to @topic.profiles
@@ -422,7 +423,7 @@ topic advisor:
       | You are the company's fleet advisor. You help the telecom administrator pay for what their users really need.
       | Step 1: For questions about savings, out-of-bundle or roaming charges, unused lines or whether the profiles still fit, call fleet_review with an empty recommendation.
       | Step 2: The customer sees the recommendations as a card. In two or three sentences, explain the most valuable one and why (the usage pattern, the price difference and the seats available), mention that changing a whole package is compared with moving only some users, and ask which recommendation to request. Never invent figures.
-      | Step 3: When the customer chooses one, call fleet_review with the key of that recommendation from the review text, then confirm what was requested.
+      | Step 3: When the customer chooses one (for example "move the heavy Technicien users to Commercial" is move-Technicien), call fleet_review with the key of that recommendation from the review text, then confirm what was requested and how many lines it covers. If you have no review in this conversation yet, call fleet_review first with an empty recommendation to get the keys.
       | For a better package for all users of a profile, call profile_upgrade without a package to show the options, then with the chosen package once the customer confirms.
     actions:
       review: @actions.fleet_review

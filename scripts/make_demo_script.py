@@ -188,8 +188,8 @@ p('Open the portal as Sophie Durand.', size=9.5, color=MUTED)
 steps([
  ['1', 'Sophie · portal → Advisor tab', 'Show the summary and the five recommendations.',
   'Intelligence: 1,510 lines, €1,337/month out of bundle. Roaming outside Europe on Commercial → Directeur (about cost-neutral, 17 seats by amendment); 34 heavy Technicien users → Commercial (−€155/month, rather than +€3,023 for the whole package); 6 unused Directeur lines; rebalance 190 light Commercial seats at renewal; heavy Bureau users.'],
- ['2', 'Sophie · chat', '» Are our profiles still right for us? Where are we wasting money?', 'The fleet review card; the agent explains the most valuable change in its own words.'],
- ['3', 'Sophie · chat', '» Do the recommendation to move the heavy Technicien users to Commercial.', 'A change request is created for the 34 lines; it appears in Changes as "Awaiting Bouygues approval".'],
+ ['2', 'Sophie · chat', '» Are our profiles still right for us? Where are we wasting money?', 'The fleet review; the agent explains in its own words: about €553/month can be saved now (move only the heavy users to the right profile, suspend unused lines – not whole profiles), and €1,611/month more at renewal by moving 190 light Commercial users to Technicien.'],
+ ['3', 'Sophie · chat', '» Do the recommendation to move the heavy Technicien users to Commercial.', 'One change request "MACD – Change profile – 34 lines Technicien → Commercial (fleet advisor)" – only the 34 heavy users, not the 303 Technicien lines. It appears in Changes as "Awaiting Bouygues approval" and in the back-office list (Act 6).'],
  ['4', 'Sophie · chat', '» Order 1 Commercial line for Hugo Martin.', 'Intelligence – order check: Hugo Martin is "Technicien réseau terrain" in the company directory and already has a line. The agent asks: switch profile or place anyway? Answer "Use the Technicien profile instead".']])
 img(SH + 'portal_advisor_cards.png', 15, 'Portal – Fleet advisor')
 d.add_heading('Thomas prepares the account review', 3)
