@@ -163,7 +163,7 @@ uc('3', 'Seller: from meeting notes to profile quote', 'Bouygues Deal Agent in t
    [('h', 'Flow'), 'Paste the meeting notes → the agent creates the opportunity (stage, close date, amount, sites)',
     'Recommends profiles and line counts: Directeur 100 · Commercial 1,000 · Technicien 300 · Bureau 200 · Site Pro × 3 sites',
     'Builds the enterprise quote with standard ESM actions: sites as members, one quote group per profile with planned lines',
-    'Links fixed offers to the site Accès, reprices, runs the Bouygues checks', 'KPIs per profile, 12 % Technicien price adjustment → flagged for deal desk approval → submitted',
+    'Links fixed offers to the site Accès, reprices, runs the Bouygues checks', 'KPIs per profile, 12 % Technicien price adjustment → flagged for deal desk approval → submitted (quote In Review) → approved by the deal desk (quote Approved)',
     ('h', 'Why it matters'), 'Days of spreadsheet work become minutes, inside the rules'],
    ['raw_st_quote.png', '04_deal_agent_quote_panel.png'], ['Enterprise quote built by the agent from the profile templates', 'Deal Agent on the quote: KPIs and deal desk flag'])
 
@@ -212,7 +212,7 @@ table_slide('T', 'Order templates follow the framework contract', 'Customer-spec
 table_slide('P', 'How to play each persona', 'One admin login – the portal personas are opened from their contact, no extra passwords',
     ['Persona', 'Plays as', 'How to open', 'Where they work'],
     [['Thomas Martin – Account Executive', 'Admin user (Alex Morgan)', 'Enterprise Sales → Opportunities → "Bouygues – Demo opportunities" → Agentforce panel → Bouygues Deal Agent', 'Opportunities, Quotes (ESM screens)'],
-     ['Claire Moreau – Sales Manager (deal desk)', 'Admin user (Alex Morgan)', 'Same session – the quote flagged "Approval required" (Quotes → "Bouygues – Demo quotes")', 'Deal Agent deal desk review · Approval History → Approve'],
+     ['Claire Moreau – Sales Manager (deal desk)', 'Admin user (Alex Morgan)', 'Same session – the quote flagged "Approval required" (Quotes → "Bouygues – Demo quotes")', 'Deal Agent deal desk review → "Approve the deal with the comment …" (or Approval History → Approve)'],
      ['Sophie Durand – Customer Admin', 'Portal user (Partner Community)', 'Contacts → Sophie Durand → ▾ → Log in to Experience as User', 'Bouygues Pro portal + Assistant Bouygues Pro'],
      ['Marc Dubois – Deputy Customer Admin', 'Portal user (Partner Community)', 'Contacts → Marc Dubois → ▾ → Log in to Experience as User', 'Bouygues Pro portal'],
      ['Hélène Marchand (Groupe Altea) and the demo customer admins', 'Portal users (Partner Community)', 'Contacts → "Bouygues – Demo contacts" → admin → ▾ → Log in to Experience as User', 'Bouygues Pro portal (after the contract is activated)'],
@@ -225,7 +225,7 @@ persona('P1', 'Thomas Martin – Account Executive', 'Seller · Bouygues Deal Ag
     '14_seller_applies_amendment.png', 'Bouygues Deal Agent in the Agentforce panel on the ESM quote')
 persona('P2', 'Claire Moreau – Sales Manager', 'Deal desk · approves profile price adjustments with the profitability view',
     'Same admin session → Quotes → "Bouygues – Demo quotes" → the quote with "Approval required"',
-    ['Ask the Deal Agent: "Review this deal for the deal desk: should I approve the 12% price adjustment on Technicien?"', 'Rule: any profile price adjustment above 7 %, or an overall deal margin below 30 %, needs approval', 'The agent explains the risk, the highest safe price adjustment, the benchmark and the term trade', 'Approve in the quote Approval History; the seller then creates and activates the framework contract'],
+    ['Ask the Deal Agent: "Review this deal for the deal desk: should I approve the 12% price adjustment on Technicien?"', 'Rule: any profile price adjustment above 7 %, or an overall deal margin below 30 %, needs approval', 'The agent explains the risk, the highest safe price adjustment, the benchmark and the term trade', 'Ask the agent: "Approve the deal with the comment …" – the Approval Request is approved with the comment and the quote status moves to Approved; the seller then creates and activates the framework contract'],
     '04_deal_agent_quote_panel.png', 'KPIs and the deal desk flag on the quote')
 persona('P3', 'Sophie Durand – Customer Admin', 'Groupe Horizon · Bouygues Pro portal',
     'Contacts → Sophie Durand → ▾ → Log in to Experience as User',
@@ -288,7 +288,7 @@ uc('I2', 'Fleet advisor – what to change and why', 'Portal Advisor tab · Assi
 uc('I3', 'Order check and seller reasoning', 'Portal order check · Deal Agent: tender interpretation and deal desk review',
    [('h', 'Order check (portal / assistant)'), 'Hugo Martin is "Technicien réseau terrain" in the directory and already has a line: the order waits for confirmation',
     ('h', 'Deal Agent – customer email'), '"120 field engineers, 40 sales across Europe and sometimes the Middle East, board of 6, 3 offices, budget 7k" → Directeur 6, Commercial 55 (incl. 15 heavy data users), Technicien 105, Bureau 25, Site Pro × 3; asks how many travel outside Europe',
-    ('h', 'Deal Agent – deal desk'), 'Technicien price adjustment 12 % (margin 22.3 %, highest safe 14.5 %), deal margin 48.7 % vs accepted deals 54.4 %: approve, and ask 48 months to lift margin to 60.9 %'],
+    ('h', 'Deal Agent – deal desk'), 'Technicien price adjustment 12 % (margin 22.3 %, highest safe 14.5 %), deal margin 48.7 % vs accepted deals 54.4 %: approve, and ask 48 months to lift margin to 60.9 %', 'Claire decides in the chat: the agent records the approval (or rejection) on the real Approval Request with her comment – quote status Approved'],
    ['intel_portal_order_review.png'], ['Order check before the order is placed'])
 
 table_slide('I4', 'Where the intelligence comes from', 'Three things Bouygues already has – the agent reasons over them and never invents a number',
