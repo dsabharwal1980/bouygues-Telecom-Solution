@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>Bouygues – new quote, contract or case</customNotifTypeName>
+    <description>Bell notification when a quote (incl. amendment), framework contract or case is created.</description>
+    <desktop>true</desktop>
+    <masterLabel>Bouygues – new quote, contract or case</masterLabel>
+    <mobile>true</mobile>
+</CustomNotificationType>

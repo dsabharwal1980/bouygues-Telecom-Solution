@@ -264,6 +264,7 @@ uc('M3', 'Amendment: change the package of a profile', 'The customer decides wha
    [('h', 'Customer'), 'Change package: approved packages priced at the contract rate, seats in use and free (or ask the assistant – it asks the same question)',
     '"Keep their current package": existing lines stay as they are, only the free seats get the new package',
     '"Move them to the new package": existing lines move from the date Bouygues approves and keep their phone',
+    ('h', 'Bouygues'), 'The back office builds one amendment quote within a minute (free seats or all seats) – repeat requests are ignored',
     ('h', 'Contract'), 'Keep: old line keeps the seats in use, new line takes the free seats (same group and end date)', 'Move: old line end-dated on the switch date (history), new line for all seats',
     ('h', 'Lines (move)'), 'Back office approves one change request: each user gets the new plan from that date (same number, phone kept), old plan line closed',
     ('h', 'Automatically'), 'Order template rebuilt; new orders use the new package'],

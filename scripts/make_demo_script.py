@@ -61,7 +61,7 @@ def img(path, w=15.5, cap=None):
 t = d.add_paragraph(); r = t.add_run('Bouygues Telecom Entreprises'); r.font.size = Pt(12); r.font.color.rgb = MUTED
 t = d.add_paragraph(); r = t.add_run('Agentic quote-to-order on Salesforce ESM'); r.bold = True; r.font.size = Pt(24); r.font.color.rgb = NAVY
 t = d.add_paragraph(); r = t.add_run('Combined demo script – all personas, with what to click and what to type'); r.font.size = Pt(13)
-p('Org esm264 · version of 9 December 2026 · about 60 minutes (a 30-minute cut is given at the end)', size=10, color=MUTED, after=12)
+p('Org esm264 · version of 11 December 2026 · about 60 minutes (a 30-minute cut is given at the end)', size=10, color=MUTED, after=12)
 
 d.add_heading('The story in one paragraph', 2)
 p('Groupe Altea, a new enterprise customer, asks Bouygues for a mobile fleet and site connectivity. The seller builds a profile-based offer with the Bouygues Deal Agent, '
@@ -95,10 +95,51 @@ bullets(['Ten more customers are ready for the same journey (Appendix A): use on
          'Do not open the Groupe Horizon Account page during the demo (it shows a component that is not part of the story). Start from Opportunities.',
          'Agent answers with a record (opportunity, quote) show a clickable card: click it to open the record.'])
 
+# ---------- sample data used in the acts and appendix ----------
+import re as _re
+def _fit(title):
+    t=' '+title.lower()+' '
+    rules=[('Directeur','directeur|directrice|director| ceo | cfo | coo | cto |président|president|dg |pdg|general manager|vp |vice president|head of|chief'),
+           ('Commercial',"commercial|commerciale|sales|vente|account manager|business developer|ingénieur d'affaires|ingénieure d'affaires|key account|chargé d'affaires|chargée d'affaires|conseiller|conseillère|boutique|événementiel"),
+           ('Technicien','technicien|technicienne|technician|engineer|ingénieur|field|terrain|maintenance|installateur|réseau|network|support|chauffeur|livreur|mécanicien|chef de chantier|conducteur|biomédical|infirmi|consultant|logistique'),
+           ('Bureau','assistant|assistante|comptable|accountant|office|accueil|receptionist|réception|gouvernante|rh|hr |gestionnaire|administrati|secrétaire|analyste|exploitant')]
+    for p,rx in rules:
+        if _re.search('('+rx+')',t): return p
+    return '–'
+OPS=[('01','Orange'),('02','SFR'),('04','Free Mobile')]
+def _num(i,j): return f'06 39 98 {i:02d} {j:02d}'
+def _rio(i,j):
+    op,_=OPS[(i+j)%3]; body=f'{(i*7+j*13)%1000000:06d}'; key='ABCDEFGHJKLMNPQRSTUVWXYZ'[(i+j)%24]+'K'+str((i*j)%10)
+    return op+'E'+body+key
+def _tbl(header, rows, w):
+    t = d.add_table(rows=1, cols=len(header)); t.style = 'Table Grid'
+    for i, h in enumerate(header):
+        c = t.rows[0].cells[i]; c.text = ''; r = c.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(8.5); r.font.color.rgb = RGBColor(255, 255, 255); shade(c, '022C5F')
+    for row in rows:
+        cells = t.add_row().cells
+        for i, v in enumerate(row): cells[i].text = ''; r = cells[i].paragraphs[0].add_run(v); r.font.size = Pt(8.5)
+    widths(t, w); d.add_paragraph()
+
+ALT=[('Paul','Garnier','Technicien logistique','Technicien'),('Inès','Roussel','Technicienne de maintenance','Technicien'),('Camille','Henry','Assistante administrative','Bureau'),
+     ('Lina','Moreau','Responsable grands comptes – Sales','Commercial'),('Yanis','Lefort','Chargé d\'affaires','Commercial'),('Mathis','Perrot','Directeur logistique','Directeur'),
+     ('Zoé','Lemaire','Comptable','Bureau'),('Théo','Charpentier','Technicien entrepôt','Technicien')]
+def _alt(k): a,b,t,pf=ALT[k]; port=k%2==0; return (f'{a} {b}',t,pf,_num(10,k) if port else '', _rio(10,k) if port else '', OPS[(10+k)%3][1] if port else '')
+HZ=[('Jade','Mallet','Technicienne réseau','Technicien'),('Nathan','Collin','Business developer','Commercial'),('Léna','Picard','Office manager','Bureau'),('Sacha','Renaud','Technicien fibre','Technicien')]
+SUBH=['Subscriber','Job title','Profile','Mobile to port','RIO','Current operator']; SUBW=[3.0,3.6,2.2,2.9,2.9,2.8]
+def _subrows(rows): return [[n,t,pf,m or '— new number',r or '—',o or '—'] for n,t,pf,m,r,o in rows]
+def talk(text):
+    """Brief talk track for the act – orange box."""
+    t = d.add_table(rows=1, cols=1); c = t.rows[0].cells[0]; shade(c, 'FDF1E7'); c.text = ''
+    r = c.paragraphs[0].add_run('Talk track  '); r.bold = True; r.font.color.rgb = ORANGE; r.font.size = Pt(10)
+    r = c.paragraphs[0].add_run(text); r.italic = True; r.font.size = Pt(10)
+    widths(t, [17.4]); d.add_paragraph().paragraph_format.space_after = Pt(0)
+def data(title):
+    x = p(title, size=10, color=NAVY, after=2); x.runs[0].bold = True
+
 # ---------- Act 0 ----------
 d.add_page_break()
 d.add_heading('Act 0 – Design time: catalog, rules and templates (8 min)', 1)
-p('Talk track: "Everything the agents do is driven by the Bouygues catalog and its rules – one data model for sellers, customers and agents."', italic=True, color=MUTED)
+talk('"Everything the agents do is driven by the Bouygues catalog and its rules – one data model for sellers, customers and agents. Nothing is hard-coded in the agents: change the catalog or a rule and the seller, the portal and the agents all follow."')
 steps([
  ['1', 'Admin · App Launcher → Vlocity Product Designer → tab Catalogs → list view "Bouygues – Catalogs"', 'Open Mobile Offers → its sub-catalogs Plans, Plan with Device, Handsets; then Add On; then Enterprise Catalog → Fixe → Internet Pro, Voix Pro, Réseau Pro. Each catalog shows its description and products.', 'How Bouygues sells: SIM-only plans, plan + smartphone bundles, phones and options for mobile; Internet, voice and network offers per site for fixed.'],
  ['2', 'Same app → tab Products → list view "Bouygues – Mobile plans, phones, options"', 'Open "Forfait Pro 5G 100 Go + Smartphone" → STRUCTURE tab.', 'Bundle structure: the plan Forfait Pro 5G 100 Go, SIM card, mobile services, phone number, roaming, options group and "Choisissez votre smartphone" (handset choice).'],
@@ -130,6 +171,7 @@ widths(tw, [4.6, 5.6, 7.2]); d.add_paragraph()
 
 # ---------- Act 1 ----------
 d.add_heading('Act 1 – New customer Groupe Altea: from email to approved deal (15 min)', 1)
+talk('"Thomas has just met Groupe Altea. Watch the Deal Agent turn his meeting notes into an opportunity, recommend the right profile for each group of people – with the reason – build a standard ESM quote and check it against the Bouygues rules. Then Claire, on the deal desk, gets a reasoned recommendation, not just a margin figure. The agent proposes; Thomas and Claire decide."')
 d.add_heading('Thomas, seller · Enterprise Sales → Opportunities · Agentforce panel: Bouygues Deal Agent', 3)
 steps([
  ['1', 'Thomas · Enterprise Sales → tab Opportunities → list view "Bouygues – Demo opportunities" · Agentforce panel', '» Create an opportunity for Groupe Altea from my meeting notes: Groupe Altea, logistics group, 110 employees to equip, 36-month framework contract. 10 directors who travel to the US and Asia; 50 sales people on the road, heavy data, Samsung; 30 field technicians on warehouses, moderate data; 20 office staff SIM only. Three sites to connect: Lille, Nantes and Toulouse (VPN, guaranteed fibre internet, IP telephony). Budget about 3,500 euros per month. Decision by 31 January 2027.',
@@ -150,6 +192,7 @@ steps([
 
 # ---------- Act 2 ----------
 d.add_heading('Act 2 – Contract signed and activated; order templates appear by themselves (7 min)', 1)
+talk('"Signature is where the thread is usually lost between sales and delivery. Here the quote becomes a framework contract in one step, and the contract immediately drives what the customer can order: one order template per profile, with the contract price and the seats – nobody re-keys anything. The back office sees each new contract as a bell notification."')
 steps([
  ['1', 'Thomas · on the quote', '» The customer has signed. Create the framework contract from this quote and activate it.',
   'Framework contract created and activated: one contract group per profile (Directeur, Commercial, Technicien, Bureau, Site Pro) with the contracted lines, prices and price adjustments. Open the contract.'],
@@ -159,24 +202,30 @@ steps([
 
 # ---------- Act 3 ----------
 d.add_heading('Act 3 – Hélène orders in the Bouygues Pro portal (8 min)', 1)
+talk('"Now the customer side. Hélène, Altea’s telecom admin, orders lines herself – at her contract price, within her seats, keeping her people’s numbers with the RIO. Before anything is submitted the order check catches mistakes: wrong profile for the job title, a line that already exists, a bad RIO. The order flows into standard Order Management and the lines are active in under a minute."')
 p('Open the portal as Hélène Marchand (Contacts → Hélène Marchand → Log in to Experience as User).', size=9.5, color=MUTED)
+data('Data for this act – Groupe Altea subscribers (no warning expected; mobile numbers are from the 06 39 98 range reserved for fiction)')
+_tbl(SUBH, _subrows([_alt(k) for k in range(len(ALT))]), SUBW)
+P0,P1,P2=_alt(0),_alt(1),_alt(2)
 steps([
  ['1', 'Hélène · portal Overview / Profiles & prices', 'Show the profiles.', 'Her contract: profiles, benefits, contract price per line, seats used and left – straight from the framework contract.'],
- ['2', 'Hélène · Profiles → Technicien → Order lines', 'Add two subscribers (e.g. Paul Garnier, Inès Roussel; optional number to port + RIO, then Check) → Place order.',
-  'One Enterprise Order with one sub-order per subscriber, at the contract price, built from the customer order template. Before placing, the order check runs (job title, existing line, duplicates, RIO).'],
- ['3', 'Hélène · Orders tab', 'Follow the order.', 'Sub-orders submitted to Order Management automatically; lines active in about 8 minutes (show the Lines tab later).'],
- ['4', 'Hélène · Assistant Bouygues Pro (bottom left) or chat (bottom right)', '» Order 1 Bureau line for Camille Henry.', 'Same order from the assistant, with a card.']])
+ ['2', 'Hélène · Profiles → Technicien → Order lines', f'+ Add subscriber twice:\n• {P0[0]} – job "{P0[1]}" – mobile to port {P0[3]} – RIO {P0[4]} ({P0[5]}) → Check\n• {P1[0]} – job "{P1[1]}" – leave number and RIO empty (new number) → Check\n→ Place order.',
+  'Check shows "RIO valid: … can be ported from ' + P0[5] + ' (business line)" for ' + P0[0] + ' and "a new Bouygues number will be assigned" for ' + P1[0] + '. One Enterprise Order with one sub-order per subscriber, at the contract price, built from the customer order template. Before placing, the order check runs (job title, existing line, duplicates, RIO).'],
+ ['3', 'Hélène · Orders tab, then Lines tab', 'Follow the order.', 'Sub-orders submitted to Order Management automatically; ' + P0[0] + ' and ' + P1[0] + ' appear as active lines in about 40 seconds (the portal refreshes every 10 seconds).'],
+ ['4', 'Hélène · Assistant Bouygues Pro (bottom left) or chat (bottom right)', f'» Order 1 Bureau line for {P2[0]}, keeping her number {P2[3]} with RIO {P2[4]}.', 'Same order from the assistant, with a card (Bureau profile fits her job "' + P2[1] + '").']])
 
 # ---------- Act 4 ----------
 d.add_heading('Act 4 – The customer asks for a contract amendment (8 min)', 1)
+talk('"Contracts change during their life. When Hélène needs more lines than her contract allows, the agent tells her exactly how many are left and how many need an amendment – at the same price, same end date – and starts it. For a better package she decides whether existing lines move or stay; every change is dated and kept in the history, and the order template follows by itself. Each amendment quote raises a bell notification for Bouygues."')
 d.add_heading('4a · More seats', 3)
 steps([
  ['1', 'Hélène · chat (new conversation)', '» We need 40 more Technicien lines.', 'The agent checks the seats left and answers with the exact figures, e.g. "You have 28 Technicien line(s) left in contract … at €23.76/line/month. For 40 lines, 12 extra line(s) need a contract amendment at the same price, co-terminated with your contract … Shall I request the amendment for 12 line(s)?" Answer "Yes, please request it". (The numbers depend on the lines Hélène ordered in Act 3.)'],
- ['2', 'Thomas · amendment quote "Groupe Altea – Avenant contrat … (+N Technicien)"', '» The customer has signed this amendment. Apply it to the framework contract.', 'Contract line quantity updated with the extra lines (e.g. Technicien 30 → 42); the portal shows the new seats.']])
+ ['2', 'Thomas · amendment quote "Groupe Altea – Avenant contrat … (+N Technicien)"', '» The customer has signed this amendment. Apply it to the framework contract.', 'Contract line quantity updated with the extra lines (e.g. Technicien 30 → 42); the portal shows the new seats. Bouygues gets a bell notification for the amendment quote.'],
+ ['2b', 'Hélène · Profiles → Technicien → Order lines (optional)', '+ Add subscriber: ' + _alt(7)[0] + ' – job "' + _alt(7)[1] + '" – new number (leave number and RIO empty) → Place order.', 'The order is accepted against the new seats.']])
 d.add_heading('4b · A better package for a whole profile (content change)', 3)
 steps([
  ['3', 'Hélène · Profiles & prices → Technicien → Change package', 'Choose "Package Commercial", then what happens to the existing lines: "Keep their current package" (only the free seats get the new one) or "Move them to the new package" (from the date Bouygues approves; they keep their phone) → Request the change. Chat alternative: "Upgrade the Technicien package to Commercial" – the agent asks the same question.',
-  'The dialog shows the seats in use and free and the indicative price at her contract rate. An amendment quote is created for the free seats (keep) or for all seats (move).'],
+  'The dialog shows the seats in use and free and the indicative price at her contract rate. Confirmation: "Package change requested … Bouygues prepares the amendment quote now". Within a minute the back office has built one amendment quote (free seats for keep, all seats for move) – it appears under Changes as "Avenant contrat … (Technicien → Commercial)". Clicking again does not create a second one.'],
  ['4', 'Thomas · the amendment quote', '» The customer has signed this amendment. Apply it to the framework contract.',
   'Keep: the 50 Go contract line keeps the seats in use, a new 100 Go + Samsung line takes the free seats (same group, same end date); the profile still counts all seats. Move: the 50 Go line is end-dated on the switch date (history: who was on which package and until when), the new line takes all seats, and a change request "MACD – Change package – N lines Technicien" is created for the existing lines.'],
  ['4b', 'Back office · Cases → "Bouygues – Change requests to approve" (move only)', 'Open the "Change package" request → Approve change.',
@@ -186,7 +235,17 @@ steps([
 # ---------- Act 5 ----------
 d.add_page_break()
 d.add_heading('Act 5 – Run phase at Groupe Horizon: the agent advises (8 min)', 1)
+talk('"A year later, at Groupe Horizon with 1,500 lines. The advisor reads the contract, the lines and their real usage and tells Sophie where she is overpaying or under-served – in euros, with the action ready to request. The same intelligence serves Bouygues: Thomas gets an account review with upsell and retention signals. Rules do the maths, the agent explains and ranks."')
 p('Open the portal as Sophie Durand.', size=9.5, color=MUTED)
+data('Data for this act – order check at Groupe Horizon (step 4: warnings expected)')
+_tbl(['Type in the chat (or order in the portal)','What the order check says'],
+ [['Order 1 Commercial line for Hugo Martin','He is "Technicien réseau terrain" in the directory (fits Technicien) and already has a line → answer "Use the Technicien profile instead" or "Place it anyway"'],
+  ['Order 1 Technicien line for Emma Petit','She already has a line and is "Chargée d\'affaires grands comptes" (fits Commercial)'],
+  ['Order 1 Bureau line for Clara Benoit','She already has an active line'],
+  ['Order 1 Technicien line for Adam Fleury, number 06 39 98 21 01, RIO 03E123456ABC','RIO starting with 03 = already a Bouygues number: transfer the line instead of porting'],
+  ['Order 1 Bureau line for Manon Gilles, number 01 45 00 00 00, RIO 01E123456ABC','Not a French mobile number (must start with 06 or 07)']], [7.0,10.4])
+data('New Groupe Horizon subscribers that pass the check (optional, to contrast)')
+_tbl(SUBH, _subrows([(f'{a} {b}',t,pf,_num(20,k),_rio(20,k),OPS[(20+k)%3][1]) for k,(a,b,t,pf) in enumerate(HZ)]), SUBW)
 steps([
  ['1', 'Sophie · portal → Advisor tab', 'Show the summary and the five recommendations.',
   'Intelligence: 1,509 lines analysed (Lucie Legrand\'s line is left out: her suspension, prepared for Act 6, is shown under "In progress"), €1,337/month out of bundle. Roaming outside Europe on Commercial → Directeur (about cost-neutral, 17 seats by amendment); 34 heavy Technicien users → Commercial (−€155/month, rather than +€3,023 for the whole package); 6 unused Directeur lines; rebalance 190 light Commercial seats at renewal; heavy Bureau users.'],
@@ -226,8 +285,18 @@ p('Be transparent: the usage figures are sample data loaded for the demo. In pro
 
 # ---------- Act 6 ----------
 d.add_heading('Act 6 – Changes (MACD): the customer asks, the back office approves (6 min)', 1)
+talk('"Day-to-day changes stay simple for the customer and controlled for Bouygues: Marc requests a change in the portal, the back office is notified in the bell, approves with a comment, and a standard ESM change order from the existing assets does the rest. The customer sees the status and the reason throughout."')
+data('Data for this act – existing Groupe Horizon lines (search by mobile number: some names appear on more than one line)')
+_tbl(['Subscriber','Profile','Offer','Mobile number','Change to show'],
+ [['Lucie Legrand','Technicien','Forfait Pro 5G 50 Go + Smartphone','06 40 10 00 00','Suspend (prepared request 00001027)'],
+  ['Sarah Vincent','Bureau','Forfait Pro 5G 5 Go','06 60 10 00 00','Suspend, then Reactivate (step 1)'],
+  ['Isabelle Martin','Technicien','Forfait Pro 5G 50 Go + Google Pixel 10a','06 40 10 02 40','Replace device'],
+  ['Camille Laine','Commercial','Forfait Pro 5G 100 Go + Galaxy S26 EE','06 20 10 09 20','Change profile → Directeur'],
+  ['Valérie Leroux','Bureau','Forfait Pro 5G 5 Go','06 60 10 01 20','Disconnect'],
+  ['Olivier Lacroix','Directeur','Forfait Pro 5G Monde Idéal + iPhone 17 Pro','06 10 10 00 40','Replace device']], [3.0,2.2,5.2,2.8,4.2])
+p('Chat alternatives: "Suspend the line 06 60 10 00 00, Sarah Vincent is on leave" · "Replace the device of 06 40 10 02 40" · "Change the profile of 06 20 10 09 20 to Directeur".', size=9.5, italic=True, color=MUTED)
 steps([
- ['1', 'Marc · portal → Lines', 'Search a subscriber → Actions → Suspend (or Reactivate, Disconnect, Replace device, Change profile) → Send request.', 'A change request "MACD – Suspend – <name>" with the lines concerned; status "Awaiting Bouygues approval" in Changes.'],
+ ['1', 'Marc · portal → Lines', 'Search 06 60 10 00 00 (Sarah Vincent, Bureau) → Actions → Suspend → comment "On leave until March" → Send request. (Other changes: see the table above.)', 'A change request "MACD – Suspend – Sarah Vincent" with the lines concerned; status "Awaiting Bouygues approval" in Changes.'],
  ['2', 'Back office · Enterprise Sales → Cases → "Bouygues – Change requests to approve"', 'Open 00001027 – MACD – Suspend – Lucie Legrand (prepared) or the request Marc just created.',
   'Change request approval panel: customer, lines, checks (active contract, lines belong to the customer, line state, target-profile seats for a profile change, standard ESM change order).'],
  ['3', 'Back office · same panel', 'Comment "Approved – line suspended during leave" → Approve change.', 'The standard ESM change order runs (Asset to Quote → Suspend → Create Final Orders → Order Management). After about a minute the line is Suspended and the portal shows the request as Done.'],
@@ -236,6 +305,7 @@ img(SH + 'backoffice_approval.png', 15, 'Enterprise Sales – Change request app
 
 # ---------- wrap-up ----------
 d.add_heading('Close (2 min)', 1)
+talk('"One platform, one data model, agents that reason with the Bouygues rules – and people who stay in control."')
 bullets(['One platform and one data model: catalog, profiles, quote, contract, order, fulfilment and changes – no separate custom application.',
          'Agents that automate and agents that reason: the email to proposal, the deal desk counter-proposal, the fleet advisor and the order check show judgement; people decide.',
          'Rules everywhere: catalog relationships, Bouygues pricing guardrails, contract seats and back-office approval apply to people and agents alike.',
@@ -258,6 +328,7 @@ import json as _json
 CS = _json.load(open('/workspace/Atlas/build/docs/demo_customers.json'))
 d.add_page_break()
 d.add_heading('Appendix A – Ten more demo customers', 1)
+p('Appendices: A – ten more demo customers (A.1 meeting notes to paste, A.2 portal logins and reset) · B – number portability and the RIO (B.0), sample subscribers for the ten customers (B.1). Use the navigation pane / PDF bookmarks to jump between headings.', size=9.5, color=MUTED)
 p('Each customer is ready for the full journey of Acts 1–4 (and Act 6 once it has lines): business account, billing account "<name> – Facturation", two or three office sites with addresses, '
   'the telecom admin and a deputy, and an employee directory with job titles (used by the order check). No opportunity, quote or contract yet. '
   'To run the journey with one of them, replace "Groupe Altea" by the customer name in the prompts of Acts 1–4 and paste its meeting notes below in step 1.', size=10)
@@ -267,7 +338,7 @@ for i, h in enumerate(['Customer', 'Industry · people', 'Sites', 'Telecom admin
 for c in CS:
     pr = c['profiles']; w, hv = c['world'], c['heavy']
     exp = f"Directeur {pr['Directeur'] + w if w else pr['Directeur']}, Commercial ~{pr['Commercial'] + hv}, Technicien ~{pr['Technicien'] - hv if hv <= pr['Technicien'] else pr['Technicien']}, Bureau {pr['Bureau']}, Site Pro × {len(c['sites'])}"
-    login = f"{c['admin'][0]} {c['admin'][1]} – {'yes' if c['portal'] else 'not yet (see A.3)'}"
+    login = f"{c['admin'][0]} {c['admin'][1]} – {'yes' if c['portal'] else 'not yet (see A.2)'}"
     row = [c['name'], f"{c['industry']} · {c['employees']}", ', '.join(x[0] for x in c['sites']), login, exp]
     cells = ta.add_row().cells
     for i, v in enumerate(row): cells[i].text = ''; r = cells[i].paragraphs[0].add_run(v); r.font.size = Pt(8.5)
@@ -277,46 +348,12 @@ d.add_heading('A.1 Meeting notes to paste (Act 1, step 1)', 2)
 for c in CS:
     p(c['name'], bold_lead=None, size=10.5, color=NAVY, after=1).runs[0].bold = True
     say(f"Create an opportunity for {c['name']} from my meeting notes: {c['notes']}")
-d.add_heading('A.2 Sample subscribers for portal orders (Act 3) and the order check', 2)
-p('Directory contacts per customer (name – job title). Ordering one of them on a profile that does not match the job title triggers the order check.', size=10)
-td = d.add_table(rows=1, cols=2); td.style = 'Table Grid'
-for i, h in enumerate(['Customer', 'Directory (name – job title)']):
-    c = td.rows[0].cells[i]; c.text = ''; r = c.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(8.5); r.font.color.rgb = RGBColor(255, 255, 255); shade(c, '022C5F')
-for c in CS:
-    cells = td.add_row().cells
-    for i, v in enumerate([c['name'], '; '.join(f"{a} {b} – {t}" for a, b, t in c['directory'])]): cells[i].text = ''; r = cells[i].paragraphs[0].add_run(v); r.font.size = Pt(8.5)
-widths(td, [3.6, 13.8]); d.add_paragraph()
-p('Example: as the Groupe Méridien admin, "Order 1 Bureau line for Lucas Fabre" – the agent notices he is a "Chauffeur livreur" (Technicien profile).', size=9.5, italic=True, color=MUTED)
-d.add_heading('A.3 Portal logins, licences and reset', 2)
+d.add_heading('A.2 Portal logins, licences and reset', 2)
 bullets(['Portal logins exist for the admins of Groupe Méridien, Atelier Navarre, Clinéa Santé, Batiloire Construction, Verdance Énergie and Hôtels Riviera Azur. Open them like Hélène: Contacts → <admin> → ▾ → Log in to Experience as User.',
          'TransAlpes Logistique, Banque Solidaire du Nord, Agrinova Coopérative and Numéria Services are ready for the seller journey (Acts 1–2). The org has portal licences for 10 customer admins in total and they are all assigned; to give one of these customers a portal login, ask MeshMesh to reset a customer you have finished with and move its login.',
          'Reset after a run (ask MeshMesh): the customer\'s opportunity, quotes, contract, orders, lines, change requests and customer templates are removed; sites, billing account, contacts and the portal login stay, so the customer can be used again.',
          'Deputy admins (second contact of each customer) have no portal login; they are there for the story and for change requests in the back office.'])
 
-# ---------- appendix B: sample subscribers, numbers, RIO ----------
-import re as _re
-def _fit(title):
-    t=' '+title.lower()+' '
-    rules=[('Directeur','directeur|directrice|director| ceo | cfo | coo | cto |président|president|dg |pdg|general manager|vp |vice president|head of|chief'),
-           ('Commercial',"commercial|commerciale|sales|vente|account manager|business developer|ingénieur d'affaires|ingénieure d'affaires|key account|chargé d'affaires|chargée d'affaires|conseiller|conseillère|boutique|événementiel"),
-           ('Technicien','technicien|technicienne|technician|engineer|ingénieur|field|terrain|maintenance|installateur|réseau|network|support|chauffeur|livreur|mécanicien|chef de chantier|conducteur|biomédical|infirmi|consultant|logistique'),
-           ('Bureau','assistant|assistante|comptable|accountant|office|accueil|receptionist|réception|gouvernante|rh|hr |gestionnaire|administrati|secrétaire|analyste|exploitant')]
-    for p,rx in rules:
-        if _re.search('('+rx+')',t): return p
-    return '–'
-OPS=[('01','Orange'),('02','SFR'),('04','Free Mobile')]
-def _num(i,j): return f'06 39 98 {i:02d} {j:02d}'
-def _rio(i,j):
-    op,_=OPS[(i+j)%3]; body=f'{(i*7+j*13)%1000000:06d}'; key='ABCDEFGHJKLMNPQRSTUVWXYZ'[(i+j)%24]+'K'+str((i*j)%10)
-    return op+'E'+body+key
-def _tbl(header, rows, w):
-    t = d.add_table(rows=1, cols=len(header)); t.style = 'Table Grid'
-    for i, h in enumerate(header):
-        c = t.rows[0].cells[i]; c.text = ''; r = c.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(8.5); r.font.color.rgb = RGBColor(255, 255, 255); shade(c, '022C5F')
-    for row in rows:
-        cells = t.add_row().cells
-        for i, v in enumerate(row): cells[i].text = ''; r = cells[i].paragraphs[0].add_run(v); r.font.size = Pt(8.5)
-    widths(t, w); d.add_paragraph()
 d.add_page_break()
 d.add_heading('Appendix B – Sample subscribers, mobile numbers and RIO codes', 1)
 p('Use these when ordering lines in the portal (Profiles & prices → profile → Order lines → + Add subscriber) or in the chat. '
@@ -342,45 +379,13 @@ _tbl(['What you enter, then click Check','Message shown'], [
     ['A RIO starting with 03','This number is already with Bouygues Telecom: no portability needed, transfer the line instead.'],
     ['A valid number and RIO','RIO valid: 06 39 98 … can be ported from SFR (business line). Porting takes 3 working days after activation.'],
 ], [5.2,10.8])
-d.add_heading('B.1 Groupe Altea (Act 3) – new subscribers, no warning expected', 2)
-alt=[('Paul','Garnier','Technicien logistique','Technicien'),('Inès','Roussel','Technicienne de maintenance','Technicien'),('Camille','Henry','Assistante administrative','Bureau'),
-     ('Lina','Moreau','Responsable grands comptes – Sales','Commercial'),('Yanis','Lefort','Chargé d\'affaires','Commercial'),('Mathis','Perrot','Directeur logistique','Directeur'),
-     ('Zoé','Lemaire','Comptable','Bureau'),('Théo','Charpentier','Technicien entrepôt','Technicien')]
-rows=[]
-for k,(a,b,t,pf) in enumerate(alt):
-    port = k % 2 == 0
-    rows.append([f'{a} {b}', t, pf, _num(10,k) if port else '— (new number)', _rio(10,k) if port else '—', OPS[(10+k)%3][1] if port else '—'])
-_tbl(['First and last name','Job title','Profile to use','Mobile to port','RIO','Current operator'], rows, [3.0,3.6,2.2,2.9,2.8,2.4])
-p('Example in the chat: "Order 2 Technicien lines for Paul Garnier and Inès Roussel" · "Check RIO ' + _rio(10,0) + ' for ' + _num(10,0).replace(' ','') + '".', size=9.5, italic=True, color=MUTED)
-d.add_heading('B.2 Groupe Horizon (Acts 5–6)', 2)
-p('New subscribers (no warning expected):', bold_lead=None, size=10)
-hz=[('Jade','Mallet','Technicienne réseau','Technicien'),('Nathan','Collin','Business developer','Commercial'),('Léna','Picard','Office manager','Bureau'),('Sacha','Renaud','Technicien fibre','Technicien')]
-_tbl(['First and last name','Job title','Profile to use','Mobile to port','RIO','Current operator'],
-     [[f'{a} {b}', t, pf, _num(20,k), _rio(20,k), OPS[(20+k)%3][1]] for k,(a,b,t,pf) in enumerate(hz)], [3.0,3.6,2.2,2.9,2.8,2.4])
-p('Order check examples (warnings expected):', size=10)
-_tbl(['What to order','What the order check says'],
- [['1 Commercial line for Hugo Martin','He is "Technicien réseau terrain" in the directory (fits Technicien) and already has a line → "Use the Technicien profile instead" or "Place it anyway"'],
-  ['1 Technicien line for Emma Petit','She already has a line and is "Chargée d\'affaires grands comptes" (fits Commercial)'],
-  ['1 Bureau line for Clara Benoit','She already has an active line'],
-  ['Line for Adam Fleury, number 06 39 98 21 01, RIO 03E123456ABC','RIO starting with 03 = already a Bouygues number: transfer the line instead of porting'],
-  ['Line for Manon Gilles, number 01 45 00 00 00, RIO 01E123456ABC','Not a French mobile number (must start with 06 or 07)'],
-  ['Line for Noah Lacroix, number 06 39 98 21 02, RIO 02P12345','RIO not valid: it must have 12 characters']], [6.0,11.4])
-p('Existing Groupe Horizon lines for change requests (Act 6) – use the mobile number, as some names appear on more than one line:', size=10)
-_tbl(['Subscriber','Profile','Offer','Mobile number','Change to show'],
- [['Lucie Legrand','Technicien','Forfait Pro 5G 50 Go + Smartphone','06 40 10 00 00','Suspend (prepared request 00001027)'],
-  ['Isabelle Martin','Technicien','Forfait Pro 5G 50 Go + Google Pixel 10a','06 40 10 02 40','Replace device'],
-  ['Camille Laine','Commercial','Forfait Pro 5G 100 Go + Galaxy S26 EE','06 20 10 09 20','Change profile → Directeur'],
-  ['Sarah Vincent','Bureau','Forfait Pro 5G 5 Go','06 60 10 00 00','Suspend, then Reactivate'],
-  ['Valérie Leroux','Bureau','Forfait Pro 5G 5 Go','06 60 10 01 20','Disconnect'],
-  ['Olivier Lacroix','Directeur','Forfait Pro 5G Monde Idéal + iPhone 17 Pro','06 10 10 00 40','Replace device']], [3.0,2.2,5.2,2.8,4.2])
-p('Chat examples: "Suspend the line 06 60 10 00 00, Sarah Vincent is on leave" · "Replace the device of 06 40 10 02 40" · "Change the profile of 06 20 10 09 20 to Directeur".', size=9.5, italic=True, color=MUTED)
-d.add_heading('B.3 Ten demo customers – directory employees with sample numbers', 2)
-p('Ordering a person on the profile that fits their job title passes the order check; ordering them on another profile shows the warning (good for the intelligence demo).', size=10)
+p('The Groupe Altea and Groupe Horizon subscribers, numbers and RIO codes are in the acts themselves (Act 3, Act 5 step 4, Act 6).', size=10, italic=True, color=MUTED)
+d.add_heading('B.1 Ten demo customers – directory employees with sample numbers', 2)
+p('Ordering a person on the profile that fits their job title passes the order check; ordering them on another profile shows the warning. One table, sorted by customer.', size=10)
+_rows=[]
 for ci, c in enumerate(CS):
-    p(c['name'], size=10.5, color=NAVY, after=1).runs[0].bold = True
-    rows=[]
     for k,(a,b,t) in enumerate(c['directory']):
-        rows.append([f'{a} {b}', t, _fit(t), _num(30+ci,k), _rio(30+ci,k), OPS[(30+ci+k)%3][1]])
-    _tbl(['First and last name','Job title (directory)','Profile that fits','Mobile to port','RIO','Current operator'], rows, [3.0,3.8,2.2,2.9,2.8,2.2])
-
+        _rows.append([c['name'] if k==0 else '', f'{a} {b}', t, _fit(t), _num(30+ci,k), _rio(30+ci,k)])
+p('Current operator = first two digits of the RIO: 01 Orange, 02 SFR, 04 Free Mobile.', size=9.5, color=MUTED)
+_tbl(['Customer','Subscriber','Job title (directory)','Profile that fits','Mobile to port','RIO'], _rows, [2.8,2.8,3.6,2.2,2.9,3.1])
 d.save(OUT); print('saved', OUT)
