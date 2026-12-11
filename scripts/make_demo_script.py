@@ -136,6 +136,8 @@ def talk(text):
 def data(title):
     x = p(title, size=10, color=NAVY, after=2); x.runs[0].bold = True
 
+OPP = 'Groupe Altea – Mobile & Fixed Fleet 2027'; Q1 = OPP; CN = '00000109'
+AMD1 = f'Groupe Altea – Avenant contrat {CN} (+12 Technicien)'; AMD2 = f'Groupe Altea – Avenant contrat {CN} (Technicien → Commercial)'
 # ---------- Act 0 ----------
 d.add_page_break()
 d.add_heading('Act 0 – Design time: catalog, rules and templates (8 min)', 1)
@@ -183,29 +185,32 @@ _tbl(['Rule','What it says','Where you see it'], [
  ['Profile margin floor: 20 %','At the deal desk no profile should fall below a 20 % margin; the agent computes the highest safe price adjustment per profile and, if needed, a counter-proposal (e.g. keep the price with a longer commitment).','Step 7 – deal desk review'],
 ], [3.4,9.0,5.0])
 p('Tip (optional, to show a rule firing): add a second Box Pro Fibre on the Lille site, or set a "+ Smartphone" plan to no commitment, then re-run step 4 – the check returns the BYTP-001 / BYTP-002 message; undo it before continuing. Thresholds are illustrative demo values that Bouygues can change.', size=9.5, italic=True, color=MUTED)
+data('Names to copy into the agent window (the agent finds the record by its name – always paste the full name with the quotes)')
+_tbl(['Record','Exact name'], [['Opportunity (step 1)', OPP], ['Quote (step 3 onwards, Acts 1–2)', Q1], ['Amendment quote – more seats (Act 4a)', AMD1], ['Amendment quote – package change (Act 4b)', AMD2]], [5.4,12.0])
+p(f'The steps below already contain these names – copy the whole "Type:" text. The contract number ({CN}) is the one in the prepared org; after a reset and a new Act 2 it changes: take the number from the quote name in the bell notification or the Changes tab.', size=9.5, italic=True, color=MUTED)
 d.add_heading('Thomas, seller · Enterprise Sales → Opportunities · Agentforce panel: Bouygues Deal Agent', 3)
 steps([
- ['1', 'Thomas · Enterprise Sales → tab Opportunities → list view "Bouygues – Demo opportunities" · Agentforce panel', '» Create an opportunity for Groupe Altea from my meeting notes: Groupe Altea, logistics group, 110 employees to equip, 36-month framework contract. 10 directors who travel to the US and Asia; 50 sales people on the road, heavy data, Samsung; 30 field technicians on warehouses, moderate data; 20 office staff SIM only. Three sites to connect: Lille, Nantes and Toulouse (VPN, guaranteed fibre internet, IP telephony). Budget about 3,500 euros per month. Decision by 31 January 2027.',
+ ['1', 'Thomas · Enterprise Sales → tab Opportunities → list view "Bouygues – Demo opportunities" · Agentforce panel', f'» Create an opportunity named "{OPP}" for Groupe Altea from my meeting notes:' + ' Groupe Altea, logistics group, 110 employees to equip, 36-month framework contract. 10 directors who travel to the US and Asia; 50 sales people on the road, heavy data, Samsung; 30 field technicians on warehouses, moderate data; 20 office staff SIM only. Three sites to connect: Lille, Nantes and Toulouse (VPN, guaranteed fibre internet, IP telephony). Budget about 3,500 euros per month. Decision by 31 January 2027.',
   'The opportunity "Groupe Altea – … 2027" is created (stage Qualification, close date, amount) and shown as a card. Click it.'],
- ['2', 'Thomas · on the opportunity', '» Recommend the profiles for this opportunity and explain why.',
+ ['2', 'Thomas · on the opportunity', f'» Recommend the profiles for the opportunity "{OPP}" and explain why.',
   'Intelligence: the agent maps the people to profiles with a reason for each (travel outside Europe → Directeur/Monde, heavy data → Commercial), adds a Site Pro per site, the list price, the price adjustment the budget implies and what to clarify.'],
- ['3', 'Thomas', '» Yes, build the quote: Directeur 10 lines, Commercial 50, Technicien 30, Bureau 20, and Profil Site Pro on Lille, Nantes and Toulouse.',
+ ['3', 'Thomas', f'» Yes, build the quote "{Q1}" for the opportunity "{OPP}": Directeur 10 lines, Commercial 50, Technicien 30, Bureau 20, and Profil Site Pro on Lille, Nantes and Toulouse.',
   'ESM quote with the sites, one quote group per profile with its slots, fixed offers on each site linked to the Accès, repriced. If the agent pauses: "Continue." Click the quote card.'],
- ['4', 'Thomas · on the quote', '» Check this quote against the Bouygues rules.', '"No issue: the quote follows the Bouygues rules."'],
- ['5', 'Thomas', '» Give me the KPIs, then apply a 12% price adjustment on the Technicien profile.', 'The agent confirms "Profile price adjustment of 12 % applied to the Technicien monthly plan price (Technicien lines only)" and shows margin, ARPU and contract value per profile (Site Pro in sites). Approval: "required because the Technicien price adjustment of 12 % is above the 7 % seller authority" – the overall margin stays above 30 %.'],
- ['6', 'Thomas', '» Submit it for deal desk approval: Altea has a competing offer on field technicians.', 'The quote goes to the deal desk (approval process).']])
+ ['4', 'Thomas · on the quote', f'» Check the quote "{Q1}" against the Bouygues rules.', '"No issue: the quote follows the Bouygues rules."'],
+ ['5', 'Thomas', f'» Give me the KPIs of the quote "{Q1}", then apply a 12% price adjustment on the Technicien profile.', 'The agent confirms "Profile price adjustment of 12 % applied to the Technicien monthly plan price (Technicien lines only)" and shows margin, ARPU and contract value per profile (Site Pro in sites). Approval: "required because the Technicien price adjustment of 12 % is above the 7 % seller authority" – the overall margin stays above 30 %.'],
+ ['6', 'Thomas', f'» Submit the quote "{Q1}" for deal desk approval: Altea has a competing offer on field technicians.', 'The quote goes to the deal desk (approval process).']])
 d.add_heading('Claire, deal desk · same quote · Bouygues Deal Agent', 3)
 steps([
- ['7', 'Claire · on the quote', '» Review this deal for the deal desk: should I approve the 12% price adjustment on Technicien?',
+ ['7', 'Claire · on the quote', f'» Review the quote "{Q1}" for the deal desk: should I approve the 12% price adjustment on Technicien?',
   'Intelligence: margin per profile against the guardrails, the highest safe price adjustment per profile, a benchmark with accepted deals, and a recommendation – approve, counter, or keep the price with a longer commitment – explained in a few sentences.'],
- ['8', 'Claire · Deal Agent on the quote (or quote → Approval History → Approve)', '» Approve the deal with the comment "Approved – technician competitor price confirmed".', 'The agent records the decision on the real Approval Request: the request shows Approved with the comment in the approval history, and the quote status moves to Approved (BYTP Approval Status: Approved). "Reject it, margin too low" works the same way (a comment is required).'],
- ['9', 'Thomas', '» Generate the customer proposal.', 'Proposal PDF attached to the quote.']])
+ ['8', 'Claire · Deal Agent on the quote (or quote → Approval History → Approve)', f'» Approve the quote "{Q1}" with the comment "Approved – technician competitor price confirmed".', 'The agent records the decision on the real Approval Request: the request shows Approved with the comment in the approval history, and the quote status moves to Approved (BYTP Approval Status: Approved). "Reject it, margin too low" works the same way (a comment is required).'],
+ ['9', 'Thomas', f'» Generate the customer proposal for the quote "{Q1}".', 'Proposal PDF attached to the quote.']])
 
 # ---------- Act 2 ----------
 d.add_heading('Act 2 – Contract signed and activated; order templates appear by themselves (7 min)', 1)
 talk('"Signature is where the thread is usually lost between sales and delivery. Here the quote becomes a framework contract in one step, and the contract immediately drives what the customer can order: one order template per profile, with the contract price and the seats – nobody re-keys anything. The back office sees each new contract as a bell notification."')
 steps([
- ['1', 'Thomas · on the quote', '» The customer has signed. Create the framework contract from this quote and activate it.',
+ ['1', 'Thomas · on the quote', f'» The customer has signed the quote "{Q1}". Create the framework contract from this quote and activate it.',
   'Framework contract created and activated: one contract group per profile (Directeur, Commercial, Technicien, Bureau, Site Pro) with the contracted lines, prices and price adjustments. Open the contract.'],
  ['2', 'Admin · App Launcher → Contracts → list view "Bouygues – Framework contracts" → contract → related lists Contract Groups / Contract Line Items', 'Show the Technicien line (30 seats, contract price €23.76 = 12 % below list).', 'The contract is the source of truth for the portal: seats per profile and contract price.'],
  ['3', 'Enterprise Sales → tab Sales Config Templates → "Templates – Bouygues Profiles" (1–2 minutes after activation)', 'Search "Groupe Altea".', 'Four customer order templates "Groupe Altea – Profil … (commande)", Approved, tagged with the customer and "Contrat <n°>", linked to the contract lines. Built with standard ESM actions (Create Cart, Apply Template, Save Template).'],
@@ -231,17 +236,28 @@ talk('"Contracts change during their life. When Hélène needs more lines than h
 d.add_heading('4a · More seats', 3)
 steps([
  ['1', 'Hélène · chat (new conversation)', '» We need 40 more Technicien lines.', 'The agent checks the seats left and answers with the exact figures, e.g. "You have 28 Technicien line(s) left in contract … at €23.76/line/month. For 40 lines, 12 extra line(s) need a contract amendment at the same price, co-terminated with your contract … Shall I request the amendment for 12 line(s)?" Answer "Yes, please request it". (The numbers depend on the lines Hélène ordered in Act 3.)'],
- ['2', 'Thomas · amendment quote "Groupe Altea – Avenant contrat … (+N Technicien)"', '» The customer has signed this amendment. Apply it to the framework contract.', 'Contract line quantity updated with the extra lines (e.g. Technicien 30 → 42); the portal shows the new seats. Bouygues gets a bell notification for the amendment quote.'],
+ ['2', 'Thomas · Agentforce panel (any page)', f'» The customer has signed the amendment quote "{AMD1}". Apply it to the framework contract.', 'Contract line quantity updated with the extra lines (e.g. Technicien 30 → 42); the portal shows the new seats. Bouygues gets a bell notification for the amendment quote.'],
  ['2b', 'Hélène · Profiles → Technicien → Order lines (optional)', '+ Add subscriber: ' + _alt(7)[0] + ' – job "' + _alt(7)[1] + '" – new number (leave number and RIO empty) → Place order.', 'The order is accepted against the new seats.']])
 d.add_heading('4b · A better package for a whole profile (content change)', 3)
 steps([
  ['3', 'Hélène · Profiles & prices → Technicien → Change package', 'Choose "Package Commercial", then what happens to the existing lines: "Keep their current package" (only the free seats get the new one) or "Move them to the new package" (from the date Bouygues approves; they keep their phone) → Request the change. Chat alternative: "Upgrade the Technicien package to Commercial" – the agent asks the same question.',
   'The dialog shows the seats in use and free and the indicative price at her contract rate. Confirmation: "Package change requested … Bouygues prepares the amendment quote now". Within a minute the back office has built one amendment quote (free seats for keep, all seats for move) – it appears under Changes as "Avenant contrat … (Technicien → Commercial)". Clicking again does not create a second one.'],
- ['4', 'Thomas · the amendment quote', '» The customer has signed this amendment. Apply it to the framework contract.',
-  'Keep: the 50 Go contract line keeps the seats in use, a new 100 Go + Samsung line takes the free seats (same group, same end date); the profile still counts all seats. Move: the 50 Go line is end-dated on the switch date (history: who was on which package and until when), the new line takes all seats, and a change request "MACD – Change package – N lines Technicien" is created for the existing lines.'],
+ ['4', 'Thomas · Agentforce panel (any page)', f'» The customer has signed the amendment quote "{AMD2}". Apply it to the framework contract.',
+  'Keep: the 50 Go contract line keeps the seats in use, a new Forfait Pro 5G 100 Go + Smartphone line takes the free seats (same group, same end date); the profile still counts all seats. Move: the 50 Go line is end-dated on the switch date (history: who was on which package and until when), the new line takes all seats, and a change request "MACD – Change package – N lines Technicien" is created for the existing lines.'],
  ['4b', 'Back office · Cases → "Bouygues – Change requests to approve" (move only)', 'Open the "Change package" request → Approve change.',
   'Each existing line gets a SIM-only 100 Go plan line from the approval date (same subscriber and number, phone kept), and the old 50 Go line is disconnected – the asset history shows the old plan until that date and the new one from it.'],
  ['5', 'Sales Config Templates (1–2 minutes later)', 'Filter on "Groupe Altea – Profil Technicien".', 'The order template is rebuilt with the new bundle; the previous version is Obsolete. New portal orders get the new package.']])
+
+data('4b – what happens with each choice (Groupe Altea today: Technicien 42 seats, 2 in use – Paul Garnier, Inès Roussel – 40 free)')
+_tbl(['','"Keep their current package"','"Move them to the new package"'], [
+ ['Amendment quote (step 3)', f'1 quote, 40 × Forfait Pro 5G 100 Go + Smartphone (free seats only): "{AMD2}"', f'1 quote, 42 × Forfait Pro 5G 100 Go + Smartphone (all seats), same name'],
+ ['Contract after step 4', 'Forfait Pro 5G 50 Go + Smartphone: 42 → 2 seats (still active). New line Forfait Pro 5G 100 Go + Smartphone: 40 seats from today, same end date, linked to the old line. Profile still 42 seats.', 'Forfait Pro 5G 50 Go + Smartphone end-dated today (kept for history). New 100 Go + Smartphone line: 42 seats, same end date.'],
+ ['Existing lines (Paul, Inès)', 'Unchanged: same plan, phone and price until the end of the contract.', 'Change request "MACD – Change package – 2 lines Technicien" → step 4b: back office approves → SIM-only 100 Go plan from the approval date, same number and phone; old plan disconnected (asset history shows both).'],
+ ['Back office approval (step 4b)', 'Not needed – skip 4b.', 'Needed.'],
+ ['Order template (step 5)', 'Rebuilt with 100 Go + Smartphone: every new Technicien line gets the new package.', 'Same.'],
+ ['Bell notifications', 'Amendment quote created.', 'Amendment quote created + change request to approve.'],
+], [3.4,7.0,7.0])
+p('Talk track for "Keep": "The customer chose. Lines in use keep their package until the end of the contract, every new line gets the better package at the contracted price – one amendment, no line-by-line approval, and the history stays on the contract."', size=9.5, italic=True, color=MUTED)
 
 # ---------- Act 5 ----------
 d.add_page_break()
@@ -330,6 +346,7 @@ bullets(['Agent pauses in a multi-step task: type "Continue."',
          'Agentforce panel does not show the agent: panel header ▾ → Bouygues Deal Agent → Select.',
          'Portal chat reopens an earlier conversation (or one from another customer tested in the same browser): ⋮ → End chat → New Conversation. Use a new conversation after any change to the assistant.',
          'Portal chat says it cannot identify your company: reload the portal page and open the chat again (the logged-in customer is passed to the chat when the page loads).',
+         'ESM quote screen shows "TypeError: Cannot read properties of undefined (reading \'0\')" or Preview Cart keeps spinning when adding products by hand: this is a Vlocity package issue in the org (the cart summary asks for a field the org does not have: vlocity_cmt__EffQuoteTotHighPrcs__c) – it affects every Enterprise Quote, not the Bouygues data. The demo does not depend on it: quotes are built by the Deal Agent and orders come from the portal. Avoid adding products manually in the ESM cart during the demo; a Salesforce case is needed to fix it.',
          'Advisor still shows a recommendation you just requested: click Refresh on the Advisor tab – requests in progress are listed separately and not recommended again.'])
 d.add_heading('After the demo', 2)
 p('Groupe Altea (and any customer of Appendix A) can be reset – opportunity, quotes, contract, orders, lines, change requests and customer templates – to run the live flow again. Groupe Horizon keeps its contract, fleet, usage data and the prepared request 00001027; only what a run created is removed (change requests, change orders, new lines, change quotes), so Act 5 and Act 6 show the same figures again. Ask MeshMesh for the reset.')
