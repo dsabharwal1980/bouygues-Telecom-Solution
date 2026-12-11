@@ -56,6 +56,8 @@ public with sharing class BYTP_CatalogRules {
         Map<String, QuoteLineItem> sample = new Map<String, QuoteLineItem>();
         for (QuoteLineItem l : lines) {
             if (!active(l) || l.vlocity_cmt__ParentItemId__c != null || !maxByProduct.containsKey(l.Product2Id)) continue;
+            // lines staged in the ESM working cart have no location yet (it is assigned when they move to the quote): nothing to compare per site
+            if (l.vlocity_cmt__QuoteMemberId__c == null) continue;
             String k = l.Product2Id + '|' + l.vlocity_cmt__QuoteMemberId__c;
             count.put(k, (count.containsKey(k) ? count.get(k) : 0) + (l.Quantity == null ? 1 : l.Quantity));
             sample.put(k, l);
@@ -64,7 +66,7 @@ public with sharing class BYTP_CatalogRules {
             QuoteLineItem l = sample.get(k);
             Decimal mx = maxByProduct.get(l.Product2Id);
             if (count.get(k) > mx) {
-                String site = l.vlocity_cmt__QuoteMemberId__r != null ? l.vlocity_cmt__QuoteMemberId__r.Name : 'this quote';
+                String site = l.vlocity_cmt__QuoteMemberId__r != null ? l.vlocity_cmt__QuoteMemberId__r.Name : 'this site';
                 out.add(msg('BYTP-001', l.Product2.Name + ' can be ordered only ' + mx.intValue() + ' time(s) per site (' + site + '). Remove the duplicate.', l.Id));
             }
         }

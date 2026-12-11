@@ -68,6 +68,15 @@ private class BYTP_CatalogRulesTest {
         Test.stopTest();
     }
 
+    @IsTest static void workingCartLinesWithoutLocationAreNotDuplicates() {
+        Map<String, Product2> p = prods();
+        Quote q = newQuote();
+        insert new List<QuoteLineItem>{ qli(q.Id, p.get('BYTP_T_VPN'), 1, null), qli(q.Id, p.get('BYTP_T_VPN'), 1, null) };
+        Test.startTest();
+        System.assert(!codes(BYTP_CatalogRules.validate(q.Id)).contains('BYTP-001'), 'staged lines without a location are not compared per site');
+        Test.stopTest();
+    }
+
     @IsTest static void bundlePlanMustBe24or36Months() {
         Map<String, Product2> p = prods();
         Quote q = newQuote();
