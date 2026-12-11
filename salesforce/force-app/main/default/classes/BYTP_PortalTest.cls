@@ -170,4 +170,9 @@ private class BYTP_PortalTest {
     class Mock implements HttpCalloutMock {
         public HttpResponse respond(HttpRequest req) { HttpResponse r = new HttpResponse(); r.setStatusCode(200); r.setBody('{}'); return r; }
     }
+    @IsTest static void mobileNumberFormats() {
+        System.assertEquals('0660100000', BYTP_Portal.digitsOf('06 60 10 00 00'));
+        System.assertEquals('0660100000', BYTP_Portal.digitsOf('+33 6 60 10 00 00'));
+        System.assertEquals('0660100000', BYTP_Portal.digitsOf('06.60.10.00.00'));
+    }
 }

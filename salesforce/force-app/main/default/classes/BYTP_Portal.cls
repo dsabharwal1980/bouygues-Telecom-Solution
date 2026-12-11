@@ -526,12 +526,20 @@ public without sharing class BYTP_Portal {
     }
     public class ChangeResult { @AuraEnabled public Boolean ok = false; @AuraEnabled public String message; @AuraEnabled public String caseNumber; @AuraEnabled public Integer linesAffected = 0; }
     /** MACD request on one line or a whole profile (suspend, reactivate, disconnect, change profile, replace device); approval and execution by Bouygues back office. */
+    /** Mobile number reduced to its national digits: "06 60 10 00 00", "06.60.10.00.00" and "+33 6 60 10 00 00" all give "0660100000". */
+    @TestVisible static String digitsOf(String v) {
+        String d = v == null ? '' : v.replaceAll('[^0-9]', '');
+        if (d.startsWith('33') && d.length() == 11) d = '0' + d.substring(2);
+        return d;
+    }
     static List<String> assetIdsOf(List<Line> ls) { List<String> r = new List<String>(); for (Line l : ls) r.add(l.assetId); return r; }
     public static ChangeResult requestChange(Id acc, String subscriberOrAssetId, String profileName, String changeType, String newProfile, String details) {
         ChangeResult r = new ChangeResult();
         List<Line> target = new List<Line>();
         if (String.isNotBlank(subscriberOrAssetId)) {
-            for (Line l : lines(acc, null, null, null)) if (l.assetId == subscriberOrAssetId || (l.subscriber != null && l.subscriber.equalsIgnoreCase(subscriberOrAssetId.trim())) || l.msisdn == subscriberOrAssetId) target.add(l);
+            String num = digitsOf(subscriberOrAssetId);
+            for (Line l : lines(acc, null, null, null)) if (l.assetId == subscriberOrAssetId || (l.subscriber != null && l.subscriber.equalsIgnoreCase(subscriberOrAssetId.trim()))
+                || (num.length() >= 9 && l.msisdn != null && digitsOf(l.msisdn) == num)) target.add(l);
         } else if (String.isNotBlank(profileName)) target = lines(acc, null, profileName, null);
         if (target.isEmpty()) { r.message = 'No line found for ' + (String.isNotBlank(subscriberOrAssetId) ? subscriberOrAssetId : 'profile ' + profileName) + '.'; return r; }
         if (String.isNotBlank(subscriberOrAssetId) && target.size() > 1) {
