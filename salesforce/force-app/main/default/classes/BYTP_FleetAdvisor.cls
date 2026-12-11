@@ -91,6 +91,10 @@ public without sharing class BYTP_FleetAdvisor {
             users.get(profileByProduct.get(a.Product2Id)).add(u);
             rep.lines++; rep.outOfBundle += u.eur;
         }
+        if (rep.lines == 0) {   // no contract or no active lines yet (e.g. a new customer before its first order)
+            rep.summary = 'No active lines to analyse yet for ' + rep.company + '. The advisor starts once lines are active and their usage is available.';
+            return rep;
+        }
         Map<String, Integer> free = new Map<String, Integer>();
         for (BYTP_Portal.Profile p : byName.values()) free.put(p.name, p.left == null ? 0 : p.left.intValue());
         Map<String, List<U>> heavyBy = new Map<String, List<U>>(), worldBy = new Map<String, List<U>>(), idleBy = new Map<String, List<U>>(), lightBy = new Map<String, List<U>>();
@@ -103,7 +107,8 @@ public without sharing class BYTP_FleetAdvisor {
                 else if (DOWN.containsKey(n) && u.over == 0 && u.world == 0 && byName.containsKey(DOWN.get(n)) && u.gb < 0.25 * ALLOWANCE.get(byName.get(DOWN.get(n)).productCode)) lightBy.get(n).add(u);
             }
         }
-        List<String> order = new List<String>{ 'Commercial', 'Technicien', 'Bureau', 'Directeur' };
+        List<String> order = new List<String>();
+        for (String n : new List<String>{ 'Commercial', 'Technicien', 'Bureau', 'Directeur' }) if (byName.containsKey(n)) order.add(n);   // only the customer's profiles
         // seats of the target profiles go first to users with roaming bills, then to users over their data allowance
         for (String n : order) if (!worldBy.get(n).isEmpty() && byName.containsKey('Directeur')) rep.insights.add(roaming(byName.get(n), byName.get('Directeur'), worldBy.get(n), free));
         for (String n : order) if (!heavyBy.get(n).isEmpty() && UP.containsKey(n) && byName.containsKey(UP.get(n)))

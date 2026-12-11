@@ -38,7 +38,7 @@ public without sharing class BYTP_PortalController {
             m.put('monthly', (Decimal) m.get('monthly') + (s.vlocity_cmt__EffectiveRecurringTotal__c == null ? 0 : s.vlocity_cmt__EffectiveRecurringTotal__c));
         }
         if (bySite.isEmpty()) for (Account s : [SELECT Name, ShippingStreet, ShippingCity FROM Account WHERE ParentId = :acc() AND RecordType.DeveloperName = 'Service' AND Name LIKE '%–%' LIMIT 10])
-            bySite.put(s.Id, new Map<String, Object>{ 'name' => s.Name, 'street' => s.ShippingStreet, 'city' => s.ShippingCity, 'services' => new List<String>{ 'Accès fibre garantie', 'Internet', 'VPN MPLS', 'BSIP' }, 'monthly' => 69.89 });
+            bySite.put(s.Id, new Map<String, Object>{ 'name' => s.Name, 'street' => s.ShippingStreet, 'city' => s.ShippingCity, 'services' => new List<String>(), 'monthly' => 0 });   // site known, no fixed service ordered yet
         return bySite.values();
     }
     @AuraEnabled public static BYTP_Portal.OrderResult orderLines(String profileName, String subscribersJson) {

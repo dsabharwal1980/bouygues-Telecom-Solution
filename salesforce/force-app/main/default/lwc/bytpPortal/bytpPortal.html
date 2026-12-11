@@ -163,7 +163,8 @@
                         <div key={s.key} class="pcard">
                             <div class="pc-h"><div class="pc-icon site"><lightning-icon icon-name="utility:company" size="small" variant="inverse"></lightning-icon></div><div><h3>{s.name}</h3><div class="pc-price">{s.street} · {s.city}</div></div></div>
                             <ul class="benefits"><template for:each={s.serviceList} for:item="x"><li key={x.key}><lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>{x.text}</li></template></ul>
-                            <div class="usage-s">{s.monthlyLabel} / month · Site Pro</div>
+                            <template lwc:if={s.hasServices}><div class="usage-s">{s.monthlyLabel} / month · Site Pro</div></template>
+                            <template lwc:else><div class="usage-s">No fixed service yet – the Site Pro offer is added with the framework contract.</div></template>
                         </div>
                     </template>
                 </div>
