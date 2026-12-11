@@ -307,7 +307,7 @@ bullets([
  'The agent adds the judgement: it ranks the recommendations by value, explains them in plain language, answers follow-up questions ("why these 34 people?") and, on request, creates the change request – which the Bouygues back office approves as usual (Act 6).',
  'The same analysis serves both sides: Sophie (customer) sees savings and better-fitting profiles; Thomas (seller) sees upsell, revenue at risk and what to lead with at renewal.',
 ])
-p('To show the data live (optional): App Launcher → Assets → list view "Bouygues – Groupe Horizon lines". The columns show the five usage fields for each line; sort by "Out-of-bundle per month (EUR)" or "Roaming days outside Europe" to see the lines behind the recommendations.', size=10)
+p('To show the data live (optional): open any Groupe Horizon line (asset) – section "Line usage (fleet advisor)" shows the five usage fields – or App Launcher → Assets → list view "Bouygues – Groupe Horizon lines". The columns show the five usage fields for each line; sort by "Out-of-bundle per month (EUR)" or "Roaming days outside Europe" to see the lines behind the recommendations.', size=10)
 p('Be transparent: the usage figures are sample data loaded for the demo. In production only the source changes – the contract, the lines, the advisor rules and the agent stay the same.', size=10, italic=True, color=MUTED)
 
 # ---------- Act 6 ----------
