@@ -142,7 +142,7 @@ uc('2', 'Rules that keep every quote and order valid', '61 product relationships
    [('h', 'What we show'), 'Relies On (21): internet service needs an Accès on the same site; 2nd SIM option needs the unlimited plan',
     'Modify Attributes (40): plan + smartphone forces a 24 or 36 month commitment', '40 configuration rules with conditions and actions, evaluated live in the cart',
     'Bouygues checks run by the Deal Agent on every quote: one fixed offer per site · 24/36 months in smartphone bundles · max 9 no-commitment lines',
-    'Deal desk: approval when any profile price adjustment is above 7 % (seller authority) or the overall deal margin is below 30 %', 'Contract rules in the portal: contracted profiles and prices only, seat limits, number checks, Bouygues approval of changes',
+    'Deal desk: approval when any profile price adjustment is above 7 % (seller authority) or the overall deal margin is below 30 %; no profile below a 20 % margin', 'Contract rules in the portal: contracted profiles and prices only, seat limits, number checks, Bouygues approval of changes',
     ('h', 'Why it matters'), 'Agents and people follow exactly the same rules'],
    ['crop_rel_modify.png', 'crop_rel_relies.png'], ['Modify Attributes – commitment rule', 'Relies On – service needs the site access'])
 
@@ -221,7 +221,7 @@ table_slide('P', 'How to play each persona', 'One admin login – the portal per
 
 persona('P1', 'Thomas Martin – Account Executive', 'Seller · Bouygues Deal Agent in the ESM screens',
     'Salesforce (admin user) → Enterprise Sales → Opportunities → Agentforce panel → select "Bouygues Deal Agent"',
-    ['Paste the meeting notes: the agent creates the opportunity', 'Open it: "Recommend the profiles and number of lines"', 'Ask the agent to build the quote with the profiles and sites', 'Open the quote: "Check this quote against the Bouygues rules"', '"Give me the KPIs", then "Apply a 12% price adjustment on Technicien"', 'Submit for deal desk approval, then generate the proposal'],
+    ['Paste the meeting notes: "Create an opportunity named \"Groupe Altea – Mobile & Fixed Fleet 2027\" …"', 'Name the records in every prompt (copy them from the script): "Recommend the profiles for the opportunity \"Groupe Altea – Mobile & Fixed Fleet 2027\""', 'Build the quote "Groupe Altea – Mobile & Fixed Fleet 2027" with the profiles and sites', '"Check the quote \"Groupe Altea – Mobile & Fixed Fleet 2027\" against the Bouygues rules"', '"Give me the KPIs of the quote …", then apply a 12% price adjustment on Technicien', 'Submit for deal desk approval, generate the proposal; later: apply the signed amendment quotes by name'],
     '14_seller_applies_amendment.png', 'Bouygues Deal Agent in the Agentforce panel on the ESM quote')
 persona('P2', 'Claire Moreau – Sales Manager', 'Deal desk · approves profile price adjustments with the profitability view',
     'Same admin session → Quotes → "Bouygues – Demo quotes" → the quote with "Approval required"',
@@ -237,7 +237,7 @@ persona('P4', 'Marc Dubois – Deputy Customer Admin', 'Groupe Horizon · orders
     'raw_po_order_form.png', 'Order new lines – several subscribers in one order')
 persona('P5', 'Bouygues back office', 'Approves customer change requests · Order Management fulfils',
     'Admin session → Enterprise Sales → Cases → "Bouygues – Change requests to approve"',
-    ['Open the change request created from the portal or the assistant', 'Change request approval panel: customer, lines and checks (active contract, lines belong to the customer, line state, seats in the target profile)', 'Approve change (with a comment) – the standard ESM change order runs', 'Or Reject with a reason – the customer sees it in the portal', 'Portal status: Awaiting approval → Approved → Done'],
+    ['A bell notification arrives for every new quote, amendment quote, contract and change request – click it to open the record', 'Open the change request created from the portal or the assistant', 'Change request approval panel: customer, lines and checks (active contract, lines belong to the customer, line state, seats in the target profile)', 'Approve change (with a comment) – the standard ESM change order runs', 'Or Reject with a reason – the customer sees it in the portal', 'Portal status: Awaiting approval → Approved → Done'],
     'intel_backoffice_approval.png', 'Enterprise Sales – Change request approval panel')
 
 # MACD
@@ -248,9 +248,9 @@ table_slide('M1', 'Changes (MACD) and amendments', 'Customer requests in the por
      ['Replace device', 'Lines → Actions → Replace device', 'Action Change with sub-action Replace on the handset line only', 'New handset; plan and number unchanged'],
      ['Change profile', 'Lines → Actions → Change profile → new profile', 'New line ordered in the target profile (same number) + old line disconnected; refused if the target profile is full', 'Subscriber moves profile, seat counts update'],
      ['Disconnect', 'Lines → Actions → Disconnect', 'Action Disconnect (provisioning status Deleted)', 'Line Disconnected – frees a seat in the profile'],
-     ['Amendment (+ seats)', '"We need 40 more Technicien lines": the assistant answers with the seats left and the shortfall', 'Amendment quote at the contract price for the shortfall → Deal Agent applies it to the framework contract', 'Contract quantity updated (e.g. Technicien 30 → 43)'],
+     ['Amendment (+ seats)', '"We need 40 more Technicien lines": the assistant answers with the seats left and the shortfall', 'Amendment quote at the contract price for the shortfall → Deal Agent applies it to the framework contract', 'Contract quantity updated (e.g. Technicien 30 → 42)'],
      ['Change package (whole profile)', 'Profiles & prices → Change package → keep the existing lines or move them', 'Amendment quote; if moving: per line a new plan line (same number, phone kept) + old line disconnected', 'Contract and lines keep the history: old package until the switch date, new one from it']],
-    [0.13, 0.25, 0.40, 0.22], note='Approval in the demo: the back office approves or rejects in the Change request approval panel (Enterprise Sales → Cases); an approved change then runs automatically. Every change is checked against the contract (profiles and seats).', size=10.5)
+    [0.13, 0.25, 0.40, 0.22], note='Approval in the demo: the back office approves or rejects in the Change request approval panel (Enterprise Sales → Cases) – each new request also raises a bell notification; an approved change then runs automatically. In the chat, numbers can be typed as on the phone (06 60 10 00 00, +33 6…) or by subscriber name. Every change is checked against the contract (profiles and seats).', size=10.5)
 
 sl = prs.slides.add_slide(BL); header(sl, 'M2', 'Change flow end to end', 'Example: suspend a line')
 for i, (f, c) in enumerate([('raw_po_line_menu.png', '1 · Customer picks the change on the line'), ('raw_po_change_dialog.png', '2 · Request a change (details, new profile…)'),
@@ -261,14 +261,13 @@ for i, (f, c) in enumerate([('raw_po_line_menu.png', '1 · Customer picks the ch
 
 # Content-change amendment
 uc('M3', 'Amendment: change the package of a profile', 'The customer decides what happens to the lines already in use',
-   [('h', 'Customer'), 'Change package: approved packages priced at the contract rate, seats in use and free (or ask the assistant – it asks the same question)',
-    '"Keep their current package": existing lines stay as they are, only the free seats get the new package',
-    '"Move them to the new package": existing lines move from the date Bouygues approves and keep their phone',
-    ('h', 'Bouygues'), 'The back office builds one amendment quote within a minute (free seats or all seats) – repeat requests are ignored',
-    ('h', 'Contract'), 'Keep: old line keeps the seats in use, new line takes the free seats (same group and end date)', 'Move: old line end-dated on the switch date (history), new line for all seats',
-    ('h', 'Lines (move)'), 'Back office approves one change request: each user gets the new plan from that date (same number, phone kept), old plan line closed',
-    ('h', 'Automatically'), 'Order template rebuilt; new orders use the new package'],
-   ['intel_portal_change_package_scope.png'], ['Change the Technicien package – keep or move the 3 existing lines'])
+   [('h', 'Customer chooses'), '"Keep their current package": lines in use stay, only free seats get the new package',
+    '"Move them": lines in use switch on the approval date, phone kept',
+    ('h', 'Bouygues'), 'One amendment quote within a minute; repeat requests ignored',
+    ('h', 'Contract (Groupe Altea: 42 seats, 2 in use)'), 'Keep: 50 Go line 42 → 2, new 100 Go + Smartphone line for 40 – no back-office approval',
+    'Move: old line end-dated (history), new line for 42; back office approves one change request',
+    ('h', 'Automatically'), 'Order template rebuilt: new orders get the new package'],
+   ['intel_portal_change_package_scope.png'], ['Change the Technicien package – keep or move the existing lines'])
 
 # Agent intelligence
 table_slide('I1', 'Agent intelligence – beyond automation', 'The agent interprets, compares options and recommends; people decide',
@@ -296,7 +295,7 @@ table_slide('I4', 'Where the intelligence comes from', 'Three things Bouygues al
     ['Data', 'What the advisor uses', 'Stored in the demo', 'Source in production'],
     [['Contract', 'Profiles, seats, contract price per line, commitment and end dates', 'ESM framework contract (contract lines, one group per profile)', 'Same – created by quote-to-contract'],
      ['Fleet', 'Subscriber, profile, plan, phone and status of every line', 'Assets of the customer (one per mobile line)', 'Same – created by Order Management'],
-     ['Usage', 'Avg data per month, months over allowance, out-of-bundle €, roaming days outside Europe, last usage', 'Five usage fields on each line (sample 3-month data); list view "Bouygues – Groupe Horizon lines"', 'Bouygues usage / billing, loaded monthly (MuleSoft, scheduled load or Data Cloud)'],
+     ['Usage', 'Avg data per month, months over allowance, out-of-bundle €, roaming days outside Europe, last usage', 'Five usage fields on each line – section "Line usage (fleet advisor)" on the asset page (sample 3-month data); list view "Bouygues – Groupe Horizon lines"', 'Bouygues usage / billing, loaded monthly (MuleSoft, scheduled load or Data Cloud)'],
      ['Directory', 'Job titles for the order check', 'Contacts of the customer account', 'Customer HR directory or upload']],
     [0.13, 0.33, 0.30, 0.24], note='Rules price every option at the customer\'s contract rates; the agent ranks, explains and acts on request (change request approved by the back office). In production only the usage source changes.', size=11.5)
 

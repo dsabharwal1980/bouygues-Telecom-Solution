@@ -321,7 +321,7 @@ _tbl(['Subscriber','Profile','Offer','Mobile number','Change to show'],
   ['Camille Laine','Commercial','Forfait Pro 5G 100 Go + Galaxy S26 EE','06 20 10 09 20','Change profile → Directeur'],
   ['Valérie Leroux','Bureau','Forfait Pro 5G 5 Go','06 60 10 01 20','Disconnect'],
   ['Olivier Lacroix','Directeur','Forfait Pro 5G Monde Idéal + iPhone 17 Pro','06 10 10 00 40','Replace device']], [3.0,2.2,5.2,2.8,4.2])
-p('Chat alternatives: "Suspend the line 06 60 10 00 00, Sarah Vincent is on leave" · "Replace the device of 06 40 10 02 40" · "Change the profile of 06 20 10 09 20 to Directeur".', size=9.5, italic=True, color=MUTED)
+p('Chat alternatives (Marc in the portal chat or assistant; numbers can be typed with or without spaces, or +33…): "Suspend the line 06 60 10 00 00, Sarah Vincent is on leave" · "Replace the device of 06 40 10 02 40" · "Change the profile of 06 20 10 09 20 to Directeur". Each request raises a bell notification for the back office.', size=9.5, italic=True, color=MUTED)
 steps([
  ['1', 'Marc · portal → Lines', 'Search 06 60 10 00 00 (Sarah Vincent, Bureau) → Actions → Suspend → comment "On leave until March" → Send request. (Other changes: see the table above.)', 'A change request "MACD – Suspend – Sarah Vincent" with the lines concerned; status "Awaiting Bouygues approval" in Changes.'],
  ['2', 'Back office · Enterprise Sales → Cases → "Bouygues – Change requests to approve"', 'Open 00001027 – MACD – Suspend – Lucie Legrand (prepared) or the request Marc just created.',
