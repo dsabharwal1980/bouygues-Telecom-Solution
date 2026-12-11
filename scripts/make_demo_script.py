@@ -172,6 +172,17 @@ widths(tw, [4.6, 5.6, 7.2]); d.add_paragraph()
 # ---------- Act 1 ----------
 d.add_heading('Act 1 – New customer Groupe Altea: from email to approved deal (15 min)', 1)
 talk('"Thomas has just met Groupe Altea. Watch the Deal Agent turn his meeting notes into an opportunity, recommend the right profile for each group of people – with the reason – build a standard ESM quote and check it against the Bouygues rules. Then Claire, on the deal desk, gets a reasoned recommendation, not just a margin figure. The agent proposes; Thomas and Claire decide."')
+data('The Bouygues rules used in this act (what "check against the Bouygues rules" means)')
+_tbl(['Rule','What it says','Where you see it'], [
+ ['Profile fit','Each group of people gets the profile that fits its use: travel outside Europe → Directeur (Monde roaming); heavy data, hotspot or video → Commercial; field staff → Technicien; office staff → Bureau; one Profil Site Pro (fixed access) per site.','Step 2 – the agent gives the reason for each profile'],
+ ['BYTP-001 · One fixed offer per site','An offer that relies on the site\'s Accès (e.g. Box Pro Fibre, Internet sur Fibre Entreprise, Pack Pro Fixe Maxi) can be ordered only once per site; the Accès itself is shared. Each fixed offer must also be linked to its Accès.','Step 4 – quote check (error shown in the cart, blocks submission)'],
+ ['BYTP-002 · Smartphone = commitment','A plan sold inside a "+ Smartphone" bundle must be on a 24- or 36-month commitment (the phone is subsidised).','Step 4 – quote check'],
+ ['BYTP-003 · No-commitment cap','"Forfaits Pro sans engagement" are limited to 9 lines per company (whole quote).','Step 4 – quote check'],
+ ['Seller authority: 7 %','A price adjustment above 7 % below list on any profile needs deal desk approval.','Step 5 – the KPIs say "Approval required" for 12 % on Technicien'],
+ ['Deal margin floor: 30 %','If the margin of the whole deal is below 30 %, the deal needs approval (the floor applies to the deal, not to one profile).','Step 5 – KPIs; step 6 – submitted for approval'],
+ ['Profile margin floor: 20 %','At the deal desk no profile should fall below a 20 % margin; the agent computes the highest safe price adjustment per profile and, if needed, a counter-proposal (e.g. keep the price with a longer commitment).','Step 7 – deal desk review'],
+], [3.4,9.0,5.0])
+p('Tip (optional, to show a rule firing): add a second Box Pro Fibre on the Lille site, or set a "+ Smartphone" plan to no commitment, then re-run step 4 – the check returns the BYTP-001 / BYTP-002 message; undo it before continuing. Thresholds are illustrative demo values that Bouygues can change.', size=9.5, italic=True, color=MUTED)
 d.add_heading('Thomas, seller · Enterprise Sales → Opportunities · Agentforce panel: Bouygues Deal Agent', 3)
 steps([
  ['1', 'Thomas · Enterprise Sales → tab Opportunities → list view "Bouygues – Demo opportunities" · Agentforce panel', '» Create an opportunity for Groupe Altea from my meeting notes: Groupe Altea, logistics group, 110 employees to equip, 36-month framework contract. 10 directors who travel to the US and Asia; 50 sales people on the road, heavy data, Samsung; 30 field technicians on warehouses, moderate data; 20 office staff SIM only. Three sites to connect: Lille, Nantes and Toulouse (VPN, guaranteed fibre internet, IP telephony). Budget about 3,500 euros per month. Decision by 31 January 2027.',
