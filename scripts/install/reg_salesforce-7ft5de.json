@@ -1,0 +1,22 @@
+{
+ "catalog_addon": "a16Ws000003goQ8IAI",
+ "catalog_ent": "a16Ws000003goQEIAY",
+ "catalog_hs": "a16Ws000003goQ6IAI",
+ "catalog_mob": "a16Ws000003goQCIAY",
+ "catalog_plans": "a16Ws000003goQBIAY",
+ "catalog_pwd": "a16Ws000003goQ7IAI",
+ "ot_handset": "a2vWs00000C85qBIAR",
+ "ot_plan": "a2vWs00000C85qCIAR",
+ "pricebook_std": "01sWs000003uCNRIA2",
+ "pricelist": "a47Ws000000xHeNIAU",
+ "rt_acct_billing": "012Ws000003gQyvIAE",
+ "rt_acct_business": "012Ws000003gQzzIAE",
+ "rt_acct_service": "012Ws000003gQyrIAE",
+ "rt_order_enterprise": "012Ws000003gQyzIAE",
+ "rt_order_sub": "012Ws000003gQyyIAE",
+ "rt_order_tmpl": "012Ws000003gR0rIAE",
+ "rt_quote_enterprise": "012Ws000003gQzfIAE",
+ "rt_quote_group": "012Ws000003gQzeIAE",
+ "rt_quote_tmplq": "012Ws000003gR0qIAE",
+ "rt_quote_working": "012Ws000003gQzYIAU"
+}
