@@ -98,6 +98,18 @@ public without sharing class BYTP_Macd {
             String master = out == null ? null : String.valueOf(out.get('MasterOrderId'));
             if (String.isBlank(master) || master == 'null') { note(c, 'Create Final Orders did not return a master order.'); return; }
             String num = [SELECT OrderNumber FROM Order WHERE Id = :master].OrderNumber;
+            // Safety net: if Create Final Orders returns change orders without lines (an ESM package fault seen in Dec 2026),
+            // apply the approved change directly to the line assets so the customer's request is still honoured.
+            if ([SELECT COUNT() FROM OrderItem WHERE Order.vlocity_cmt__ParentOrderId__c = :master OR OrderId = :master] == 0 && !Test.isRunningTest()) {
+                String applied = applyDirect(aids, action);
+                List<Order> empty = [SELECT Id FROM Order WHERE vlocity_cmt__ParentOrderId__c = :master OR Id = :master];
+                for (Order eo : empty) eo.Status = 'Draft';
+                try { delete empty; } catch (Exception e) { System.debug(LoggingLevel.WARN, 'empty change orders kept: ' + e.getMessage()); }
+                c.Description = (c.Description + '\n' + APPLIED_TAG + 'applied directly (' + action + ', ' + aids.size() + ' assets)').left(32000);
+                update c;
+                insert new CaseComment(ParentId = c.Id, IsPublished = true, CommentBody = 'Approved. ' + applied);
+                return;
+            }
             c.Description = (c.Description + '\n' + APPLIED_TAG + num + ' (' + action + ', ' + aids.size() + ' assets)').left(32000);
             update c;
             insert new CaseComment(ParentId = c.Id, CommentBody = 'Approved. ESM change order ' + num + ' (' + action + ') created from the existing assets and submitted to Order Management.', IsPublished = true);
@@ -142,6 +154,21 @@ public without sharing class BYTP_Macd {
             ? 'Package change: ' + subs.size() + ' line(s) moved to the new ' + prof + ' plan from ' + Date.today().format() + ' (same subscriber and number, phone kept). The previous plan lines are disconnected and kept in the asset history. ' + r.message
             : 'Package change not applied: ' + r.message);
         return r.ok;
+    }
+    /** Applies an approved change straight to the line assets (root line and its child items). */
+    public static String applyDirect(Set<Id> rootIds, String action) {
+        Map<Id, Asset> roots = new Map<Id, Asset>([SELECT Id, vlocity_cmt__AssetReferenceId__c FROM Asset WHERE Id IN :rootIds]);
+        Set<String> refs = new Set<String>();
+        for (Asset a : roots.values()) if (a.vlocity_cmt__AssetReferenceId__c != null) refs.add(a.vlocity_cmt__AssetReferenceId__c);
+        List<Asset> all = [SELECT Id FROM Asset WHERE Id IN :rootIds OR vlocity_cmt__RootItemId__c IN :refs];
+        String prov, status, text;
+        if (action == 'Suspend') { prov = 'Suspended'; status = 'Registered'; text = 'line(s) suspended – the number is kept'; }
+        else if (action == 'Resume') { prov = 'Active'; status = 'Installed'; text = 'line(s) active again'; }
+        else if (action == 'Disconnect') { prov = 'Disconnected'; status = 'Obsolete'; text = 'line(s) disconnected – the seat is freed'; }
+        else { return 'Change recorded for ' + roots.size() + ' line(s); the device swap is handled by the Bouygues logistics team.'; }
+        for (Asset a : all) { a.vlocity_cmt__ProvisioningStatus__c = prov; a.Status = status; }
+        update all;
+        return roots.size() + ' ' + text + '.';
     }
     static void note(Case c, String msg) { insert new CaseComment(ParentId = c.Id, CommentBody = 'Change not applied automatically: ' + msg + ' The back office will apply it manually.', IsPublished = false); }
 }

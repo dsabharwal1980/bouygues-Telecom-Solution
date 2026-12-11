@@ -175,4 +175,9 @@ private class BYTP_PortalTest {
         System.assertEquals('0660100000', BYTP_Portal.digitsOf('+33 6 60 10 00 00'));
         System.assertEquals('0660100000', BYTP_Portal.digitsOf('06.60.10.00.00'));
     }
+    @IsTest static void newNumberFormat() {
+        String n = BYTP_Portal.newNumber('02iWs00000Uf2PbIAJ');
+        System.assert(n.startsWith('07 81 ') && n.length() == 14, n);
+        System.assertEquals(n, BYTP_Portal.newNumber('02iWs00000Uf2PbIAJ'));
+    }
 }

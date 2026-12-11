@@ -296,13 +296,19 @@ public without sharing class BYTP_Portal {
         return master;
     }
     /** ESM creates the sub-orders asynchronously (platform events): wait for all of them, then submit. */
+    /** Sub-orders are created by ESM a few seconds after the master order: the first retries are immediate,
+     *  then they are spaced one minute apart (about 15 minutes in total) instead of being used up in a burst. */
+    public static final String WAITING = 'Order Management (waiting for sub-orders)';
+    public static final Integer QUICK_TRIES = 4, WAIT_TRIES = 20;
     public class Submitter implements Schedulable {
         Id master; Integer expected; Integer tries;
         public Submitter(Id master, Integer expected, Integer tries) { this.master = master; this.expected = expected; this.tries = tries; }
         public void execute(SchedulableContext ctx) {
             Integer n = [SELECT COUNT() FROM Order WHERE vlocity_cmt__ParentOrderId__c = :master];
             if (n == 0 && tries < 12) { scheduleSubmit(master, expected, tries + 1); return; }
-            System.enqueueJob(new SubmitJob(master, tries));   // new queueable chain: OM decomposition does not run from a scheduled context
+            Order mo = [SELECT AccountId FROM Order WHERE Id = :master];
+            // hand off through the back-office event: a new transaction starts the queueable chain (OM decomposition does not run from a scheduled context)
+            EventBus.publish(new BYTP_Portal_Request__e(Action__c = 'submit', AccountId__c = mo.AccountId, Payload__c = master, Quantity__c = tries, RequestedBy__c = 'Order Management'));
         }
     }
     public class SubmitJob implements Queueable, Database.AllowsCallouts {
@@ -319,13 +325,20 @@ public without sharing class BYTP_Portal {
             Integer n = [SELECT COUNT() FROM Order WHERE vlocity_cmt__ParentOrderId__c = :master];
             Integer expected = [SELECT COUNT() FROM vlocity_cmt__OrderMember__c WHERE vlocity_cmt__OrderId__c = :mo.vlocity_cmt__EnterpriseOrderId__c];
             // Order Management decomposes one sub-order per transaction: submit one, then come back for the next
-            List<Order> drafts = [SELECT Id FROM Order WHERE vlocity_cmt__ParentOrderId__c = :master AND Status = 'Draft' ORDER BY OrderNumber LIMIT 2];
-            if (!drafts.isEmpty()) submit(drafts[0].Id);
-            if (drafts.size() > 1 && tries < 400)   // next sub-order in a new transaction (back-office handoff event)
+            List<Order> drafts = [SELECT Id, (SELECT Id FROM OrderItems LIMIT 1) FROM Order WHERE vlocity_cmt__ParentOrderId__c = :master AND Status = 'Draft' ORDER BY OrderNumber LIMIT 2];
+            // ESM creates the sub-order first and adds its lines a few seconds later: only submit a sub-order that has its lines
+            Boolean notReady = !drafts.isEmpty() && drafts[0].OrderItems.isEmpty();
+            if (!drafts.isEmpty() && !notReady) {
+                try { submit(drafts[0].Id); }
+                catch (Exception e) { System.debug(LoggingLevel.ERROR, 'Sub-order submit failed, retrying: ' + e.getMessage()); notReady = true; }
+            }
+            if (notReady && tries < WAIT_TRIES + 12)   // lines not there yet (or a transient failure): try again shortly
+                EventBus.publish(new BYTP_Portal_Request__e(Action__c = 'submit', AccountId__c = mo.AccountId, Payload__c = master, Quantity__c = tries + 1, RequestedBy__c = WAITING));
+            else if (drafts.size() > 1 && tries < 400)   // next sub-order in a new transaction (back-office handoff event)
                 EventBus.publish(new BYTP_Portal_Request__e(Action__c = 'submit', AccountId__c = mo.AccountId, Payload__c = master, Quantity__c = tries + 1, RequestedBy__c = 'Order Management'));
-            else if (n < expected && ctx != null && tries < 20)   // sub-orders still being created by ESM: check again in a few seconds
-                EventBus.publish(new BYTP_Portal_Request__e(Action__c = 'submit', AccountId__c = mo.AccountId, Payload__c = master, Quantity__c = tries + 1, RequestedBy__c = 'Order Management'));
-            else if (n < expected && ctx != null && tries < 32) scheduleSubmit(master, expected, tries + 1);   // still not there: slower fallback
+            else if (n < expected && ctx != null && tries < WAIT_TRIES)   // sub-orders still being created by ESM: check again (spaced, see process())
+                EventBus.publish(new BYTP_Portal_Request__e(Action__c = 'submit', AccountId__c = mo.AccountId, Payload__c = master, Quantity__c = tries + 1, RequestedBy__c = WAITING));
+            else if (n < expected && ctx != null && tries < WAIT_TRIES + 12) scheduleSubmit(master, expected, tries + 1);   // still not there: slower fallback
         }
     }
     /** Runs about a minute later, outside the queueable chain (trial orgs allow 5 chained jobs). */
@@ -373,8 +386,17 @@ public without sharing class BYTP_Portal {
         // keep the subscriber's mobile number on the line (root asset)
         List<Asset> roots = [SELECT Id, vlocity_cmt__OrderProductId__r.vlocity_cmt__OrderMemberId__r.vlocity_cmt__MSISDN__c FROM Asset
             WHERE vlocity_cmt__OrderProductId__r.OrderId = :subOrder AND vlocity_cmt__ParentItemId__c = null AND SerialNumber = null];
-        for (Asset a : roots) a.SerialNumber = a.vlocity_cmt__OrderProductId__r == null || a.vlocity_cmt__OrderProductId__r.vlocity_cmt__OrderMemberId__r == null ? null : a.vlocity_cmt__OrderProductId__r.vlocity_cmt__OrderMemberId__r.vlocity_cmt__MSISDN__c;
+        for (Asset a : roots) {
+            String kept = a.vlocity_cmt__OrderProductId__r == null || a.vlocity_cmt__OrderProductId__r.vlocity_cmt__OrderMemberId__r == null ? null : a.vlocity_cmt__OrderProductId__r.vlocity_cmt__OrderMemberId__r.vlocity_cmt__MSISDN__c;
+            a.SerialNumber = String.isNotBlank(kept) ? kept : newNumber(a.Id);   // no number to port: Bouygues assigns a new one
+        }
         if (!roots.isEmpty()) update roots;
+    }
+    /** New Bouygues mobile number for a line ordered without portability (07 range, stable for the line). */
+    public static String newNumber(Id lineId) {
+        Integer h = Math.abs(String.valueOf(lineId).hashCode());
+        String d = String.valueOf(Math.mod(h, 1000000)).leftPad(6, '0');
+        return '07 81 ' + d.substring(0, 2) + ' ' + d.substring(2, 4) + ' ' + d.substring(4, 6);
     }
     public static void demoFulfil(Id subOrder) {
         Order s = [SELECT Id, AccountId, ContractId, vlocity_cmt__ParentOrderId__r.vlocity_cmt__EnterpriseOrderId__c FROM Order WHERE Id = :subOrder];
@@ -602,7 +624,12 @@ public without sharing class BYTP_Portal {
         Id acc = Id.valueOf(accountId);
         if (action == 'order') orderLines(acc, profileName, (List<Subscriber>) JSON.deserialize(payload, List<Subscriber>.class), false);
         else if (action == 'tplsync') { BYTP_TemplateSync.Step st = (BYTP_TemplateSync.Step) JSON.deserialize(payload, BYTP_TemplateSync.Step.class); if (Test.isRunningTest()) BYTP_TemplateSync.run(st); else System.enqueueJob(new BYTP_TemplateSync.Job(st)); }
-        else if (action == 'submit') { if (!Test.isRunningTest()) System.enqueueJob(new SubmitJob(Id.valueOf(payload), quantity == null ? 0 : quantity)); }
+        else if (action == 'submit') {
+            Integer t = quantity == null ? 0 : quantity;
+            if (Test.isRunningTest()) return;
+            if (requestedBy == WAITING && t >= QUICK_TRIES) System.enqueueJob(new SubmitJob(Id.valueOf(payload), t), 1);   // one minute later
+            else System.enqueueJob(new SubmitJob(Id.valueOf(payload), t));
+        }
         else if (action == 'upgrade') {
             Map<String, Object> m = (Map<String, Object>) JSON.deserializeUntyped(payload);
             if (Test.isRunningTest()) BYTP_Upgrade.requestUpgrade(acc, profileName, (String) m.get('package'), requestedBy, (String) m.get('scope'));

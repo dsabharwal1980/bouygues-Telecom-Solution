@@ -52,4 +52,18 @@ private class BYTP_MacdTest {
         Test.stopTest();
         System.assertEquals(1, [SELECT COUNT() FROM CaseComment WHERE ParentId = :chg.Id]);
     }
+    @IsTest static void applyDirectWhenChangeOrderHasNoLines() {
+        Account a = new Account(Name = 'Direct Apply SA'); insert a;
+        Asset root = new Asset(Name = 'Line', AccountId = a.Id, vlocity_cmt__AssetReferenceId__c = 'ref-direct-1', Status = 'Installed', vlocity_cmt__ProvisioningStatus__c = 'Active');
+        insert root;
+        insert new Asset(Name = 'Phone', AccountId = a.Id, vlocity_cmt__RootItemId__c = 'ref-direct-1', Status = 'Installed', vlocity_cmt__ProvisioningStatus__c = 'Active');
+        Set<Id> ids = new Set<Id>{ root.Id };
+        System.assert(BYTP_Macd.applyDirect(ids, 'Suspend').contains('suspended'));
+        System.assertEquals(2, [SELECT COUNT() FROM Asset WHERE AccountId = :a.Id AND vlocity_cmt__ProvisioningStatus__c = 'Suspended']);
+        BYTP_Macd.applyDirect(ids, 'Resume');
+        System.assertEquals(2, [SELECT COUNT() FROM Asset WHERE AccountId = :a.Id AND vlocity_cmt__ProvisioningStatus__c = 'Active']);
+        BYTP_Macd.applyDirect(ids, 'Disconnect');
+        System.assertEquals(2, [SELECT COUNT() FROM Asset WHERE AccountId = :a.Id AND Status = 'Obsolete']);
+        System.assert(BYTP_Macd.applyDirect(ids, 'Change').contains('logistics'));
+    }
 }
