@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>ESM template and enterprise record types used by the Bouygues demo (template orders, template quotes, enterprise quotes and orders).</description>
+    <label>BYTP ESM Record Types</label>
+    <recordTypeVisibilities><recordType>Order.vlocity_cmt__TemplateOrder</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Order.vlocity_cmt__EnterpriseOrder</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Order.vlocity_cmt__MasterOrder</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Order.vlocity_cmt__SubOrder</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Quote.vlocity_cmt__TemplateQuote</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Quote.vlocity_cmt__EnterpriseQuote</recordType><visible>true</visible></recordTypeVisibilities>
+</PermissionSet>

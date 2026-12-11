@@ -1,7 +1,7 @@
 """End-to-end journey runner: drives each demo act through the agents' own actions on esm264."""
 import json, os, re, subprocess, sys, time
-ORG = 'salesforce-1zm7lm'
-STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'state.json')
+ORG = os.environ.get('JORG', 'salesforce-1zm7lm')
+STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'state.json' if ORG == 'salesforce-1zm7lm' else 'state_' + ORG + '.json')
 S = json.load(open(STATE)) if os.path.exists(STATE) else {}
 def save(): json.dump(S, open(STATE, 'w'), indent=1)
 

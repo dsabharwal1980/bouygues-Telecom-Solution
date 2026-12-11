@@ -2,7 +2,7 @@
 import sys
 from sf import Org, log
 
-ADMIN_SETS = ['BYTP_Demo_Access', 'BYTP_Portal_ESM_Access', 'BYTP_Account_Record_Types']
+ADMIN_SETS = ['BYTP_Demo_Access', 'BYTP_Portal_ESM_Access', 'BYTP_Account_Record_Types', 'BYTP_ESM_Record_Types']
 
 
 def assign(o: Org, username=None, names=None):

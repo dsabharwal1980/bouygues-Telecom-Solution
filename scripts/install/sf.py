@@ -21,7 +21,9 @@ class Org:
                                       capture_output=True, text=True).stdout)['result']
         self.instance = d['instanceUrl'].rstrip('/')
         self.base = f'{self.instance}/services/data/{API}'
-        self.h = {'Authorization': 'Bearer ' + d['accessToken'], 'Content-Type': 'application/json'}
+        # the installer copies known demo records: duplicate rules must not block them
+        self.h = {'Authorization': 'Bearer ' + d['accessToken'], 'Content-Type': 'application/json',
+                  'Sforce-Duplicate-Rule-Header': 'allowSave=true'}
         self.regf = os.path.join(HERE, f'reg_{self.alias}.json')
         self.reg = json.load(open(self.regf)) if os.path.exists(self.regf) else {}
 

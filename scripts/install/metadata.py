@@ -40,19 +40,26 @@ def admin_username(o: Org):
                 "AND IsActive = true ORDER BY CreatedDate LIMIT 1")['Username']
 
 
-_FIELDS = {}
+_FIELDS = None
 
 
 def org_fields(o: Org, sobject):
-    """All custom field api names on an object, queried once per object."""
-    if sobject not in _FIELDS:
-        try:
-            rows = o.q("SELECT QualifiedApiName FROM FieldDefinition WHERE "
-                       f"EntityDefinition.QualifiedApiName = '{sobject}'")
-            _FIELDS[sobject] = {r['QualifiedApiName'] for r in rows}
-        except Exception:
-            _FIELDS[sobject] = set()
-    return _FIELDS[sobject]
+    """Custom field api names on an object, including packaged fields hidden by field-level security.
+
+    FieldDefinition only lists fields the running user can see, so a hidden packaged field would look
+    missing; the Tooling API CustomField list does not have that blind spot.
+    """
+    global _FIELDS
+    if _FIELDS is None:
+        _FIELDS = {}
+        objs = {r['Id'][:15]: (f"{r['NamespacePrefix']}__" if r.get('NamespacePrefix') else '') + r['DeveloperName'] + '__c'
+                for r in o.q('SELECT Id, DeveloperName, NamespacePrefix FROM CustomObject', tooling=True)}
+        for r in o.q('SELECT DeveloperName, NamespacePrefix, TableEnumOrId FROM CustomField', tooling=True):
+            t = r['TableEnumOrId']
+            obj = objs.get(t[:15], t)
+            api = (f"{r['NamespacePrefix']}__" if r.get('NamespacePrefix') else '') + r['DeveloperName'] + '__c'
+            _FIELDS.setdefault(obj, set()).add(api)
+    return _FIELDS.get(sobject, set())
 
 
 def shipped_fields(dst):
@@ -118,6 +125,34 @@ def add_shipped_fls(dst, permset='BYTP_Demo_Access'):
     open(p, 'w', encoding='utf-8').write(t)
     if added:
         log(f'  permset {permset}: granted {added} field(s) shipped by this package')
+
+
+def clean_profiles(o: Org, dst):
+    """Portal profiles: keep only references the target org can satisfy (fields, classes, pages, layouts, tabs)."""
+    pdir = os.path.join(dst, 'profiles')
+    if not os.path.isdir(pdir):
+        return
+    classes = {r['Name'] for r in o.q('SELECT Name FROM ApexClass')}
+    pages = {r['Name'] for r in o.q('SELECT Name FROM ApexPage')}
+    for fn in os.listdir(pdir):
+        p = os.path.join(pdir, fn)
+        t = open(p, encoding='utf-8').read()
+        n0 = len(t)
+        for m in sorted(set(re.findall(r'<field>([A-Za-z0-9_]+\.[A-Za-z0-9_]+__c)</field>', t))):
+            sobj, fld = m.split('.')
+            if fld not in org_fields(o, sobj):
+                t = re.sub(r'<fieldPermissions>(?:(?!</fieldPermissions>).)*?<field>' + re.escape(m) + r'</field>.*?</fieldPermissions>\s*', '', t, flags=re.S)
+        for m in sorted(set(re.findall(r'<apexClass>([A-Za-z0-9_]+)</apexClass>', t))):
+            if m not in classes:
+                t = re.sub(r'<classAccesses>(?:(?!</classAccesses>).)*?<apexClass>' + re.escape(m) + r'</apexClass>.*?</classAccesses>\s*', '', t, flags=re.S)
+        for m in sorted(set(re.findall(r'<apexPage>([A-Za-z0-9_]+)</apexPage>', t))):
+            if m not in pages:
+                t = re.sub(r'<pageAccesses>(?:(?!</pageAccesses>).)*?<apexPage>' + re.escape(m) + r'</apexPage>.*?</pageAccesses>\s*', '', t, flags=re.S)
+        # layouts, tabs, record types and apps differ between orgs: the defaults of the target are used
+        for tag in ('layoutAssignments', 'tabVisibilities', 'recordTypeVisibilities', 'applicationVisibilities', 'customMetadataTypeAccesses', 'customSettingAccesses', 'flowAccesses'):
+            t = re.sub(r'\s*<' + tag + r'>(?:(?!</' + tag + r'>).)*?</' + tag + r'>', '', t, flags=re.S)
+        open(p, 'w', encoding='utf-8').write(t)
+        log(f'  profile {fn}: {n0 - len(t)} characters of org-specific references removed')
 
 
 def stage(o: Org, wave):
@@ -192,8 +227,9 @@ def stage(o: Org, wave):
     def drop_dir(d):
         shutil.rmtree(os.path.join(dst, d), ignore_errors=True)
 
-    for d in SITE_DIRS:
-        drop_dir(d)                       # the site is created in its own stage
+    if wave != 4:
+        for d in SITE_DIRS:
+            drop_dir(d)                   # the site is created in its own stage (wave 4)
     if wave == 1:
         for d in CHAT_DIRS + AGENT_DIRS:
             drop_dir(d)
@@ -221,6 +257,11 @@ def stage(o: Org, wave):
         for d in list(os.listdir(dst)):
             if d not in AGENT_DIRS:
                 drop_dir(d)
+    elif wave == 4:
+        for d in list(os.listdir(dst)):
+            if d not in SITE_DIRS:
+                drop_dir(d)
+        clean_profiles(o, dst)
     return path
 
 
